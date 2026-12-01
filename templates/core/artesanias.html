@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Artesanías · Villa de Allende{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages.css' %}">{% endblock %}
+
+{% block content %}
+<section class="page-head page-head--image">
+  <img class="page-head__bg" src="{% static 'img/artesanias/textiles.jpg' %}" alt="">
+  <div class="container">
+    <p class="eyebrow eyebrow--light">Artesanías</p>
+    <h1 class="page-head__title">Manos que guardan memoria</h1>
+    <p class="page-head__sub">Textiles, barro y tallado mazahua: oficios que se heredan en la Villa.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="craft-list">
+      {% for pieza in piezas %}
+        <article class="craft-row">
+          <div class="craft-row__media"><img src="{{ pieza.imagen_url }}" alt="{{ pieza.nombre }}" loading="lazy"></div>
+          <div class="craft-row__body">
+            <span class="chip">{{ pieza.tecnica|default:"Artesanía tradicional" }}</span>
+            <h2>{{ pieza.nombre }}</h2>
+            <p>{{ pieza.descripcion }}</p>
+          </div>
+        </article>
+      {% empty %}
+        <p class="empty">Muy pronto publicaremos el catálogo artesanal.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="container cta-band__inner">
+    <div>
+      <h2>Visita los talleres de la comunidad</h2>
+      <p>Conoce a los artesanos en la cabecera municipal y llévate una pieza única.</p>
+    </div>
+    <div class="cta-band__actions">
+      <a href="{% url 'tradiciones' %}" class="btn btn--light btn--lg">Ver tradiciones</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,177 @@
+/* ============================================================
+   components.css — piezas reutilizables del sitio público.
+   Depende de las variables definidas en base.css.
+   ============================================================ */
+
+/* ---------- Tarjeta de alojamiento ---------- */
+.grid { display: grid; gap: 1.6rem; }
+.grid--cards { grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); }
+.grid--3 { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+
+.stay-card {
+  background: var(--blanco);
+  border: 1px solid var(--arena-200);
+  border-radius: var(--radio-lg);
+  overflow: hidden;
+  box-shadow: var(--sombra-sm);
+  transition: transform .22s ease, box-shadow .22s ease;
+  display: flex;
+  flex-direction: column;
+}
+.stay-card:hover { transform: translateY(-4px); box-shadow: var(--sombra-md); }
+.stay-card__media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; }
+.stay-card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.stay-card:hover .stay-card__media img { transform: scale(1.06); }
+.stay-card__badge {
+  position: absolute;
+  top: 1rem; left: 1rem;
+  background: rgba(13, 31, 26, .78);
+  color: #fff;
+  font-size: .74rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+  padding: .32rem .8rem;
+  border-radius: var(--radio-pill);
+  backdrop-filter: blur(4px);
+}
+.stay-card__body { padding: 1.25rem 1.35rem 1.4rem; display: flex; flex-direction: column; flex: 1; }
+.stay-card__title { font-size: 1.18rem; margin-bottom: .2rem; }
+.stay-card__title a:hover { color: var(--verde-700); }
+.stay-card__place { font-size: .86rem; margin-bottom: .8rem; }
+.stay-card__specs {
+  display: flex;
+  gap: .9rem;
+  font-size: .84rem;
+  color: var(--tinta-600);
+  padding-bottom: .8rem;
+  margin-bottom: .8rem;
+  border-bottom: 1px dashed var(--arena-200);
+}
+.stay-card__specs li::before { content: "·"; margin-right: .55rem; color: var(--barro-500); }
+.stay-card__specs li:first-child::before { content: ""; margin: 0; }
+.stay-card__foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: .8rem; }
+.stay-card__price { font-size: .9rem; }
+.stay-card__price strong { font-size: 1.15rem; color: var(--verde-950); }
+
+/* ---------- Tarjeta de lugar / tradición ---------- */
+.spot-card {
+  background: var(--blanco);
+  border: 1px solid var(--arena-200);
+  border-radius: var(--radio-lg);
+  overflow: hidden;
+  box-shadow: var(--sombra-sm);
+  display: flex;
+  flex-direction: column;
+}
+.spot-card__media { aspect-ratio: 16 / 10; overflow: hidden; }
+.spot-card--tall .spot-card__media { aspect-ratio: 4 / 3; }
+.spot-card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.spot-card:hover .spot-card__media img { transform: scale(1.05); }
+.spot-card__body { padding: 1.2rem 1.3rem 1.4rem; }
+.spot-card__body h3 { font-size: 1.12rem; margin: .5rem 0 .5rem; }
+.spot-card__body p { font-size: .92rem; }
+
+.chip {
+  display: inline-block;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--verde-800);
+  background: var(--verde-100);
+  border-radius: var(--radio-pill);
+  padding: .28rem .75rem;
+}
+
+/* ---------- Galería ---------- */
+.grid--gallery { grid-template-columns: repeat(3, 1fr); grid-auto-rows: 210px; }
+.grid--gallery-6 { grid-template-columns: repeat(3, 1fr); grid-auto-rows: 190px; }
+.gallery-item {
+  position: relative;
+  border-radius: var(--radio-md);
+  overflow: hidden;
+  box-shadow: var(--sombra-sm);
+}
+.gallery-item img { width: 100%; height: 100%; object-fit: cover; }
+.gallery-item--media { grid-row: span 1; }
+.gallery-item--alta { grid-row: span 2; }
+.gallery-item--corta { grid-row: span 1; }
+.gallery-item figcaption {
+  position: absolute;
+  inset-inline: 0; bottom: 0;
+  padding: 2rem 1rem .85rem;
+  background: linear-gradient(to top, rgba(13, 31, 26, .85), transparent);
+  color: #fff;
+  font-size: .88rem;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity .25s ease, transform .25s ease;
+}
+.gallery-item:hover figcaption { opacity: 1; transform: none; }
+.gallery-item figcaption span { display: block; font-weight: 400; font-size: .8rem; color: rgba(255,255,255,.8); }
+.gallery-item--zoom img { transition: transform .5s ease; }
+.gallery-item--zoom:hover img { transform: scale(1.06); }
+@media (max-width: 760px) {
+  .grid--gallery, .grid--gallery-6 { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 160px; }
+}
+
+/* ---------- Formularios ---------- */
+.card {
+  background: var(--blanco);
+  border: 1px solid var(--arena-200);
+  border-radius: var(--radio-lg);
+  box-shadow: var(--sombra-sm);
+}
+.field { margin-bottom: 1.05rem; }
+.field label {
+  display: block;
+  font-size: .82rem;
+  font-weight: 600;
+  color: var(--verde-900);
+  margin-bottom: .35rem;
+}
+.input, .field input, .field select, .filters input, .filters select {
+  width: 100%;
+  padding: .68rem .9rem;
+  border: 1.5px solid var(--arena-200);
+  border-radius: var(--radio-sm);
+  background: var(--blanco);
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.input:focus, .field input:focus, .field select:focus,
+.filters input:focus, .filters select:focus {
+  outline: none;
+  border-color: var(--verde-600);
+  box-shadow: 0 0 0 3px rgba(61, 107, 79, .15);
+}
+.field__error { color: #c0392b; font-size: .82rem; margin-top: .3rem; }
+
+.form-card { padding: 2rem; }
+.form-card .btn { margin-top: .5rem; }
+
+/* ---------- Estados de reserva ---------- */
+.status {
+  display: inline-block;
+  font-size: .76rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  padding: .3rem .8rem;
+  border-radius: var(--radio-pill);
+}
+.status--pendiente { background: #fdf3e2; color: var(--barro-600); }
+.status--confirmada { background: var(--verde-100); color: var(--verde-800); }
+.status--cancelada { background: #fbeae8; color: #a53a2d; }
+
+/* ---------- Paginación ---------- */
+.pagination { display: flex; justify-content: center; gap: .6rem; margin-top: 2.5rem; }
+.pagination__item {
+  padding: .55rem 1.1rem;
+  border: 1.5px solid var(--arena-200);
+  border-radius: var(--radio-pill);
+  font-size: .9rem;
+  font-weight: 500;
+  color: var(--tinta-600);
+  background: var(--blanco);
+}
+.pagination__item:hover { border-color: var(--verde-600); color: var(--verde-800); }
+.pagination__item--current { background: var(--verde-950); color: #fff; border-color: var(--verde-950); }

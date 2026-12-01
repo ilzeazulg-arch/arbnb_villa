@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Tradiciones · Villa de Allende{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages.css' %}">{% endblock %}
+
+{% block content %}
+<section class="page-head page-head--image">
+  <img class="page-head__bg" src="{% static 'img/galeria/fiestas.jpg' %}" alt="">
+  <div class="container">
+    <p class="eyebrow eyebrow--light">Tradiciones</p>
+    <h1 class="page-head__title">El calendario vivo de la Villa</h1>
+    <p class="page-head__sub">Fiestas patronales, cocina de humo y música que no pide permiso.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="grid grid--3">
+      {% for t in celebraciones %}
+        <article class="spot-card spot-card--tall">
+          <div class="spot-card__media"><img src="{{ t.imagen_url }}" alt="{{ t.nombre }}" loading="lazy"></div>
+          <div class="spot-card__body">
+            {% if t.mes %}<span class="chip">{{ t.get_mes_display }}</span>{% endif %}
+            <h3>{{ t.nombre }}</h3>
+            <p>{{ t.descripcion }}</p>
+          </div>
+        </article>
+      {% empty %}
+        <p class="empty">Muy pronto publicaremos el calendario festivo.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

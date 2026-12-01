@@ -1,0 +1,96 @@
+# Villa de Allende · Estancias & Turismo
+
+Aplicación web estilo **Airbnb** para Villa de Allende, Estado de México (a 30 min de
+Valle de Bravo): alojamientos junto a la laguna, guía turística, artesanías, historia,
+tradiciones, galería fotográfica, sistema de **cuentas de usuario** y **panel de
+administración** propio.
+
+Construida con **Django** (solo Python, sin frameworks de front) y diseño propio con
+CSS factorizado.
+
+## Características
+
+- **Portada tipo Airbnb**: hero a pantalla completa, estancias destacadas, turismo,
+  sección de historia, postales y llamadas a la acción.
+- **Alojamientos**: listado con búsqueda, filtro por tipo y capacidad, paginación y
+  ficha de detalle con widget de reserva (fechas y huéspedes).
+- **Reservas**: registro de reservas para usuarios autenticados, panel "Mis reservas"
+  y cancelación.
+- **Cuentas**: inicio de sesión y creación de cuenta (layout dividido, estilo de la
+  referencia visual).
+- **Contenido de la Villa**: páginas de Turismo, Artesanías, Historia (línea del
+  tiempo) y Tradiciones.
+- **Galería** con mosaico y lightbox.
+- **Panel de administración** (`/panel/`, solo staff): dashboard con métricas,
+  gestión de reservas (confirmar/cancelar), catálogos y accesos rápidos.
+- **Django Admin** (`/admin/`) para CRUD completo de todos los modelos.
+
+## Herencia y factorización (resumen)
+
+- **Plantillas**: todo hereda de `templates/base.html` (bloques `title`, `navbar`,
+  `content`, `footer`, `extra_css`). El panel hereda de `templates/panel/base_panel.html`.
+  Piezas comunes incluidas con `{% include %}`: navbar, footer, avisos, tarjeta de
+  alojamiento y paginación.
+- **CSS**: `static/css/base.css` define variables (`:root`), reset, tipografía,
+  botones, navbar y footer; `components.css` reutiliza esas variables para tarjetas,
+  formularios y estados; `pages.css`, `auth.css` y `panel.css` solo añaden estilos
+  específicos de cada vista. Sin estilos duplicados.
+- **Imágenes**: todas en `static/img/` organizadas por secciones
+  (`alojamientos/`, `turismo/`, `artesanias/`, `galeria/`, `hero/`).
+
+## Puesta en marcha
+
+```bash
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+
+python manage.py migrate
+python manage.py seed_demo       # crea usuarios demo + contenido
+python manage.py runserver
+```
+
+Abre <http://127.0.0.1:8000/>
+
+### Usuarios de demostración
+
+| Usuario     | Contraseña  | Rol                                   |
+|-------------|-------------|---------------------------------------|
+| `admin`     | `villa2024` | Administrador (panel + Django admin)  |
+| `anfitrion` | `villa2024` | Anfitrión de ejemplo                  |
+| `viajero`   | `villa2024` | Viajero con reservas demo             |
+
+> Crea tus propios administradores con `python manage.py createsuperuser`.
+
+## Estructura
+
+```
+villa-allende/
+├── manage.py
+├── requirements.txt
+├── villaallende/          # configuración del proyecto
+├── core/                  # app principal
+│   ├── models.py          # Alojamiento, Reserva, LugarTuristico, Artesanía, Tradición, Foto
+│   ├── views/             # site.py (público) + panel.py (admin)
+│   ├── forms.py           # Registro, Reserva y Búsqueda
+│   ├── admin.py           # Django admin
+│   ├── context.py         # enlaces de navegación compartidos
+│   └── management/commands/seed_demo.py
+├── templates/
+│   ├── base.html          # plantilla madre (herencia)
+│   ├── includes/          # navbar, footer, avisos, tarjetas, paginación
+│   ├── core/              # páginas públicas + auth/
+│   └── panel/             # panel de administración
+└── static/
+    ├── css/               # base, components, pages, auth, panel
+    ├── js/main.js         # menú móvil, navbar al scroll, lightbox
+    └── img/               # imágenes por sección
+```
+
+## Notas
+
+- Las imágenes incluidas son **ilustraciones generadas por código** (placeholders
+  originales, libres de derechos). Sustitúyelas por fotos reales manteniendo las
+  rutas de `static/img/`.
+- El archivo `db.sqlite3` incluido ya trae los datos demo; si prefieres partir de
+  cero, bórralo y ejecuta `migrate` + `seed_demo`.

@@ -1,0 +1,49 @@
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__col">
+      <a href="{% url 'home' %}" class="brand brand--light">
+        <span class="brand__mark" aria-hidden="true">◈</span>
+        <span class="brand__text"><strong>Villa de Allende</strong><small>Estancias & Turismo</small></span>
+      </a>
+      <p class="footer__desc">
+        Hospedaje con alma de sierra: cabañas junto al lago, bosques de pino,
+        artesanía mazahua y la calidez del Estado de México.
+      </p>
+    </div>
+    <div class="footer__col">
+      <h4>Explora</h4>
+      <ul class="footer__links">
+        {% for link in nav_links %}
+          <li><a href="{% url link.url %}">{{ link.label }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div class="footer__col">
+      <h4>Cuenta</h4>
+      <ul class="footer__links">
+        {% if user.is_authenticated %}
+          <li><a href="{% url 'mis-reservas' %}">Mis reservas</a></li>
+          <li><a href="{% url 'reservar' %}">Reservar estancia</a></li>
+          {% if user.is_staff %}<li><a href="{% url 'panel-home' %}">Panel de administración</a></li>{% endif %}
+        {% else %}
+          <li><a href="{% url 'login' %}">Iniciar sesión</a></li>
+          <li><a href="{% url 'registro' %}">Crear cuenta</a></li>
+        {% endif %}
+      </ul>
+    </div>
+    <div class="footer__col">
+      <h4>Visítanos</h4>
+      <ul class="footer__links footer__links--plain">
+        <li>Cabecera municipal, Villa de Allende</li>
+        <li>Estado de México, México</li>
+        <li>A 30 min de Valle de Bravo</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <div class="container footer__bottom-inner">
+      <span>© {% now "Y" %} Villa de Allende · Proyecto demostrativo</span>
+      <span>Hecho con Django en la Sierra Otomí-Mazahua</span>
+    </div>
+  </div>
+</footer>

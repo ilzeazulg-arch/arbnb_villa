@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Reservar estancia · Villa de Allende{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages.css' %}">{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <p class="eyebrow">Nueva reserva</p>
+    <h1 class="page-head__title">Elige tus fechas</h1>
+    <p class="page-head__sub">Completa los datos y el anfitrión confirmará tu estancia.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container narrow">
+    <form method="post" class="card form-card">
+      {% csrf_token %}
+      {% for field in form %}
+        <div class="field">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% if field.errors %}<p class="field__error">{{ field.errors }}</p>{% endif %}
+        </div>
+      {% endfor %}
+      <button type="submit" class="btn btn--primary btn--block">Solicitar reserva</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

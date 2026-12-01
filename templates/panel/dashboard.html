@@ -1,0 +1,75 @@
+{% extends "panel/base_panel.html" %}
+{% block title %}Dashboard · Panel Villa de Allende{% endblock %}
+
+{% block panel_content %}
+<header class="panel-header">
+  <div>
+    <h1>Dashboard</h1>
+    <p>Resumen general de la operación de la Villa.</p>
+  </div>
+</header>
+
+<div class="stats-grid">
+  <article class="stat">
+    <span class="stat__label">Reservas totales</span>
+    <strong class="stat__value">{{ total_reservas }}</strong>
+    <span class="stat__hint">{{ total_pendientes }} pendientes · {{ total_confirmadas }} confirmadas</span>
+  </article>
+  <article class="stat">
+    <span class="stat__label">Noches vendidas (valor)</span>
+    <strong class="stat__value">${{ noches_confirmadas|floatformat:0 }}</strong>
+    <span class="stat__hint">Suma de tarifas de reservas confirmadas</span>
+  </article>
+  <article class="stat">
+    <span class="stat__label">Alojamientos</span>
+    <strong class="stat__value">{{ total_alojamientos }}</strong>
+    <span class="stat__hint">Publicados en el sitio</span>
+  </article>
+  <article class="stat">
+    <span class="stat__label">Usuarios registrados</span>
+    <strong class="stat__value">{{ total_usuarios }}</strong>
+    <span class="stat__hint">Viajeros y administradores</span>
+  </article>
+</div>
+
+<div class="panel-cols">
+  <section class="panel-card">
+    <div class="panel-card__head">
+      <h2>Últimas reservas</h2>
+      <a class="link-arrow" href="{% url 'panel-reservas' %}">Ver todas</a>
+    </div>
+    {% if ultimas_reservas %}
+      <table class="table">
+        <thead><tr><th>Alojamiento</th><th>Huésped</th><th>Fechas</th><th>Estado</th></tr></thead>
+        <tbody>
+          {% for r in ultimas_reservas %}
+            <tr>
+              <td>{{ r.alojamiento.nombre }}</td>
+              <td>{{ r.huesped.get_full_name|default:r.huesped.username }}</td>
+              <td>{{ r.entrada }} → {{ r.salida }}</td>
+              <td><span class="status status--{{ r.estado }}">{{ r.get_estado_display }}</span></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="empty">Todavía no hay reservas registradas.</p>
+    {% endif %}
+  </section>
+
+  <section class="panel-card">
+    <div class="panel-card__head"><h2>Alojamientos por categoría</h2></div>
+    <ul class="bar-list">
+      {% for row in por_categoria %}
+        <li class="bar-list__item">
+          <span class="bar-list__label">{{ row.categoria }}</span>
+          <span class="bar-list__track"><span class="bar-list__fill" style="width: {% widthratio row.total total_alojamientos 100 %}%"></span></span>
+          <span class="bar-list__num">{{ row.total }}</span>
+        </li>
+      {% empty %}
+        <li class="empty">Sin alojamientos.</li>
+      {% endfor %}
+    </ul>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Historia · Villa de Allende{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages.css' %}">{% endblock %}
+
+{% block content %}
+<section class="page-head page-head--image">
+  <img class="page-head__bg" src="{% static 'img/turismo/iglesia-noche.jpg' %}" alt="">
+  <div class="container">
+    <p class="eyebrow eyebrow--light">Historia</p>
+    <h1 class="page-head__title">De Metepec a Villa de Allende</h1>
+    <p class="page-head__sub">Cinco siglos de historia entre montañas, en el occidente del Estado de México.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <ol class="timeline">
+      {% for s in secciones %}
+        <li class="timeline__item">
+          <span class="timeline__dot" aria-hidden="true"></span>
+          <div class="timeline__card card">
+            <h2>{{ s.titulo }}</h2>
+            <p>{{ s.texto }}</p>
+          </div>
+        </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="section section--tinted">
+  <div class="container about-split">
+    <div class="about-split__text">
+      <p class="eyebrow">Datos del municipio</p>
+      <h2 class="section__title">Villa de Allende en cifras</h2>
+      <ul class="checklist">
+        <li>Cabecera: San Miguel Metepec (Villa de Allende)</li>
+        <li>Limita con Valle de Bravo, Villa Victoria, Donato Guerra y Amanalco</li>
+        <li>Parte de su territorio rodea la Laguna de Villa Victoria</li>
+        <li>Gran presencia de lengua mazahua y otomí</li>
+      </ul>
+    </div>
+    <div class="about-split__media">
+      <img src="{% static 'img/turismo/mirador-cerro.jpg' %}" alt="Mirador del cerro" loading="lazy">
+    </div>
+  </div>
+</section>
+{% endblock %}

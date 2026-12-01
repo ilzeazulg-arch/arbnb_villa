@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Iniciar sesión · Villa de Allende{% endblock %}
+{% block body_class %}page-auth{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/auth.css' %}">{% endblock %}
+
+{% block navbar %}{% endblock %}
+{% block footer %}{% endblock %}
+
+{% block content %}
+<div class="auth-split">
+  <aside class="auth-showcase">
+    <img class="auth-showcase__bg" src="{% static 'img/hero/hero-lago.jpg' %}" alt="">
+    <div class="auth-showcase__content">
+      <a href="{% url 'home' %}" class="brand brand--light">
+        <span class="brand__mark" aria-hidden="true">◈</span>
+        <span class="brand__text"><strong>Villa de Allende</strong><small>Edo. de México</small></span>
+      </a>
+      <blockquote>
+        <p>“El lago al amanecer, el bosque al atardecer: la Villa siempre te recibe.”</p>
+      </blockquote>
+    </div>
+  </aside>
+
+  <main class="auth-panel">
+    <div class="auth-panel__inner">
+      <p class="eyebrow">Bienvenido de vuelta</p>
+      <h1>Inicia sesión</h1>
+      <p class="auth-panel__sub">Accede para reservar tu próxima estancia.</p>
+
+      {% if error %}<p class="auth-error">{{ error }}</p>{% endif %}
+
+      <form method="post" class="auth-form">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ next }}">
+        <div class="field">
+          <label for="id_username">Usuario</label>
+          <input type="text" id="id_username" name="username" required autofocus autocomplete="username" placeholder="Tu nombre de usuario">
+        </div>
+        <div class="field">
+          <label for="id_password">Contraseña</label>
+          <input type="password" id="id_password" name="password" required autocomplete="current-password" placeholder="Tu contraseña">
+        </div>
+        <button type="submit" class="btn btn--primary btn--block">Entrar</button>
+      </form>
+
+      <p class="auth-switch">¿No tienes cuenta? <a href="{% url 'registro' %}">Regístrate gratis</a></p>
+      <a class="auth-back" href="{% url 'home' %}">‹ Volver al inicio</a>
+    </div>
+  </main>
+</div>
+{% endblock %}

@@ -1,0 +1,173 @@
+from datetime import timedelta
+
+from django.contrib.auth.models import User
+from django.core.management.base import BaseCommand
+from django.utils import timezone
+
+from core.models import Alojamiento, Artesania, Foto, LugarTuristico, Reserva, Tradicion
+
+ALOJAMIENTOS = [
+    ("Cabaña Mirador del Lago", "cabana-lago", "cabana", 1850, 4, 2, 1, True,
+     "Cabaña de madera a orillas de la laguna, con terraza privadas hacia el agua, chimenea de leña y amaneceres que no se olvidan. Ideal para familias pequeñas que buscan desconexión sin renunciar a comodidades.",
+     "img/alojamientos/cabana-lago.jpg"),
+    ("Refugio del Bosque", "cabana-bosque", "cabana", 1450, 2, 1, 1, True,
+     "Rodeada de pinos y oyameles, esta cabaña íntima es perfecta para parejas: tina exterior bajo las estrellas, fogatero y senderos privados por el bosque.",
+     "img/alojamientos/cabana-bosque.jpg"),
+    ("Loft Estrella Sierra", "loft-noche", "loft", 1250, 2, 1, 1, False,
+     "Loft contemporáneo con techo de cristal para dormir mirando la Vía Láctea. Cocina equipada, escritorio con vista y silencio absoluto a diez minutos de la cabecera municipal.",
+     "img/alojamientos/loft-noche.jpg"),
+    ("Casa de Campo Metepec", "casa-sierra", "casa", 2400, 8, 3, 2, False,
+     "Casa amplia para reuniones familiares, con asador, jardín de complejo y sala de juegos. A cinco minutos del malecón y de los talleres artesanales.",
+     "img/alojamientos/casa-sierra.jpg"),
+    ("Domo Glamping Altiplano", "glamping", "domo", 990, 2, 1, 1, False,
+     "Domo geodésico con calefacción, cama king y ventana panorámica hacia la sierra. La forma más cómoda de acampar a 2,400 metros de altitud.",
+     "img/alojamientos/glamping.jpg"),
+    ("Cabaña Panorámica El Mirador", "cabana-panoramica", "cabana", 1690, 6, 2, 2, True,
+     "En lo alto del cerro, con ventanal de piso a techo y una de las mejores vistas de la laguna. Desayuno de la región disponible bajo petición.",
+     "img/alojamientos/cabana-panoramica.jpg"),
+]
+
+LUGARES = [
+    ("Laguna de Villa Victoria", "laguna-de-villa-victoria", "Agua y deportes",
+     "El embalse de 1947 que baña el municipio: pesca de trucha y lobina, paseos en lancha y kayaks al amanecer, con el reflejo de la sierra como telón.",
+     "img/turismo/lago-valle.jpg", True),
+    ("Mirador del Cerro de la Cruz", "mirador-cerro", "Miradores",
+     "Caminata corta desde la cabecera hasta una explanada con vista de 360°: el pueblo entre pinos, la laguna al fondo y el Valle de Bravo en el horizonte.",
+     "img/turismo/mirador-cerro.jpg", True),
+    ("Bosque de la Sierra de Nanchititla", "sierra-nanchititla", "Naturaleza",
+     "Un bosque templado profundo para senderismo, campismo y observación de aves; de noche, el cielo se llena de estrellas.",
+     "img/turismo/bosque-noche.jpg", False),
+    ("Malecón y muelle local", "malecon-local", "Paseo",
+     "El corazón del pueblo junto al agua: puestos de trucha ahumada, lancheros locales y el mejor atardecer del municipio.",
+     "img/turismo/malecon.jpg", True),
+    ("Cascadas y pozas cercanas", "cascadas-cercanas", "Naturaleza",
+     "En temporada de lluvias, arroyos y cascadas escondidas entre la vegetación, a pocos kilómetros del centro; pregunta por guías comunitarios.",
+     "img/turismo/cascadas.jpg", False),
+    ("Parroquia de San Miguel Arcángel", "parroquia-san-miguel", "Cultura",
+     "El templo histórico de la cabecera, punto de partida de la fiesta patronal en septiembre y testigo de cinco siglos del pueblo.",
+     "img/turismo/iglesia-noche.jpg", False),
+]
+
+ARTESANIAS = [
+    ("Textiles mazahuas", "textiles-mazahuas", "Telar de cintura",
+     "Faldas, quexquémitl y morrales tejidos en telar de cintura con motivos en rojo, azul y verde que cuentan la cosmovisión mazahua. Los talleres de la cabecera venden directo a visitantes.",
+     "img/artesanias/textiles.jpg"),
+    ("Alfarería de barro", "alfareria-barro", "Modelado y cocimiento",
+     "Ollas, cazuelas y figuras decorativas modeladas con barro de la región y cocidas en hornos de leña, una tradición familiar que pasa de madres a hijas.",
+     "img/artesanias/alfareria.jpg"),
+    ("Tallado en madera", "tallado-madera", "Talla y acabado",
+     "Máscaras, juguetes y utensilios tallados en madera de pino por artesanos de las comunidades del municipio.",
+     "img/artesanias/tallado.jpg"),
+    ("Joyería y chaquira", "joyeria-chaquira", "Enchaquirado",
+     "Collares, aretes y pulseras de chaquira con diseños contemporáneos inspirados en los trajes de gala mazahuas.",
+     "img/artesanias/joyeria.jpg"),
+]
+
+TRADICIONES = [
+    ("Fiesta patronal de San Miguel Arcángel", "fiesta-san-miguel", 9,
+     "La celebración más importante del municipio: procesiones, castillos, música de viento y danzas concheras que llenan la cabecera durante más de una semana.",
+     "img/galeria/fiestas.jpg"),
+    ("Día de Muertos en la sierra", "dia-de-muertos", 11,
+     "Las comunidades adornan sus panteones con flores de cempasúchil, arcos de carrizo y pan de muerto; la noche del 1 de noviembre la sierra brilla con velas.",
+     "img/galeria/selva-noche.jpg"),
+    ("Mercado y tianguis dominical", "tianguis-dominical", 1,
+     "Cada domingo las familias mazahuas bajan al tianguis con textiles, fruta de la región, mole y dulces artesanales: el mejor lugar para escuchar mazahua y otomí.",
+     "img/galeria/mercado.jpg"),
+    ("Semana Santa entre los pinos", "semana-santa", 4,
+     "Representaciones de la pasión, visitas a los siete templos y convivios familiares en las casas de campo del municipio.",
+     "img/galeria/pueblo.jpg"),
+    ("Feria de la trucha", "feria-de-la-trucha", 12,
+     "Celebración gastronómica en torno a la trucha criada en la región: ahumada, en papillote, al mojo de ajo y hasta en tacos.",
+     "img/galeria/dulces.jpg"),
+]
+
+FOTOS = [
+    ("Atardecer en la laguna", "El sol cae tras la sierra", "img/galeria/atardecer.jpg", "alta"),
+    ("Pinar bajo la bruma", "Bosques que rodean el municipio", "img/galeria/pinabete.jpg", "media"),
+    ("Tianguis dominical", "Color y sabor mazahua", "img/galeria/mercado.jpg", "media"),
+    ("Noche estrellada", "Cielo sin contaminación lumínica", "img/galeria/selva-noche.jpg", "alta"),
+    ("Deportes acuáticos", "Lanchas y kayaks en el embalse", "img/galeria/deporte-acuatico.jpg", "media"),
+    ("Dulces de la región", "Ate, jamoncillo y morelianas", "img/galeria/dulces.jpg", "corta"),
+    ("Fiestas de la Villa", "Castillos y música de viento", "img/galeria/fiestas.jpg", "media"),
+    ("Vistas del pueblo", "Los techos entre los pinos", "img/galeria/pueblo.jpg", "corta"),
+]
+
+
+class Command(BaseCommand):
+    help = "Pobla la base de datos con contenido demostrativo de Villa de Allende."
+
+    def handle(self, *args, **options):
+        anfitrion, _ = User.objects.get_or_create(
+            username="anfitrion",
+            defaults={"first_name": "María", "last_name": "Hernández", "email": "anfitrion@demo.mx"},
+        )
+        anfitrion.set_password("villa2024")
+        anfitrion.save()
+
+        admin, created = User.objects.get_or_create(
+            username="admin",
+            defaults={"first_name": "Admin", "email": "admin@demo.mx", "is_staff": True, "is_superuser": True},
+        )
+        admin.set_password("villa2024")
+        admin.is_staff = True
+        admin.is_superuser = True
+        admin.save()
+
+        for nombre, slug, cat, precio, cap, hab, banos, dest, desc, img in ALOJAMIENTOS:
+            Alojamiento.objects.update_or_create(
+                slug=slug,
+                defaults={
+                    "nombre": nombre, "categoria": cat, "descripcion": desc,
+                    "precio_noche": precio, "capacidad": cap, "habitaciones": hab,
+                    "banos": banos, "imagen": img, "destacado": dest, "anfitrion": anfitrion,
+                },
+            )
+
+        for nombre, slug, cat, desc, img, dest in LUGARES:
+            LugarTuristico.objects.update_or_create(
+                slug=slug,
+                defaults={"nombre": nombre, "categoria": cat, "descripcion": desc, "imagen": img, "destacado": dest},
+            )
+
+        for nombre, slug, tecnica, desc, img in ARTESANIAS:
+            Artesania.objects.update_or_create(
+                slug=slug,
+                defaults={"nombre": nombre, "tecnica": tecnica, "descripcion": desc, "imagen": img},
+            )
+
+        for nombre, slug, mes, desc, img in TRADICIONES:
+            Tradicion.objects.update_or_create(
+                slug=slug,
+                defaults={"nombre": nombre, "mes": mes, "descripcion": desc, "imagen": img},
+            )
+
+        for titulo, desc, img, alto in FOTOS:
+            Foto.objects.update_or_create(
+                titulo=titulo,
+                defaults={"descripcion": desc, "imagen": img, "alto": alto},
+            )
+
+        if not Reserva.objects.exists():
+            viajero, _ = User.objects.get_or_create(
+                username="viajero",
+                defaults={"first_name": "Luis", "email": "viajero@demo.mx"},
+            )
+            viajero.set_password("villa2024")
+            viajero.save()
+            c1 = Alojamiento.objects.get(slug="cabana-lago")
+            c2 = Alojamiento.objects.get(slug="cabana-bosque")
+            hoy = timezone.localdate()
+            Reserva.objects.create(
+                alojamiento=c1, huesped=viajero,
+                entrada=hoy + timedelta(days=10), salida=hoy + timedelta(days=14),
+                personas=4, estado=Reserva.Estado.CONFIRMADA,
+            )
+            Reserva.objects.create(
+                alojamiento=c2, huesped=viajero,
+                entrada=hoy + timedelta(days=30), salida=hoy + timedelta(days=32),
+                personas=2, estado=Reserva.Estado.PENDIENTE,
+            )
+
+        self.stdout.write(self.style.SUCCESS(
+            f"Datos demo listos · usuarios: admin / villa2024 · viajero / villa2024 · anfitrion / villa2024"
+        ))

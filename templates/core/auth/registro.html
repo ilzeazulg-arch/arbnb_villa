@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Crear cuenta · Villa de Allende{% endblock %}
+{% block body_class %}page-auth{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/auth.css' %}">{% endblock %}
+
+{% block navbar %}{% endblock %}
+{% block footer %}{% endblock %}
+
+{% block content %}
+<div class="auth-split">
+  <aside class="auth-showcase">
+    <img class="auth-showcase__bg" src="{% static 'img/turismo/malecon.jpg' %}" alt="">
+    <div class="auth-showcase__content">
+      <a href="{% url 'home' %}" class="brand brand--light">
+        <span class="brand__mark" aria-hidden="true">◈</span>
+        <span class="brand__text"><strong>Villa de Allende</strong><small>Edo. de México</small></span>
+      </a>
+      <blockquote>
+        <p>“Únete y descubre la sierra: cabañas, lago y tradición.”</p>
+      </blockquote>
+    </div>
+  </aside>
+
+  <main class="auth-panel">
+    <div class="auth-panel__inner">
+      <p class="eyebrow">Nuevo aquí</p>
+      <h1>Crea tu cuenta</h1>
+      <p class="auth-panel__sub">En un minuto estarás reservando tu cabaña.</p>
+
+      <form method="post" class="auth-form">
+        {% csrf_token %}
+        {% for field in form %}
+          <div class="field">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% if field.errors %}<p class="field__error">{{ field.errors }}</p>{% endif %}
+          </div>
+        {% endfor %}
+        <button type="submit" class="btn btn--primary btn--block">Crear cuenta</button>
+      </form>
+
+      <p class="auth-switch">¿Ya tienes cuenta? <a href="{% url 'login' %}">Inicia sesión</a></p>
+      <a class="auth-back" href="{% url 'home' %}">‹ Volver al inicio</a>
+    </div>
+  </main>
+</div>
+{% endblock %}

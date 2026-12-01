@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Turismo · Villa de Allende{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages.css' %}">{% endblock %}
+
+{% block content %}
+<section class="page-head page-head--image">
+  <img class="page-head__bg" src="{% static 'img/turismo/lago-valle.jpg' %}" alt="">
+  <div class="container">
+    <p class="eyebrow eyebrow--light">Turismo</p>
+    <h1 class="page-head__title">Naturaleza, lago y sierra</h1>
+    <p class="page-head__sub">Los imprescindibles de Villa de Allende y sus alrededores.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="grid grid--3">
+      {% for lugar in lugares %}
+        <article class="spot-card spot-card--tall">
+          <div class="spot-card__media"><img src="{{ lugar.imagen_url }}" alt="{{ lugar.nombre }}" loading="lazy"></div>
+          <div class="spot-card__body">
+            <span class="chip">{{ lugar.categoria }}</span>
+            <h3>{{ lugar.nombre }}</h3>
+            <p>{{ lugar.descripcion }}</p>
+          </div>
+        </article>
+      {% empty %}
+        <p class="empty">Muy pronto agregaremos lugares de interés.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--tinted">
+  <div class="container tips">
+    <div class="tips__col">
+      <h3>Cómo llegar</h3>
+      <p>Desde Toluca toma la carretera Toluca–Valle de Bravo y desvíate en San Juan Atequezca; son ~1 h 40 min. Desde Ciudad de México, 2 h 30 min por la México–Toluca.</p>
+    </div>
+    <div class="tips__col">
+      <h3>Mejor época</h3>
+      <p>Noviembre a marzo: cielos despejados y noches frescas. En temporada de lluvias la sierra está en su punto más verde.</p>
+    </div>
+    <div class="tips__col">
+      <h3>No te vayas sin</h3>
+      <p>Paseo en lancha por la laguna, trucha ahumada de la zona y una caminata al mirador del cerro al atardecer.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

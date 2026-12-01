@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Mis reservas · Villa de Allende{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages.css' %}">{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <p class="eyebrow">Hola, {{ user.get_short_name|default:user.username }}</p>
+    <h1 class="page-head__title">Mis reservas</h1>
+    <p class="page-head__sub">Consulta y administra tus estancias en Villa de Allende.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    {% if reservas %}
+      <div class="reservation-list">
+        {% for r in reservas %}
+          <article class="reservation card">
+            <img class="reservation__thumb" src="{{ r.alojamiento.imagen_url }}" alt="{{ r.alojamiento.nombre }}">
+            <div class="reservation__info">
+              <h3>{{ r.alojamiento.nombre }}</h3>
+              <p>{{ r.entrada }} → {{ r.salida }} · {{ r.noches }} noche{{ r.noches|pluralize }} · {{ r.personas }} persona{{ r.personas|pluralize }}</p>
+              <p class="reservation__total"><strong>${{ r.total|floatformat:0 }}</strong> MXN en total</p>
+            </div>
+            <div class="reservation__side">
+              <span class="status status--{{ r.estado }}">{{ r.get_estado_display }}</span>
+              {% if r.estado != 'cancelada' and r.estado != 'confirmada' %}
+                <form method="post" action="{% url 'cancelar-reserva' r.pk %}">
+                  {% csrf_token %}
+                  <button type="submit" class="btn btn--outline btn--sm">Cancelar</button>
+                </form>
+              {% endif %}
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty">
+        <h3>Aún no tienes reservas</h3>
+        <p>Explora nuestras estancias y agenda tu próxima escapada.</p>
+        <a href="{% url 'alojamientos' %}" class="btn btn--primary">Ver alojamientos</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

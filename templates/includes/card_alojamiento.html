@@ -1,0 +1,20 @@
+{% load static %}
+<article class="stay-card">
+  <a href="{% url 'alojamiento-detalle' alojamiento.slug %}" class="stay-card__media">
+    <img src="{{ alojamiento.imagen_url }}" alt="{{ alojamiento.nombre }}" loading="lazy">
+    <span class="stay-card__badge">{{ alojamiento.get_categoria_display }}</span>
+  </a>
+  <div class="stay-card__body">
+    <h3 class="stay-card__title"><a href="{% url 'alojamiento-detalle' alojamiento.slug %}">{{ alojamiento.nombre }}</a></h3>
+    <p class="stay-card__place">{{ alojamiento.ubicacion }}</p>
+    <ul class="stay-card__specs">
+      <li>{{ alojamiento.capacidad }} huéspedes</li>
+      <li>{{ alojamiento.habitaciones }} hab.</li>
+      <li>{{ alojamiento.banos }} baños</li>
+    </ul>
+    <div class="stay-card__foot">
+      <p class="stay-card__price"><strong>${{ alojamiento.precio_noche|floatformat:0 }}</strong> MXN / noche</p>
+      <a href="{% url 'alojamiento-detalle' alojamiento.slug %}" class="btn btn--dark btn--sm">Ver detalle</a>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,37 @@
+{% extends "panel/base_panel.html" %}
+{% block title %}{{ titulo }} · Panel Villa de Allende{% endblock %}
+
+{% block panel_content %}
+<header class="panel-header">
+  <div>
+    <h1>{{ titulo }}</h1>
+    <p>Contenido mostrado en la sección pública.</p>
+  </div>
+  <a class="btn btn--dark" href="/admin/core/{% if seccion == 'turismo' %}lugarturistico{% elif seccion == 'artesanias' %}artesania{% elif seccion == 'tradiciones' %}tradicion{% else %}foto{% endif %}/add/">+ Nuevo</a>
+</header>
+
+<section class="panel-card">
+  {% if items %}
+    <table class="table">
+      <thead><tr><th>Título</th><th>Detalle</th><th>Imagen</th><th></th></tr></thead>
+      <tbody>
+        {% for item in items %}
+          <tr>
+            <td><strong>{% if item.nombre %}{{ item.nombre }}{% else %}{{ item.titulo }}{% endif %}</strong></td>
+            <td>
+              {% if item.tecnica %}{{ item.tecnica }}
+              {% elif item.categoria %}{{ item.categoria }}
+              {% elif item.get_mes_display %}{{ item.get_mes_display }}
+              {% else %}{{ item.descripcion|truncatewords:10 }}{% endif %}
+            </td>
+            <td><img class="table-thumb" src="{{ item.imagen_url }}" alt=""></td>
+            <td><a class="link-arrow" href="/admin/core/{% if seccion == 'turismo' %}lugarturistico{% elif seccion == 'artesanias' %}artesania{% elif seccion == 'tradiciones' %}tradicion{% else %}foto{% endif %}/{{ item.pk }}/change/">Editar</a></td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p class="empty">No hay elementos publicados todavía.</p>
+  {% endif %}
+</section>
+{% endblock %}

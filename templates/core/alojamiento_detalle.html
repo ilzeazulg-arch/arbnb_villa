@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ alojamiento.nombre }} · Villa de Allende{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages.css' %}">{% endblock %}
+
+{% block content %}
+<section class="detail-hero">
+  <div class="container">
+    <a href="{% url 'alojamientos' %}" class="link-arrow">‹ Volver a alojamientos</a>
+    <div class="detail-hero__head">
+      <div>
+        <span class="chip">{{ alojamiento.get_categoria_display }}</span>
+        <h1 class="page-head__title">{{ alojamiento.nombre }}</h1>
+        <p class="page-head__sub">{{ alojamiento.ubicacion }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--flush-top">
+  <div class="container detail-layout">
+    <div class="detail-layout__main">
+      <div class="detail-photo">
+        <img src="{{ alojamiento.imagen_url }}" alt="{{ alojamiento.nombre }}">
+      </div>
+
+      <div class="detail-block">
+        <h2>Sobre este lugar</h2>
+        <p class="lead">{{ alojamiento.descripcion }}</p>
+        <ul class="specs-grid">
+          <li><strong>{{ alojamiento.capacidad }}</strong><span>huéspedes</span></li>
+          <li><strong>{{ alojamiento.habitaciones }}</strong><span>habitaciones</span></li>
+          <li><strong>{{ alojamiento.banos }}</strong><span>baños</span></li>
+          <li><strong>${{ alojamiento.precio_noche|floatformat:0 }}</strong><span>MXN por noche</span></li>
+        </ul>
+      </div>
+
+      <div class="detail-block detail-block--soft">
+        <h2>El anfitrión</h2>
+        <p>
+          {% if alojamiento.anfitrion %}{{ alojamiento.anfitrion.get_full_name|default:alojamiento.anfitrion.username }}{% else %}Equipo Villa de Allende{% endif %}
+          te recibe con recomendaciones locales: dónde comer trucha ahumada, qué mirador
+          visitar al amanecer y cómo llegar al lago caminando.
+        </p>
+      </div>
+    </div>
+
+    <aside class="booking card">
+      <p class="booking__price"><strong>${{ alojamiento.precio_noche|floatformat:0 }}</strong> MXN <span>/ noche</span></p>
+      <h3>Reserva tu estancia</h3>
+      {% if user.is_authenticated %}
+        <form method="post" action="{% url 'reservar' %}">
+          {% csrf_token %}
+          <input type="hidden" name="alojamiento" value="{{ alojamiento.pk }}">
+          <div class="field">
+            <label for="{{ form_reserva.entrada.id_for_label }}">Entrada</label>
+            {{ form_reserva.entrada }}
+          </div>
+          <div class="field">
+            <label for="{{ form_reserva.salida.id_for_label }}">Salida</label>
+            {{ form_reserva.salida }}
+          </div>
+          <div class="field">
+            <label for="{{ form_reserva.personas.id_for_label }}">Huéspedes</label>
+            {{ form_reserva.personas }}
+          </div>
+          {% if form_reserva.non_field_errors or form_reserva.salida.errors %}
+            <p class="field__error">{{ form_reserva.non_field_errors }}{{ form_reserva.salida.errors }}</p>
+          {% endif %}
+          <button type="submit" class="btn btn--primary btn--block">Solicitar reserva</button>
+        </form>
+      {% else %}
+        <p class="booking__hint">Inicia sesión o crea tu cuenta para reservar.</p>
+        <a href="{% url 'login' %}?next={% url 'alojamiento-detalle' alojamiento.slug %}" class="btn btn--primary btn--block">Iniciar sesión</a>
+        <a href="{% url 'registro' %}" class="btn btn--outline btn--block">Crear cuenta</a>
+      {% endif %}
+      <p class="booking__note">Sin cargos por reservar · Cancelación flexible</p>
+    </aside>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2 class="section__title">También te puede gustar</h2>
+    <div class="grid grid--cards">
+      {% for s in similares %}
+        {% include "includes/card_alojamiento.html" %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

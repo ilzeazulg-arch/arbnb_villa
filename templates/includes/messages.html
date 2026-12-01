@@ -1,0 +1,10 @@
+{% if messages %}
+  <div class="container flash-stack">
+    {% for message in messages %}
+      <div class="flash flash--{{ message.tags|default:'info' }}">
+        <span>{{ message }}</span>
+        <button type="button" class="flash__close" aria-label="Cerrar">&times;</button>
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}

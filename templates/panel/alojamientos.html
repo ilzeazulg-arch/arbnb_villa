@@ -1,0 +1,34 @@
+{% extends "panel/base_panel.html" %}
+{% block title %}Alojamientos · Panel Villa de Allende{% endblock %}
+
+{% block panel_content %}
+<header class="panel-header">
+  <div>
+    <h1>Alojamientos</h1>
+    <p>Catálogo de estancias publicado en el sitio.</p>
+  </div>
+  <a class="btn btn--dark" href="/admin/core/alojamiento/add/">+ Nuevo alojamiento</a>
+</header>
+
+<section class="panel-card">
+  {% if alojamientos %}
+    <table class="table">
+      <thead><tr><th>Nombre</th><th>Categoría</th><th>Precio</th><th>Capacidad</th><th>Destacado</th><th></th></tr></thead>
+      <tbody>
+        {% for a in alojamientos %}
+          <tr>
+            <td><strong>{{ a.nombre }}</strong></td>
+            <td>{{ a.get_categoria_display }}</td>
+            <td>${{ a.precio_noche|floatformat:0 }}</td>
+            <td>{{ a.capacidad }}</td>
+            <td>{% if a.destacado %}★{% else %}—{% endif %}</td>
+            <td><a class="link-arrow" href="/admin/core/alojamiento/{{ a.pk }}/change/">Editar</a></td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p class="empty">Aún no hay alojamientos. Crea el primero desde Django Admin.</p>
+  {% endif %}
+</section>
+{% endblock %}

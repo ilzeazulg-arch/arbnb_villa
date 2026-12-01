@@ -1,0 +1,46 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Panel · Villa de Allende{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/base.css' %}">
+  <link rel="stylesheet" href="{% static 'css/panel.css' %}">
+</head>
+<body class="panel-body">
+  <div class="panel-layout">
+    <aside class="sidebar">
+      <a href="{% url 'home' %}" class="brand brand--light sidebar__brand">
+        <span class="brand__mark" aria-hidden="true">◈</span>
+        <span class="brand__text"><strong>Villa de Allende</strong><small>Panel de administración</small></span>
+      </a>
+      <nav class="sidebar__nav">
+        <p class="sidebar__label">Operación</p>
+        <a class="sidebar__link {% if request.resolver_match.url_name == 'panel-home' %}is-active{% endif %}" href="{% url 'panel-home' %}">Dashboard</a>
+        <a class="sidebar__link {% if request.resolver_match.url_name == 'panel-reservas' %}is-active{% endif %}" href="{% url 'panel-reservas' %}">Reservas</a>
+        <a class="sidebar__link {% if request.resolver_match.url_name == 'panel-alojamientos' %}is-active{% endif %}" href="{% url 'panel-alojamientos' %}">Alojamientos</a>
+        <p class="sidebar__label">Contenido</p>
+        <a class="sidebar__link {% if request.resolver_match.url_name == 'panel-catalogo' and request.resolver_match.kwargs.seccion == 'turismo' %}is-active{% endif %}" href="{% url 'panel-catalogo' 'turismo' %}">Lugares turísticos</a>
+        <a class="sidebar__link {% if request.resolver_match.url_name == 'panel-catalogo' and request.resolver_match.kwargs.seccion == 'artesanias' %}is-active{% endif %}" href="{% url 'panel-catalogo' 'artesanias' %}">Artesanías</a>
+        <a class="sidebar__link {% if request.resolver_match.url_name == 'panel-catalogo' and request.resolver_match.kwargs.seccion == 'tradiciones' %}is-active{% endif %}" href="{% url 'panel-catalogo' 'tradiciones' %}">Tradiciones</a>
+        <a class="sidebar__link {% if request.resolver_match.url_name == 'panel-catalogo' and request.resolver_match.kwargs.seccion == 'galeria' %}is-active{% endif %}" href="{% url 'panel-catalogo' 'galeria' %}">Galería</a>
+        <p class="sidebar__label">Sistema</p>
+        <a class="sidebar__link" href="/admin/">Django Admin</a>
+        <a class="sidebar__link" href="{% url 'home' %}">Ver sitio público</a>
+      </nav>
+      <div class="sidebar__foot">
+        <p>{{ user.get_full_name|default:user.username }}</p>
+        <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit" class="btn btn--glass btn--sm btn--block">Cerrar sesión</button></form>
+      </div>
+    </aside>
+    <div class="panel-main">
+      {% include "includes/messages.html" %}
+      {% block panel_content %}{% endblock %}
+    </div>
+  </div>
+</body>
+</html>

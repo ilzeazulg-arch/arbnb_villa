@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Alojamientos · Villa de Allende{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages.css' %}">{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <p class="eyebrow">Estancias & hospedaje</p>
+    <h1 class="page-head__title">Encuentra tu lugar en la sierra</h1>
+    <p class="page-head__sub">Cabañas, casas y lofts seleccionados en Villa de Allende y sus alrededores.</p>
+  </div>
+</section>
+
+<section class="section section--flush-top">
+  <div class="container">
+    <form method="get" class="filters card" role="search">
+      <div class="filters__field filters__field--wide">
+        <label for="{{ form.q.id_for_label }}">{{ form.q.label }}</label>
+        {{ form.q }}
+      </div>
+      <div class="filters__field">
+        <label for="{{ form.categoria.id_for_label }}">{{ form.categoria.label }}</label>
+        {{ form.categoria }}
+      </div>
+      <div class="filters__field">
+        <label for="{{ form.personas.id_for_label }}">{{ form.personas.label }}</label>
+        {{ form.personas }}
+      </div>
+      <button type="submit" class="btn btn--dark filters__submit">Buscar</button>
+    </form>
+
+    <p class="results-count">{{ paginator.count }} estancia{{ paginator.count|pluralize:"s" }} encontradas</p>
+
+    <div class="grid grid--cards">
+      {% for alojamiento in alojamientos %}
+        {% include "includes/card_alojamiento.html" %}
+      {% empty %}
+        <div class="empty">
+          <h3>Sin resultados</h3>
+          <p>No encontramos estancias con esos criterios. Prueba ampliando tu búsqueda.</p>
+        </div>
+      {% endfor %}
+    </div>
+
+    {% if is_paginated %}
+      {% include "includes/pagination.html" %}
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

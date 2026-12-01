@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Villa de Allende · Estancias junto al lago{% endblock %}
+{% block body_class %}page-home{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages.css' %}">{% endblock %}
+
+{% block navbar %}
+<header class="navbar navbar--hero">
+  <div class="container navbar__inner">
+    <a href="{% url 'home' %}" class="brand brand--light">
+      <span class="brand__mark" aria-hidden="true">◈</span>
+      <span class="brand__text"><strong>Villa de Allende</strong><small>Edo. de México</small></span>
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <button class="nav__toggle" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
+      <ul class="nav__links">
+        {% for link in nav_links %}
+          <li><a class="nav__link" href="{% url link.url %}">{{ link.label }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+    <div class="nav__auth">
+      {% if user.is_authenticated %}
+        <a href="{% url 'mis-reservas' %}" class="btn btn--glass btn--sm">Mis reservas</a>
+        {% if user.is_staff %}<a href="{% url 'panel-home' %}" class="btn btn--glass btn--sm">Panel</a>{% endif %}
+        <form method="post" action="{% url 'logout' %}" class="inline-form">{% csrf_token %}<button class="btn btn--glass btn--sm" type="submit">Salir</button></form>
+      {% else %}
+        <a href="{% url 'login' %}" class="btn btn--glass btn--sm">Iniciar sesión</a>
+        <a href="{% url 'registro' %}" class="btn btn--light btn--sm">Crear cuenta</a>
+      {% endif %}
+    </div>
+  </div>
+</header>
+{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <img class="hero__bg" src="{% static 'img/hero/hero-lago.jpg' %}" alt="Atardecer sobre el lago y los bosques de Villa de Allende">
+  <div class="hero__overlay"></div>
+  <div class="container hero__content">
+    <p class="hero__kicker">Sierra Otomí-Mazahua · Estado de México</p>
+    <h1 class="hero__title">Tu cabaña te espera<br>entre el lago y el bosque</h1>
+    <p class="hero__sub">
+      Estancias boutique en Villa de Allende: amaneceres sobre el agua, caminatas entre
+      pinos y noches de estrellas. A solo 30 minutos de Valle de Bravo.
+    </p>
+    <div class="hero__actions">
+      <a href="{% url 'alojamientos' %}" class="btn btn--light btn--lg">Explorar alojamientos</a>
+      <a href="{% url 'turismo' %}" class="btn btn--glass btn--lg">Qué hacer en la zona</a>
+    </div>
+    <dl class="hero__stats">
+      <div><dt>6+</dt><dd>Estancias seleccionadas</dd></div>
+      <div><dt>30 min</dt><dd>De Valle de Bravo</dd></div>
+      <div><dt>2,400 m</dt><dd>Altitud sobre el mar</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section__head">
+      <div>
+        <p class="eyebrow">Estancias destacadas</p>
+        <h2 class="section__title">Favoritas de nuestros viajeros</h2>
+      </div>
+      <a href="{% url 'alojamientos' %}" class="link-arrow">Ver todas</a>
+    </div>
+    <div class="grid grid--cards">
+      {% for alojamiento in destacados %}
+        {% include "includes/card_alojamiento.html" %}
+      {% empty %}
+        <p class="empty">Pronto publicaremos nuevas estancias.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--tinted">
+  <div class="container">
+    <div class="section__head">
+      <div>
+        <p class="eyebrow">Turismo</p>
+        <h2 class="section__title">La Villa y su alrededor</h2>
+      </div>
+      <a href="{% url 'turismo' %}" class="link-arrow">Guía completa</a>
+    </div>
+    <div class="grid grid--3">
+      {% for lugar in lugares %}
+        <article class="spot-card">
+          <div class="spot-card__media"><img src="{{ lugar.imagen_url }}" alt="{{ lugar.nombre }}" loading="lazy"></div>
+          <div class="spot-card__body">
+            <span class="chip">{{ lugar.categoria }}</span>
+            <h3>{{ lugar.nombre }}</h3>
+            <p>{{ lugar.descripcion|truncatewords:22 }}</p>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container about-split">
+    <div class="about-split__media">
+      <img src="{% static 'img/galeria/pinabete.jpg' %}" alt="Bosque de pino en la sierra" loading="lazy">
+      <div class="about-split__badge">
+        <strong>1947</strong>
+        <span>Nace el embalse que<br>transformó la región</span>
+      </div>
+    </div>
+    <div class="about-split__text">
+      <p class="eyebrow">Historia viva</p>
+      <h2 class="section__title">Un pueblo entre montañas, un lago que lo cambió todo</h2>
+      <p>
+        De congregación virreinal a municipio con nombre de insurgente: la historia de
+        Villa de Allende se lee en su parroquia, en sus talleres y en la laguna que hoy
+        refleja sus bosques.
+      </p>
+      <ul class="checklist">
+        <li>Cultura mazahua viva en fiesta, cocina y textil</li>
+        <li>Lago ideal para pesca deportiva y paseos en lancha</li>
+        <li>Senderismo y campismo en la Sierra de Nanchititla</li>
+      </ul>
+      <a href="{% url 'historia' %}" class="btn btn--dark">Conoce la historia</a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--dark">
+  <div class="container">
+    <div class="section__head">
+      <div>
+        <p class="eyebrow eyebrow--light">Galería</p>
+        <h2 class="section__title section__title--light">Postales de la Villa</h2>
+      </div>
+      <a href="{% url 'galeria' %}" class="link-arrow link-arrow--light">Abrir galería</a>
+    </div>
+    <div class="grid grid--gallery grid--gallery-6">
+      {% for foto in fotos %}
+        <figure class="gallery-item gallery-item--{{ foto.alto }}">
+          <img src="{{ foto.imagen_url }}" alt="{{ foto.titulo }}" loading="lazy">
+          <figcaption>{{ foto.titulo }}</figcaption>
+        </figure>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="container cta-band__inner">
+    <div>
+      <h2>¿Listo para tu escape de fin de semana?</h2>
+      <p>Crea tu cuenta y reserva tu estancia en menos de dos minutos.</p>
+    </div>
+    <div class="cta-band__actions">
+      {% if user.is_authenticated %}
+        <a href="{% url 'reservar' %}" class="btn btn--light btn--lg">Reservar ahora</a>
+      {% else %}
+        <a href="{% url 'registro' %}" class="btn btn--light btn--lg">Crear cuenta gratis</a>
+        <a href="{% url 'login' %}" class="btn btn--glass btn--lg">Ya tengo cuenta</a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

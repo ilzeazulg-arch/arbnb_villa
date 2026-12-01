@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Galería · Villa de Allende{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages.css' %}">{% endblock %}
+
+{% block content %}
+<section class="page-head page-head--image">
+  <img class="page-head__bg" src="{% static 'img/galeria/atardecer.jpg' %}" alt="">
+  <div class="container">
+    <p class="eyebrow eyebrow--light">Galería</p>
+    <h1 class="page-head__title">Postales de la Villa</h1>
+    <p class="page-head__sub">Paisajes, sabor y fiesta en imágenes.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="grid grid--gallery">
+      {% for foto in fotos %}
+        <figure class="gallery-item gallery-item--{{ foto.alto }} gallery-item--zoom">
+          <img src="{{ foto.imagen_url }}" alt="{{ foto.titulo }}" loading="lazy">
+          <figcaption>
+            <strong>{{ foto.titulo }}</strong>
+            {% if foto.descripcion %}<span>{{ foto.descripcion }}</span>{% endif %}
+          </figcaption>
+        </figure>
+      {% empty %}
+        <p class="empty">Aún no hay fotografías publicadas.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}
