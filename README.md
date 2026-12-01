@@ -94,3 +94,22 @@ villa-allende/
   rutas de `static/img/`.
 - El archivo `db.sqlite3` incluido ya trae los datos demo; si prefieres partir de
   cero, bórralo y ejecuta `migrate` + `seed_demo`.
+
+## Despliegue en Render (gratis)
+
+1. En [render.com](https://render.com) crea un **Web Service** conectado a este repo
+   (o usa el Blueprint con el archivo `render.yaml` incluido).
+2. Configuración:
+   - **Runtime:** Python 3
+   - **Build Command:** `pip install -r requirements.txt && python manage.py migrate --noinput && python manage.py collectstatic --noinput && python manage.py seed_demo`
+   - **Start Command:** `gunicorn villaallende.wsgi:application`
+   - **Variables de entorno:**
+     - `DJANGO_DEBUG=false`
+     - `DJANGO_SECRET_KEY` → genera una en el botón "Generate"
+     - `CSRF_TRUSTED_ORIGINS` → `https://TU-NOMBRE.onrender.com` (para que funcionen los formularios)
+3. Listo: Render instalará dependencias, migrará, recopilará estáticos, sembrará los
+   datos demo y arrancará con Gunicorn + WhiteNoise.
+
+**Nota importante:** el plan gratuito usa disco efímero; la base SQLite se reinicia en
+cada despliegue (por eso `seed_demo` corre en cada build). Para datos persistentes
+usa un disco pagado o una base de datos Postgres de Render.
