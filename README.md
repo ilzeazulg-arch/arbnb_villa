@@ -101,8 +101,8 @@ villa-allende/
    (o usa el Blueprint con el archivo `render.yaml` incluido).
 2. Configuración:
    - **Runtime:** Python 3
-   - **Build Command:** `pip install -r requirements.txt && python manage.py migrate --noinput && python manage.py collectstatic --noinput && python manage.py seed_demo`
-   - **Start Command:** `gunicorn villaallende.wsgi:application`
+   - **Build Command:** `pip install -r requirements.txt`
+   - **Start Command:** `bash render-start.sh` (migre, recopila estáticos, siembra datos y arranca Gunicorn en cada arranque)
    - **Variables de entorno:**
      - `DJANGO_DEBUG=false`
      - `DJANGO_SECRET_KEY` → genera una en el botón "Generate"
