@@ -122,6 +122,9 @@
   from { opacity: 0; transform: translateY(14px) scale(.97); }
   to   { opacity: 1; transform: none; }
 }
+/* el atributo [hidden] debe ganarle al display:flex de arriba,
+   si no, el panel queda siempre visible y nunca se cierra */
+.temix__panel[hidden] { display: none; }
 .temix[aria-abierto="true"] .temix__flotante { display: none; }
 
 .temix__cabecera {
