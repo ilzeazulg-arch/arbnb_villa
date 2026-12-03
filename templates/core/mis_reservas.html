@@ -5,6 +5,7 @@
 {% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages.css' %}">{% endblock %}
 
 {% block content %}
+{% if request.GET.despegue %}{% include "includes/avion.html" %}{% endif %}
 <section class="page-head">
   <div class="container">
     <p class="eyebrow">Hola, {{ user.get_short_name|default:user.username }}</p>

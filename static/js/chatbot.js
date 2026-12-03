@@ -18,10 +18,22 @@
   const entrada = document.getElementById("temix-entrada");
   const burbuja = document.getElementById("temix-burbuja");
 
+  const nombreUsuario = (raiz.dataset.usuario || "").trim();
+
   const SALUDOS_INICIALES =
-    "¡Hola! Soy <strong>Temix</strong>, el leopardo guía de la Villa 🐆.<br>" +
+    (nombreUsuario
+      ? "¡Hola, <strong>" + escapar(nombreUsuario) + "</strong>! ¡Bienvenido a <strong>Villa de Allende</strong>! 🐆<br>"
+      : "¡Hola! ¡Bienvenido a <strong>Villa de Allende</strong>! 🐆<br>" +
+        "Soy <strong>Temix</strong>, el leopardo guía de la Villa.<br>") +
+    (nombreUsuario ? "Soy <strong>Temix</strong>, tu guía en la Villa.<br>" : "") +
     "Pregúntame por <strong>alojamientos</strong>, <strong>precios</strong>, " +
-    "<strong>qué hacer</strong>, <strong>artesanías</strong>, <strong>tradiciones</strong> o cómo <strong>reservar</strong>.";
+    "<strong>qué hacer</strong>, <strong>artesanías</strong>, <strong>tradiciones</strong> o cómo <strong>reservar</strong>. ¡Estoy para ayudarte!";
+
+  function escapar(t) {
+    const d = document.createElement("div");
+    d.textContent = t;
+    return d.innerHTML;
+  }
 
   const CHIPS = [
     "Ver alojamientos",

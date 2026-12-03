@@ -162,6 +162,10 @@ class ReservaCreateView(CreateView):
     template_name = "core/reserva_nueva.html"
     success_url = reverse_lazy("mis-reservas")
 
+    def get_success_url(self):
+        from django.urls import reverse
+        return reverse("mis-reservas") + "?despegue=1"
+
     def dispatch(self, request, *args, **kwargs):
         if not request.user.is_authenticated:
             messages.info(request, "Inicia sesión para reservar tu estancia.")

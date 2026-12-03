@@ -16,6 +16,37 @@
   animation: temix-flotar 3.4s ease-in-out infinite;
 }
 .temix__flotante:hover { transform: scale(1.06); box-shadow: var(--sombra-lg); animation-play-state: paused; }
+
+/* anillo pulsante: invita a tocar al leopardo */
+.temix__flotante::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 3px solid var(--verde-700, #2c523c);
+  opacity: .7;
+  animation: temix-pulso 2.2s ease-out infinite;
+  pointer-events: none;
+}
+/* puntito de notificación */
+.temix__flotante::before {
+  content: "";
+  position: absolute;
+  top: 6px; right: 6px;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: #e05a3a;
+  border: 2.5px solid #fff;
+  z-index: 2;
+  animation: temix-late 2.2s ease-in-out infinite;
+}
+@keyframes temix-pulso {
+  0%   { transform: scale(1);   opacity: .65; }
+  70%  { transform: scale(1.28); opacity: 0; }
+  100% { transform: scale(1.28); opacity: 0; }
+}
+.temix[aria-abierto="true"] .temix__flotante::after,
+.temix[aria-abierto="true"] .temix__flotante::before { animation: none; opacity: 0; }
 @keyframes temix-flotar {
   0%, 100% { translate: 0 0; }
   50%      { translate: 0 -7px; }

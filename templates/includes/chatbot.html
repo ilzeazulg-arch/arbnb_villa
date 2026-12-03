@@ -1,6 +1,6 @@
 {% load static %}
 <!-- ================= ASISTENTE CECyTEM (leopardo animado) ================= -->
-<div class="temix" id="temix">
+<div class="temix" id="temix" data-usuario="{{ user.get_short_name|default:user.username|default:'' }}">
 
   <!-- Leopardito flotante / botón -->
   <button class="temix__flotante" id="temix-abrir" aria-label="Abrir asistente Temix" title="¿Te ayudo? Soy Temix 🐆">
