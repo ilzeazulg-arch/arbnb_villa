@@ -1,0 +1,44 @@
+{% extends "panel/base_panel.html" %}
+{% block title %}Comentarios · Panel Villa de Allende{% endblock %}
+
+{% block panel_content %}
+<header class="panel-header">
+  <div>
+    <h1>Comentarios</h1>
+    <p>Moderación de la comunidad en todas las secciones.</p>
+  </div>
+  <div class="panel-tabs">
+    <a class="panel-tab {% if not visibilidad %}is-active{% endif %}" href="{% url 'panel-comentarios' %}">Todos</a>
+    <a class="panel-tab {% if visibilidad == 'visibles' %}is-active{% endif %}" href="?visibilidad=visibles">Visibles</a>
+    <a class="panel-tab {% if visibilidad == 'ocultos' %}is-active{% endif %}" href="?visibilidad=ocultos">Ocultos</a>
+  </div>
+</header>
+
+<section class="panel-card">
+  {% if comentarios %}
+    <table class="table">
+      <thead><tr><th>Sección</th><th>Autor</th><th>Comentario</th><th>Fecha</th><th>Estado</th><th>Acción</th></tr></thead>
+      <tbody>
+        {% for c in comentarios %}
+          <tr>
+            <td>{{ c.get_seccion_display }}{% if c.destino %}<br><small>{{ c.destino }}</small>{% endif %}</td>
+            <td>{{ c.nombre }}</td>
+            <td style="max-width:340px">{{ c.texto|truncatewords:20 }}</td>
+            <td>{{ c.creado|date:"d M Y" }}</td>
+            <td>{% if c.visible %}<span class="status status--confirmada">Visible</span>{% else %}<span class="status status--cancelada">Oculto</span>{% endif %}</td>
+            <td>
+              <form method="post" action="{% url 'panel-comentario-estado' c.pk %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn--sm btn--dark">{% if c.visible %}Ocultar{% else %}Mostrar{% endif %}</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% if is_paginated %}{% include "includes/pagination.html" %}{% endif %}
+  {% else %}
+    <p class="empty">No hay comentarios con este filtro.</p>
+  {% endif %}
+</section>
+{% endblock %}

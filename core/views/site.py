@@ -6,15 +6,16 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
 from django.core.paginator import Paginator
 from django.db.models import Q, Sum
-from django.http import HttpResponseForbidden
+from django.http import HttpResponseForbidden, JsonResponse
 from django.urls import reverse_lazy
+from django.contrib.auth.views import redirect_to_login
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST
 from django.views.generic import ListView, DetailView
 from django.views.generic.edit import CreateView
 
 from ..forms import RegistroForm, ReservaForm, BusquedaAlojamientoForm
-from ..models import Alojamiento, Artesania, Foto, LugarTuristico, Reserva, Tradicion
+from ..models import Alojamiento, Artesania, Comentario, Foto, LugarTuristico, Reserva, Tradicion
 
 SECCIONES_HISTORIA = [
     {
@@ -105,26 +106,49 @@ class AlojamientoDetailView(DetailView):
         ctx = super().get_context_data(**kwargs)
         ctx["form_reserva"] = ReservaForm()
         ctx["similares"] = Alojamiento.objects.exclude(pk=self.object.pk)[:3]
+        ctx["comentarios"] = _comentarios_para("alojamiento", self.object.slug)
+        ctx["comentario_seccion"] = "alojamiento"
+        ctx["comentario_destino"] = self.object.slug
         return ctx
 
 
 def turismo(request):
     lugares = LugarTuristico.objects.all()
-    return render(request, "core/turismo.html", {"lugares": lugares})
+    return render(request, "core/turismo.html", {
+        "lugares": lugares,
+        "comentarios": _comentarios_para("turismo"),
+        "comentario_seccion": "turismo",
+        "comentario_destino": "",
+    })
 
 
 def artesanias(request):
     piezas = Artesania.objects.all()
-    return render(request, "core/artesanias.html", {"piezas": piezas})
+    return render(request, "core/artesanias.html", {
+        "piezas": piezas,
+        "comentarios": _comentarios_para("artesanias"),
+        "comentario_seccion": "artesanias",
+        "comentario_destino": "",
+    })
 
 
 def historia(request):
-    return render(request, "core/historia.html", {"secciones": SECCIONES_HISTORIA})
+    return render(request, "core/historia.html", {
+        "secciones": SECCIONES_HISTORIA,
+        "comentarios": _comentarios_para("historia"),
+        "comentario_seccion": "historia",
+        "comentario_destino": "",
+    })
 
 
 def tradiciones(request):
     celebraciones = Tradicion.objects.all()
-    return render(request, "core/tradiciones.html", {"celebraciones": celebraciones})
+    return render(request, "core/tradiciones.html", {
+        "celebraciones": celebraciones,
+        "comentarios": _comentarios_para("tradiciones"),
+        "comentario_seccion": "tradiciones",
+        "comentario_destino": "",
+    })
 
 
 def galeria(request):
@@ -155,10 +179,6 @@ class ReservaCreateView(CreateView):
         form.instance.huesped = self.request.user
         messages.success(self.request, "¡Reserva registrada! El anfitrión la confirmará en breve.")
         return super().form_valid(form)
-
-
-def redirect_to_login(request):
-    return redirect(f"{settings.LOGIN_URL}?next={request.get_full_path()}")
 
 
 @login_required
@@ -223,3 +243,50 @@ def logout_view(request):
     logout(request)
     messages.info(request, "Sesión cerrada. ¡Vuelve pronto!")
     return redirect("home")
+
+
+def _comentarios_para(seccion, destino=""):
+    return (
+        Comentario.objects.filter(seccion=seccion, destino=destino, visible=True)
+        .select_related("usuario")[:20]
+    )
+
+
+@require_POST
+def crear_comentario(request):
+    if not request.user.is_authenticated:
+        messages.info(request, "Inicia sesión para comentar.")
+        return redirect_to_login(request.META.get("HTTP_REFERER") or "/")
+    seccion = request.POST.get("seccion", "")
+    destino = request.POST.get("destino", "").strip()
+    texto = request.POST.get("texto", "").strip()
+    validas = [s[0] for s in Comentario.Seccion.choices]
+    if seccion not in validas or not texto:
+        messages.error(request, "No pudimos publicar tu comentario. Revisa los datos.")
+    else:
+        Comentario.objects.create(
+            seccion=seccion,
+            destino=destino,
+            usuario=request.user,
+            nombre=request.user.get_full_name() or request.user.username,
+            texto=texto[:1000],
+        )
+        messages.success(request, "¡Gracias por tu comentario! Ya está publicado.")
+    origen = request.META.get("HTTP_REFERER") or "/"
+    if url_has_allowed_host_and_scheme(origen, allowed_hosts={request.get_host()}):
+        return redirect(origen)
+    return redirect("home")
+
+
+def api_asistente_alojamientos(request):
+    data = [
+        {
+            "nombre": a.nombre,
+            "slug": a.slug,
+            "categoria": a.get_categoria_display(),
+            "precio": int(a.precio_noche),
+            "capacidad": a.capacidad,
+        }
+        for a in Alojamiento.objects.order_by("precio_noche")[:6]
+    ]
+    return JsonResponse({"alojamientos": data})

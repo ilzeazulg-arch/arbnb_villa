@@ -113,3 +113,15 @@ villa-allende/
 **Nota importante:** el plan gratuito usa disco efímero; la base SQLite se reinicia en
 cada despliegue (por eso `seed_demo` corre en cada build). Para datos persistentes
 usa un disco pagado o una base de datos Postgres de Render.
+
+## Asistente Temix 🐆 y comentarios de la comunidad
+
+- **Temix, el leopardo guía** (esquina inferior derecha): mascota animada en SVG
+  con playera verde **CECyTEM** en plateado. Responde por chat sobre alojamientos y
+  precios (lee datos vivos de `/api/asistente/alojamientos/`), turismo, artesanías,
+  tradiciones, historia, cómo llegar y cómo reservar. Con chips de preguntas rápidas,
+  indicador de escritura y animaciones (cola, parpadeo, respiración).
+- **Comentarios**: secciones de comunidad en Turismo, Artesanías, Historia,
+  Tradiciones y en cada ficha de alojamiento. Solo usuarios con sesión pueden
+  publicar; todos pueden leer. Los administradores los moderan desde
+  **Panel → Comentarios** (mostrar/ocultar).

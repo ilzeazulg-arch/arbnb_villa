@@ -156,3 +156,29 @@ class Foto(models.Model):
     @property
     def imagen_url(self):
         return f"/static/{self.imagen}"
+
+
+class Comentario(models.Model):
+    class Seccion(models.TextChoices):
+        ALOJAMIENTO = "alojamiento", "Alojamiento"
+        TURISMO = "turismo", "Turismo"
+        ARTESANIAS = "artesanias", "Artesanías"
+        HISTORIA = "historia", "Historia"
+        TRADICIONES = "tradiciones", "Tradiciones"
+        GALERIA = "galeria", "Galería"
+
+    seccion = models.CharField(max_length=20, choices=Seccion.choices)
+    destino = models.CharField(max_length=140, blank=True)
+    usuario = models.ForeignKey(User, null=True, blank=True, on_delete=models.SET_NULL, related_name="comentarios")
+    nombre = models.CharField(max_length=80)
+    texto = models.TextField(max_length=1000)
+    visible = models.BooleanField(default=True)
+    creado = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-creado"]
+        verbose_name = "Comentario"
+        verbose_name_plural = "Comentarios"
+
+    def __str__(self):
+        return f"{self.get_seccion_display()} · {self.nombre}"

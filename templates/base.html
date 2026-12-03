@@ -11,6 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{% static 'css/base.css' %}">
   <link rel="stylesheet" href="{% static 'css/components.css' %}">
+  <link rel="stylesheet" href="{% static 'css/chatbot.css' %}">
   {% block extra_css %}{% endblock %}
 </head>
 <body class="{% block body_class %}{% endblock %}">
@@ -22,7 +23,9 @@
   </main>
 
   {% block footer %}{% include "includes/footer.html" %}{% endblock %}
+  {% include "includes/chatbot.html" %}
   <script src="{% static 'js/main.js' %}" defer></script>
+  <script src="{% static 'js/chatbot.js' %}" defer></script>
   {% block extra_js %}{% endblock %}
 </body>
 </html>

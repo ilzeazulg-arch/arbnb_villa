@@ -1,0 +1,47 @@
+<section class="comentarios section--flush-top">
+  <div class="container">
+    <div class="section__head">
+      <div>
+        <p class="eyebrow">Comunidad</p>
+        <h2 class="section__title">Lo que dicen los viajeros</h2>
+      </div>
+    </div>
+
+    {% if comentarios %}
+      <div class="comentarios__lista">
+        {% for c in comentarios %}
+          <article class="comentario card">
+            <div class="comentario__avatar" aria-hidden="true">{{ c.nombre|slice:":1"|upper }}</div>
+            <div class="comentario__cuerpo">
+              <header class="comentario__meta">
+                <strong>{{ c.nombre }}</strong>
+                <span>{{ c.creado|date:"d M Y" }}</span>
+              </header>
+              <p>{{ c.texto }}</p>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="comentarios__vacio">Aún no hay comentarios aquí. ¡Sé el primero en opinar!</p>
+    {% endif %}
+
+    <div class="comentarios__form card">
+      <h3>Déjanos tu comentario</h3>
+      {% if user.is_authenticated %}
+        <form method="post" action="{% url 'crear-comentario' %}">
+          {% csrf_token %}
+          <input type="hidden" name="seccion" value="{{ comentario_seccion }}">
+          <input type="hidden" name="destino" value="{{ comentario_destino }}">
+          <div class="field">
+            <label for="id_comentario_texto">Tu comentario</label>
+            <textarea id="id_comentario_texto" name="texto" rows="3" maxlength="1000" required placeholder="Comparte tu experiencia o recomendación…"></textarea>
+          </div>
+          <button type="submit" class="btn btn--primary">Publicar comentario</button>
+        </form>
+      {% else %}
+        <p>¿Visitaste la Villa? <a class="link-arrow" href="{% url 'login' %}">Inicia sesión</a> o <a class="link-arrow" href="{% url 'registro' %}">crea tu cuenta</a> para comentar.</p>
+      {% endif %}
+    </div>
+  </div>
+</section>

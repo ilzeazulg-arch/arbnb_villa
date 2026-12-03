@@ -6,7 +6,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 from django.views.generic import ListView
 
-from ..models import Alojamiento, Artesania, Foto, LugarTuristico, Reserva, Tradicion, User
+from ..models import Alojamiento, Artesania, Comentario, Foto, LugarTuristico, Reserva, Tradicion, User
 
 
 class StaffRequiredMixin(UserPassesTestMixin):
@@ -99,3 +99,34 @@ class PanelCatalogoView(StaffRequiredMixin, ListView):
         ctx["seccion"] = self.kwargs["seccion"]
         ctx["titulo"] = self.modelo._meta.verbose_name_plural
         return ctx
+
+
+class PanelComentariosView(StaffRequiredMixin, ListView):
+    template_name = "panel/comentarios.html"
+    context_object_name = "comentarios"
+    paginate_by = 20
+
+    def get_queryset(self):
+        qs = Comentario.objects.select_related("usuario").order_by("-creado")
+        seccion = self.request.GET.get("seccion", "")
+        visibilidad = self.request.GET.get("visibilidad", "")
+        if seccion:
+            qs = qs.filter(seccion=seccion)
+        if visibilidad == "ocultos":
+            qs = qs.filter(visible=False)
+        elif visibilidad == "visibles":
+            qs = qs.filter(visible=True)
+        return qs
+
+
+@require_POST
+def panel_comentario_estado(request, pk):
+    if not request.user.is_staff:
+        messages.error(request, "No autorizado.")
+        return redirect("home")
+    comentario = get_object_or_404(Comentario, pk=pk)
+    comentario.visible = not comentario.visible
+    comentario.save()
+    estado = "visible" if comentario.visible else "oculto"
+    messages.success(request, f"Comentario #{comentario.pk} ahora es {estado}.")
+    return redirect("panel-comentarios")

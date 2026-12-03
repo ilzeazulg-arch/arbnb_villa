@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Alojamiento, Artesania, Foto, LugarTuristico, Reserva, Tradicion
+from .models import Alojamiento, Artesania, Comentario, Foto, LugarTuristico, Reserva, Tradicion
 
 admin.site.site_header = "Villa de Allende — Administración"
 admin.site.site_title = "Villa de Allende"
@@ -45,3 +45,10 @@ class TradicionAdmin(admin.ModelAdmin):
 @admin.register(Foto)
 class FotoAdmin(admin.ModelAdmin):
     list_display = ("titulo", "alto")
+
+
+@admin.register(Comentario)
+class ComentarioAdmin(admin.ModelAdmin):
+    list_display = ("seccion", "nombre", "visible", "creado")
+    list_filter = ("seccion", "visible")
+    search_fields = ("nombre", "texto")

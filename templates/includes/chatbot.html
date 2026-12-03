@@ -1,0 +1,115 @@
+{% load static %}
+<!-- ================= ASISTENTE CECyTEM (leopardo animado) ================= -->
+<div class="temix" id="temix">
+
+  <!-- Leopardito flotante / botón -->
+  <button class="temix__flotante" id="temix-abrir" aria-label="Abrir asistente Temix" title="¿Te ayudo? Soy Temix 🐆">
+    <svg class="leopard" viewBox="0 0 120 150" aria-hidden="true">
+      <defs>
+        <linearGradient id="temix-plata" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#f4f6f8"/>
+          <stop offset="45%" stop-color="#c7ced6"/>
+          <stop offset="100%" stop-color="#8d979f"/>
+        </linearGradient>
+        <radialGradient id="temix-pelo" cx="50%" cy="35%" r="80%">
+          <stop offset="0%" stop-color="#f7d878"/>
+          <stop offset="70%" stop-color="#e8b84b"/>
+          <stop offset="100%" stop-color="#c9942f"/>
+        </radialGradient>
+      </defs>
+
+      <!-- cola (animada) -->
+      <g class="leopard__cola">
+        <path d="M92 118 C 116 112, 118 88, 102 78" fill="none" stroke="#e8b84b" stroke-width="9" stroke-linecap="round"/>
+        <path d="M102 78 C 97 75, 94 71, 95 66" fill="none" stroke="#3a2a1a" stroke-width="9" stroke-linecap="round"/>
+        <circle cx="88" cy="102" r="2.4" fill="#8a5f22"/>
+        <circle cx="103" cy="93" r="2.4" fill="#8a5f22"/>
+      </g>
+
+      <!-- patas -->
+      <rect x="42" y="126" width="12" height="14" rx="5" fill="#d9a83f"/>
+      <rect x="66" y="126" width="12" height="14" rx="5" fill="#d9a83f"/>
+
+      <!-- playera verde CECyTEM -->
+      <g class="leopard__cuerpo">
+        <path d="M36 96 q 24 12 48 0 l 4 30 q -28 8 -56 0 Z" fill="#1f8a4c"/>
+        <rect x="30" y="96" width="12" height="26" rx="6" fill="#1f8a4c"/>
+        <rect x="78" y="96" width="12" height="26" rx="6" fill="#1f8a4c"/>
+        <text x="60" y="116" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="800" letter-spacing="0.5" fill="url(#temix-plata)">CECyTEM</text>
+      </g>
+
+      <!-- orejas -->
+      <circle cx="38" cy="26" r="9" fill="#e8b84b"/>
+      <circle cx="38" cy="26" r="4.5" fill="#a06c9a" opacity="0.85"/>
+      <circle cx="82" cy="26" r="9" fill="#e8b84b"/>
+      <circle cx="82" cy="26" r="4.5" fill="#a06c9a" opacity="0.85"/>
+
+      <!-- cabeza -->
+      <circle cx="60" cy="50" r="27" fill="url(#temix-pelo)"/>
+      <!-- manchas -->
+      <circle cx="40" cy="44" r="2.6" fill="#8a5f22"/>
+      <circle cx="80" cy="44" r="2.6" fill="#8a5f22"/>
+      <circle cx="45" cy="30" r="2.2" fill="#8a5f22"/>
+      <circle cx="75" cy="30" r="2.2" fill="#8a5f22"/>
+
+      <!-- ojos (parpadean) -->
+      <g class="leopard__ojos">
+        <ellipse cx="51" cy="47" rx="5.2" ry="5.6" fill="#fff8ec"/>
+        <ellipse cx="69" cy="47" rx="5.2" ry="5.6" fill="#fff8ec"/>
+        <circle class="leopard__pupila" cx="51" cy="47.5" r="2.6" fill="#221a10"/>
+        <circle class="leopard__pupila" cx="69" cy="47.5" r="2.6" fill="#221a10"/>
+        <circle cx="52.2" cy="46.3" r="0.9" fill="#fff"/>
+        <circle cx="70.2" cy="46.3" r="0.9" fill="#fff"/>
+        <rect class="leopard__parpado" x="45" y="40.5" width="12.5" height="0" fill="#e8b84b"/>
+        <rect class="leopard__parpado leopard__parpado--der" x="62.5" y="40.5" width="12.5" height="0" fill="#e8b84b"/>
+      </g>
+
+      <!-- hocico -->
+      <ellipse cx="60" cy="58" rx="9" ry="6.5" fill="#f7ecd2"/>
+      <path d="M57 55 h6 l-3 3.4 Z" fill="#7c4b52"/>
+      <path d="M60 58.5 q 0 3 -3.4 3.6 M60 58.5 q 0 3 3.4 3.6" fill="none" stroke="#5a4632" stroke-width="1.1" stroke-linecap="round"/>
+      <!-- bigotes -->
+      <path d="M45 56 h-9 M45 59 l-8.5 2.6 M75 56 h9 M75 59 l8.5 2.6" stroke="#5a4632" stroke-width="1" stroke-linecap="round"/>
+    </svg>
+    <span class="temix__burbuja" id="temix-burbuja">¡Hola! ¿Te ayudo?</span>
+  </button>
+
+  <!-- Panel de conversación -->
+  <section class="temix__panel" id="temix-panel" hidden aria-label="Asistente Temix">
+    <header class="temix__cabecera">
+      <span class="temix__mini" aria-hidden="true">
+        <svg viewBox="0 0 120 150"><use href="#temix-avatar-full"/></svg>
+      </span>
+      <div class="temix__titulo">
+        <strong>Temix · Asistente de la Villa</strong>
+        <small><span class="temix__plata">CECyTEM</span> · en línea</small>
+      </div>
+      <button class="temix__cerrar" id="temix-cerrar" aria-label="Cerrar asistente">&times;</button>
+    </header>
+    <div class="temix__mensajes" id="temix-mensajes" aria-live="polite"></div>
+    <div class="temix__chips" id="temix-chips"></div>
+    <form class="temix__form" id="temix-form">
+      <input type="text" id="temix-entrada" placeholder="Escríbeme tu pregunta…" autocomplete="off" maxlength="200">
+      <button type="submit" aria-label="Enviar">➤</button>
+    </form>
+  </section>
+</div>
+
+<!-- definición compartida del avatar -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="temix-plata-mini" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f4f6f8"/><stop offset="100%" stop-color="#98a1aa"/>
+    </linearGradient>
+  </defs>
+  <symbol id="temix-avatar-full" viewBox="0 0 120 150">
+    <circle cx="60" cy="50" r="27" fill="#e8b84b"/>
+    <circle cx="38" cy="26" r="9" fill="#e8b84b"/><circle cx="82" cy="26" r="9" fill="#e8b84b"/>
+    <ellipse cx="51" cy="47" rx="5.2" ry="5.6" fill="#fff8ec"/><ellipse cx="69" cy="47" rx="5.2" ry="5.6" fill="#fff8ec"/>
+    <circle cx="51" cy="47.5" r="2.6" fill="#221a10"/><circle cx="69" cy="47.5" r="2.6" fill="#221a10"/>
+    <ellipse cx="60" cy="58" rx="9" ry="6.5" fill="#f7ecd2"/>
+    <path d="M57 55 h6 l-3 3.4 Z" fill="#7c4b52"/>
+    <path d="M36 96 q 24 12 48 0 l 4 30 q -28 8 -56 0 Z" fill="#1f8a4c"/>
+    <text x="60" y="116" text-anchor="middle" font-family="Inter, Arial" font-size="9.5" font-weight="800" fill="url(#temix-plata-mini)">CECyTEM</text>
+  </symbol>
+</svg>

@@ -13,6 +13,8 @@ from .site import (
     mis_reservas,
     tradiciones,
     turismo,
+    crear_comentario,
+    api_asistente_alojamientos,
 )
 from .panel import (
     PanelAlojamientosView,
@@ -20,4 +22,6 @@ from .panel import (
     PanelReservasView,
     panel_home,
     panel_reserva_estado,
+    PanelComentariosView,
+    panel_comentario_estado,
 )

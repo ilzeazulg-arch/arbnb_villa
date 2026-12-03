@@ -1,7 +1,7 @@
 from django import forms
 from django.contrib.auth.models import User
 
-from .models import Alojamiento, Reserva
+from .models import Alojamiento, Comentario, Reserva
 
 
 class RegistroForm(forms.ModelForm):
@@ -88,3 +88,15 @@ class BusquedaAlojamientoForm(forms.Form):
         label="Huéspedes",
         choices=[("", "Cualquiera")] + [(str(n), str(n)) for n in range(1, 13)],
     )
+
+
+class ComentarioForm(forms.ModelForm):
+    class Meta:
+        model = Comentario
+        fields = ["texto"]
+        widgets = {
+            "texto": forms.Textarea(attrs={
+                "rows": 3,
+                "placeholder": "Comparte tu experiencia o recomendación…",
+            }),
+        }

@@ -4,7 +4,7 @@ from django.contrib.auth.models import User
 from django.core.management.base import BaseCommand
 from django.utils import timezone
 
-from core.models import Alojamiento, Artesania, Foto, LugarTuristico, Reserva, Tradicion
+from core.models import Alojamiento, Artesania, Comentario, Foto, LugarTuristico, Reserva, Tradicion
 
 ALOJAMIENTOS = [
     ("Cabaña Mirador del Lago", "cabana-lago", "cabana", 1850, 4, 2, 1, True,
@@ -168,6 +168,28 @@ class Command(BaseCommand):
                 personas=2, estado=Reserva.Estado.PENDIENTE,
             )
 
+        usuario_demo = User.objects.filter(username="viajero").first()
+        for seccion, destino, nombre, texto in COMENTARIOS_DEMO:
+            Comentario.objects.get_or_create(
+                seccion=seccion, destino=destino, nombre=nombre,
+                defaults={
+                    "texto": texto,
+                    "usuario": usuario_demo if nombre == "Luis" else None,
+                    "visible": True,
+                },
+            )
+
         self.stdout.write(self.style.SUCCESS(
             f"Datos demo listos · usuarios: admin / villa2024 · viajero / villa2024 · anfitrion / villa2024"
         ))
+
+
+COMENTARIOS_DEMO = [
+    ("turismo", "", "Luis", "El mirador al atardecer es otro nivel, lleven cámara y suéter."),
+    ("turismo", "", "Marifer", "La trucha ahumada del malecón… no la supera nada. 🔥"),
+    ("artesanias", "", "Carlos", "Compré un quexquémitl directo con las artesanas, calidad hermosa."),
+    ("historia", "", "Ana", "Me encantó la línea del tiempo, la historia del embalse es fascinante."),
+    ("tradiciones", "", "Diego", "Fui a la fiesta patronal en septiembre, las danzas son impresionantes."),
+    ("alojamiento", "cabana-lago", "Sofía", "La terraza al amanecer no tiene precio. Repetimos seguro. 🐆"),
+    ("alojamiento", "cabana-bosque", "Mariana", "Perfecta para desconectar; la tina exterior es mágica."),
+]
