@@ -428,3 +428,43 @@
     animation-duration: .01s !important;
   }
 }
+
+/* ================== Mapa en tiempo real ================== */
+.mapa-caja {
+  margin-top: 1.4rem;
+  border-radius: var(--radio-lg, 16px);
+  overflow: hidden;
+  border: 1px solid var(--arena-200, #eee0cd);
+  box-shadow: var(--sombra-md);
+  background: var(--blanco, #fff);
+}
+.mapa { height: 460px; width: 100%; z-index: 1; }
+.mapa__panel {
+  display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+  padding: .9rem 1.2rem;
+  border-top: 1px solid var(--arena-200, #eee0cd);
+}
+.mapa__estado { margin: 0; font-size: .88rem; color: #5a6b60; }
+.mapa-pin { background: none; border: none; }
+.mapa-pin__punto {
+  display: block; width: 18px; height: 18px;
+  border-radius: 50% 50% 50% 0;
+  rotate: -45deg;
+  background: #1f8a4c;
+  border: 3px solid #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,.35);
+  animation: pin-late 2s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+.mapa-pin__punto--yo { background: #e05a3a; }
+@keyframes pin-late {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.15); }
+}
+/* animaciones de aparición al hacer scroll */
+.revelar { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; }
+.revelar--visto { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .revelar { opacity: 1; transform: none; transition: none; }
+  .mapa-pin__punto { animation: none; }
+}

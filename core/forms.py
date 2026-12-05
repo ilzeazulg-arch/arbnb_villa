@@ -14,6 +14,11 @@ class RegistroForm(forms.ModelForm):
         widget=forms.PasswordInput(attrs={"placeholder": "Repite la contraseña"}),
     )
 
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        # el correo es obligatorio: ahí llega la verificación
+        self.fields["email"].required = True
+
     class Meta:
         model = User
         fields = ["username", "first_name", "email"]

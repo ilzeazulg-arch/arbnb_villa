@@ -1,0 +1,12 @@
+¡Tu reserva está registrada!
+
+Cabaña: {{ reserva.alojamiento.nombre }}
+Entrada: {{ reserva.entrada|date:"d/m/Y" }}
+Salida:  {{ reserva.salida|date:"d/m/Y" }}
+Personas: {{ reserva.personas }}
+Total estimado: ${{ reserva.total }} MXN
+
+Puedes ver el estado de tu reserva en:
+{{ enlace }}
+
+— Villa de Allende, Estado de México 🏞️

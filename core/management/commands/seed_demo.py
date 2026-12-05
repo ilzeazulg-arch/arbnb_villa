@@ -123,11 +123,25 @@ class Command(BaseCommand):
                 },
             )
 
+        COORDENADAS = {
+            "laguna-de-villa-victoria": (19.3405, -100.2118),
+            "mirador-cerro": (19.3722, -100.1285),
+            "sierra-nanchititla": (18.9831, -100.2822),
+            "malecon-local": (19.3712, -100.1265),
+            "cascadas-cercanas": (19.2988, -100.1788),
+            "parroquia-san-miguel": (19.3739, -100.1249),
+        }
         for nombre, slug, cat, desc, img, dest in LUGARES:
+            lat, lng = COORDENADAS.get(slug, (None, None))
             LugarTuristico.objects.update_or_create(
                 slug=slug,
-                defaults={"nombre": nombre, "categoria": cat, "descripcion": desc, "imagen": img, "destacado": dest},
+                defaults={"nombre": nombre, "categoria": cat, "descripcion": desc, "imagen": img,
+                          "destacado": dest, "lat": lat, "lng": lng},
             )
+
+        # asegura coordenadas también en bases ya sembradas
+        for slug, (lat, lng) in COORDENADAS.items():
+            LugarTuristico.objects.filter(slug=slug).update(lat=lat, lng=lng)
 
         for nombre, slug, tecnica, desc, img in ARTESANIAS:
             Artesania.objects.update_or_create(
@@ -170,14 +184,16 @@ class Command(BaseCommand):
 
         usuario_demo = User.objects.filter(username="viajero").first()
         for seccion, destino, nombre, texto in COMENTARIOS_DEMO:
-            Comentario.objects.get_or_create(
+            existente = Comentario.objects.filter(
                 seccion=seccion, destino=destino, nombre=nombre,
-                defaults={
-                    "texto": texto,
-                    "usuario": usuario_demo if nombre == "Luis" else None,
-                    "visible": True,
-                },
-            )
+            ).first()
+            if existente is None:
+                Comentario.objects.create(
+                    seccion=seccion, destino=destino, nombre=nombre,
+                    texto=texto,
+                    usuario=usuario_demo if nombre == "Luis" else None,
+                    visible=True,
+                )
 
         self.stdout.write(self.style.SUCCESS(
             f"Datos demo listos · usuarios: admin / villa2024 · viajero / villa2024 · anfitrion / villa2024"

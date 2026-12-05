@@ -44,3 +44,22 @@ document.addEventListener("DOMContentLoaded", () => {
     if (e.key === "Escape") lightbox.classList.remove("is-open");
   });
 });
+
+// Aparición suave de tarjetas al hacer scroll (revelar)
+(function () {
+  const SELECTOR = ".spot-card, .craft-row, .gallery-item, .card-aloj, .stat, .tips__col";
+  const objetivos = document.querySelectorAll(SELECTOR);
+  if (!objetivos.length || !("IntersectionObserver" in window)) return;
+
+  objetivos.forEach((el) => el.classList.add("revelar"));
+  const io = new IntersectionObserver((entradas) => {
+    entradas.forEach((e, i) => {
+      if (e.isIntersecting) {
+        e.target.style.transitionDelay = Math.min(i * 60, 240) + "ms";
+        e.target.classList.add("revelar--visto");
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  objetivos.forEach((el) => io.observe(el));
+})();

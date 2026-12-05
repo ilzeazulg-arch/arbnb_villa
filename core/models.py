@@ -76,6 +76,8 @@ class LugarTuristico(models.Model):
     descripcion = models.TextField()
     imagen = models.CharField(max_length=200, default="img/turismo/lago-valle.jpg")
     destacado = models.BooleanField(default=False)
+    lat = models.DecimalField(max_digits=9, decimal_places=6, null=True, blank=True, verbose_name="Latitud")
+    lng = models.DecimalField(max_digits=9, decimal_places=6, null=True, blank=True, verbose_name="Longitud")
 
     class Meta:
         ordering = ["nombre"]
@@ -182,3 +184,45 @@ class Comentario(models.Model):
 
     def __str__(self):
         return f"{self.get_seccion_display()} · {self.nombre}"
+
+
+class TokenVerificacion(models.Model):
+    """Token para verificar el correo electrónico de un usuario nuevo."""
+    usuario = models.OneToOneField(User, on_delete=models.CASCADE, related_name="token_verificacion")
+    token = models.CharField(max_length=64, unique=True)
+    creado = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        verbose_name = "Token de verificación"
+        verbose_name_plural = "Tokens de verificación"
+
+    def __str__(self):
+        return f"{self.usuario.username} · {self.token[:8]}…"
+
+
+class Notificacion(models.Model):
+    """Registro de mensajes enviados (correo / WhatsApp)."""
+    class Canal(models.TextChoices):
+        CORREO = "correo", "Correo electrónico"
+        WHATSAPP = "whatsapp", "WhatsApp"
+
+    class Estado(models.TextChoices):
+        ENVIADO = "enviado", "Enviado"
+        PENDIENTE = "pendiente", "Pendiente (sin credenciales)"
+        ERROR = "error", "Error"
+
+    canal = models.CharField(max_length=12, choices=Canal.choices)
+    estado = models.CharField(max_length=12, choices=Estado.choices, default=Estado.PENDIENTE)
+    destino = models.CharField(max_length=160)
+    asunto = models.CharField(max_length=200, blank=True)
+    cuerpo = models.TextField(blank=True)
+    detalle = models.TextField(blank=True)  # error o nota del servidor
+    creado = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-creado"]
+        verbose_name = "Notificación"
+        verbose_name_plural = "Notificaciones"
+
+    def __str__(self):
+        return f"{self.canal} → {self.destino} ({self.estado})"

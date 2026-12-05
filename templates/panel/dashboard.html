@@ -1,6 +1,10 @@
 {% extends "panel/base_panel.html" %}
 {% block title %}Dashboard · Panel Villa de Allende{% endblock %}
 
+{% block extra_head %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+{% endblock %}
+
 {% block panel_content %}
 <header class="panel-header">
   <div>
@@ -72,4 +76,137 @@
     </ul>
   </section>
 </div>
+
+<!-- ==================== GRÁFICAS DE ESTADÍSTICAS ==================== -->
+<section class="panel-card graficas">
+  <div class="panel-card__head">
+    <h2>Estadísticas</h2>
+    <small class="graficas__nota">Datos en vivo de la base de datos</small>
+  </div>
+  <div class="graficas__grid">
+    <div class="grafica-caja">
+      <h3>Reservas por mes</h3>
+      <canvas id="g-reservas" height="230"></canvas>
+    </div>
+    <div class="grafica-caja">
+      <h3>Usuarios nuevos por mes</h3>
+      <canvas id="g-usuarios" height="230"></canvas>
+    </div>
+    <div class="grafica-caja">
+      <h3>Reservas por estado</h3>
+      <canvas id="g-estados" height="230"></canvas>
+    </div>
+    <div class="grafica-caja">
+      <h3>Top alojamientos (nº de reservas)</h3>
+      <canvas id="g-top" height="230"></canvas>
+    </div>
+    <div class="grafica-caja grafica-caja--ancha">
+      <h3>Comentarios por sección</h3>
+      <canvas id="g-comentarios" height="200"></canvas>
+    </div>
+  </div>
+</section>
+
+<section class="panel-card graficas">
+  <div class="panel-card__head">
+    <h2>Notificaciones enviadas</h2>
+    <a class="link-arrow" href="/admin/core/notificacion/">Ver historial</a>
+  </div>
+  {% if notificaciones %}
+    <table class="table">
+      <thead><tr><th>Canal</th><th>Destino</th><th>Estado</th><th>Fecha</th></tr></thead>
+      <tbody>
+        {% for n in notificaciones %}
+          <tr>
+            <td>{{ n.get_canal_display }}</td>
+            <td>{{ n.destino }}</td>
+            <td><span class="status status--{{ n.estado }}">{{ n.get_estado_display }}</span></td>
+            <td>{{ n.creado|date:"d/m/Y H:i" }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p class="empty">Aún no se ha enviado ninguna notificación (correo/WhatsApp).</p>
+  {% endif %}
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+(function () {
+  const VERDE = "#2c523c", VERDE_CLARO = "#5c9a72", BARRO = "#b06a3b",
+        ARENA = "#d9c9a8", ROJO = "#e05a3a", GRIS = "#8d979f";
+  Chart.defaults.font.family = "Inter, sans-serif";
+  Chart.defaults.color = "#4a5a51";
+
+  fetch("/panel/api/estadisticas/", { headers: { "Accept": "application/json" } })
+    .then(r => { if (!r.ok) throw new Error("sin datos"); return r.json(); })
+    .then(d => {
+      /* reservas por mes */
+      new Chart(document.getElementById("g-reservas"), {
+        type: "line",
+        data: {
+          labels: d.meses,
+          datasets: [{
+            label: "Reservas",
+            data: d.reservas_por_mes,
+            borderColor: VERDE,
+            backgroundColor: "rgba(44,82,60,.12)",
+            fill: true, tension: .35,
+            pointBackgroundColor: VERDE, pointRadius: 4,
+          }]
+        },
+        options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } }
+      });
+
+      /* usuarios por mes */
+      new Chart(document.getElementById("g-usuarios"), {
+        type: "bar",
+        data: {
+          labels: d.meses,
+          datasets: [{ label: "Usuarios", data: d.usuarios_por_mes, backgroundColor: BARRO, borderRadius: 6 }]
+        },
+        options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } }
+      });
+
+      /* estados (dona) */
+      const colEst = { "Pendiente": ARENA, "Confirmada": VERDE_CLARO, "Cancelada": ROJO };
+      new Chart(document.getElementById("g-estados"), {
+        type: "doughnut",
+        data: {
+          labels: d.reservas_por_estado.map(e => e.estado),
+          datasets: [{ data: d.reservas_por_estado.map(e => e.total),
+            backgroundColor: d.reservas_por_estado.map(e => colEst[e.estado] || GRIS), borderWidth: 2, borderColor: "#fff" }]
+        },
+        options: { cutout: "62%", plugins: { legend: { position: "bottom" } } }
+      });
+
+      /* top alojamientos (barras horizontal) */
+      new Chart(document.getElementById("g-top"), {
+        type: "bar",
+        data: {
+          labels: d.top_alojamientos.map(a => a.nombre),
+          datasets: [{ data: d.top_alojamientos.map(a => a.total), backgroundColor: VERDE, borderRadius: 6 }]
+        },
+        options: { indexAxis: "y", plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true, ticks: { precision: 0 } } } }
+      });
+
+      /* comentarios por sección */
+      new Chart(document.getElementById("g-comentarios"), {
+        type: "bar",
+        data: {
+          labels: d.comentarios_por_seccion.map(c => c.seccion),
+          datasets: [{ data: d.comentarios_por_seccion.map(c => c.total), backgroundColor: [VERDE, VERDE_CLARO, BARRO, ARENA, GRIS, ROJO], borderRadius: 6 }]
+        },
+        options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } }
+      });
+    })
+    .catch(() => {
+      document.querySelectorAll(".grafica-caja").forEach(c => {
+        c.insertAdjacentHTML("beforeend", "<p class='empty'>No se pudieron cargar las gráficas.</p>");
+      });
+    });
+})();
+</script>
 {% endblock %}

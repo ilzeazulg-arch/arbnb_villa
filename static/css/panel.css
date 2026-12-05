@@ -151,3 +151,36 @@
 
 /* El panel reutiliza .flash (base.css) con su propio espaciado */
 .panel-main .flash-stack { margin-top: 0; margin-bottom: 1.4rem; }
+
+/* ================== Gráficas de estadísticas ================== */
+.graficas__nota { color: var(--arena-600, #8d7f68); font-size: .78rem; }
+.graficas__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.2rem;
+}
+.grafica-caja {
+  background: var(--arena-50, #faf7f2);
+  border: 1px solid var(--arena-200, #eee0cd);
+  border-radius: var(--radio-md, 10px);
+  padding: 1rem 1.1rem;
+  animation: panel-entra .45s ease both;
+}
+.grafica-caja--ancha { grid-column: 1 / -1; }
+.grafica-caja h3 {
+  margin: 0 0 .7rem;
+  font-size: .92rem;
+  color: var(--verde-950, #0d1f1a);
+}
+.grafica-caja:nth-child(2) { animation-delay: .06s; }
+.grafica-caja:nth-child(3) { animation-delay: .12s; }
+.grafica-caja:nth-child(4) { animation-delay: .18s; }
+.grafica-caja:nth-child(5) { animation-delay: .24s; }
+@keyframes panel-entra {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+/* estados de notificación en el dashboard */
+.status--enviado   { background: #e3f2e9; color: #1f8a4c; }
+.status--pendiente { background: #fdf3e3; color: #a3722a; }
+.status--error     { background: #fbeae8; color: #a53a2d; }

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="es"><body style="margin:0;background:#faf7f2;font-family:Arial,Helvetica,sans-serif;color:#1c2b24">
+<div style="max-width:520px;margin:0 auto;padding:32px 24px">
+  <div style="background:linear-gradient(120deg,#0d1f1a,#2c523c);border-radius:14px 14px 0 0;padding:26px 28px;color:#fff">
+    <h1 style="margin:0;font-size:22px">Villa de Allende</h1>
+    <p style="margin:6px 0 0;color:#cfe3d6;font-size:14px">Turismo &amp; Alojamientos</p>
+  </div>
+  <div style="background:#fff;border:1px solid #eee0cd;border-top:0;border-radius:0 0 14px 14px;padding:28px">
+    <h2 style="margin:0 0 12px;font-size:19px;color:#0d1f1a">Verifica tu cuenta ✉️</h2>
+    <p style="font-size:15px;line-height:1.6">¡Hola <strong>{{ usuario.first_name|default:usuario.username }}</strong>! Gracias por unirte. Solo falta confirmar tu correo electrónico para empezar a explorar cabañas, turismo y tradiciones de la Villa.</p>
+    <p style="text-align:center;margin:26px 0">
+      <a href="{{ enlace }}" style="background:#1f8a4c;color:#fff;text-decoration:none;padding:13px 28px;border-radius:10px;font-weight:bold;display:inline-block">Verificar mi correo</a>
+    </p>
+    <p style="font-size:13px;color:#6b7a72;line-height:1.5">Si el botón no funciona, copia y pega este enlace en tu navegador:<br><a href="{{ enlace }}" style="color:#2c523c;word-break:break-all">{{ enlace }}</a></p>
+    <p style="font-size:13px;color:#6b7a72">Si tú no creaste esta cuenta, puedes ignorar este mensaje.</p>
+  </div>
+  <p style="text-align:center;color:#9aa8a0;font-size:12px;margin-top:18px">Villa de Allende, Estado de México 🏞️</p>
+</div>
+</body></html>

@@ -15,6 +15,8 @@ from .site import (
     turismo,
     crear_comentario,
     api_asistente_alojamientos,
+    verificacion_pendiente,
+    verificar_correo,
 )
 from .panel import (
     PanelAlojamientosView,
@@ -24,4 +26,5 @@ from .panel import (
     panel_reserva_estado,
     PanelComentariosView,
     panel_comentario_estado,
+    api_estadisticas,
 )

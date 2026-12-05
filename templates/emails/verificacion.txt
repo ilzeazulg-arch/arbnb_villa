@@ -1,0 +1,10 @@
+¡Hola {{ usuario.first_name|default:usuario.username }}!
+
+Gracias por crear tu cuenta en Villa de Allende. Solo falta un paso:
+confirma tu correo electrónico con el siguiente enlace:
+
+{{ enlace }}
+
+Si tú no creaste esta cuenta, puedes ignorar este mensaje.
+
+— Villa de Allende, Estado de México 🏞️

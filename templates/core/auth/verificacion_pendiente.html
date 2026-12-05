@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Verifica tu correo · Villa de Allende{% endblock %}
+{% block body_class %}page-auth{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/auth.css' %}">{% endblock %}
+
+{% block navbar %}{% endblock %}
+{% block footer %}{% endblock %}
+
+{% block content %}
+<div class="auth-split">
+  <aside class="auth-showcase">
+    <img class="auth-showcase__bg" src="{% static 'img/turismo/lago-valle.jpg' %}" alt="">
+    <div class="auth-showcase__content">
+      <a href="{% url 'home' %}" class="brand brand--light">
+        <span class="brand__mark" aria-hidden="true">◈</span>
+        <span class="brand__text"><strong>Villa de Allende</strong><small>Edo. de México</small></span>
+      </a>
+      <blockquote>
+        <p>“Un último paso y la sierra es tuya para explorar.”</p>
+      </blockquote>
+    </div>
+  </aside>
+
+  <main class="auth-panel">
+    <div class="auth-panel__inner">
+      <p class="eyebrow">Falta un paso</p>
+      <h1>Verifica tu correo ✉️</h1>
+
+      {% if usuario %}
+        <p class="auth-panel__sub">
+          Enviamos un enlace de verificación a<br>
+          <strong>{{ usuario.email }}</strong>
+        </p>
+        <p class="auth-panel__sub">
+          Abre tu correo y presiona <em>“Verificar mi correo”</em> para activar tu
+          cuenta. Si no lo encuentras, revisa tu carpeta de spam.
+        </p>
+        <form method="post" class="auth-form">
+          {% csrf_token %}
+          <button type="submit" class="btn btn--primary btn--block">Reenviar correo</button>
+        </form>
+      {% else %}
+        <p class="auth-panel__sub">
+          Necesitas iniciar sesión (o haberte registrado) para ver esta página.
+        </p>
+        <a class="btn btn--primary btn--block" href="{% url 'login' %}">Iniciar sesión</a>
+      {% endif %}
+
+      <a class="auth-back" href="{% url 'home' %}">‹ Volver al inicio</a>
+    </div>
+  </main>
+</div>
+{% endblock %}

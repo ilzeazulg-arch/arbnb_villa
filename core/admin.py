@@ -1,6 +1,7 @@
 from django.contrib import admin
 
-from .models import Alojamiento, Artesania, Comentario, Foto, LugarTuristico, Reserva, Tradicion
+from .models import (Alojamiento, Artesania, Comentario, Foto, LugarTuristico,
+                     Notificacion, Reserva, TokenVerificacion, Tradicion)
 
 admin.site.site_header = "Villa de Allende — Administración"
 admin.site.site_title = "Villa de Allende"
@@ -52,3 +53,15 @@ class ComentarioAdmin(admin.ModelAdmin):
     list_display = ("seccion", "nombre", "visible", "creado")
     list_filter = ("seccion", "visible")
     search_fields = ("nombre", "texto")
+
+
+@admin.register(Notificacion)
+class NotificacionAdmin(admin.ModelAdmin):
+    list_display = ("canal", "destino", "estado", "asunto", "creado")
+    list_filter = ("canal", "estado")
+    readonly_fields = ("canal", "estado", "destino", "asunto", "cuerpo", "detalle", "creado")
+
+
+@admin.register(TokenVerificacion)
+class TokenVerificacionAdmin(admin.ModelAdmin):
+    list_display = ("usuario", "creado")

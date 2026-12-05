@@ -16,6 +16,7 @@ from django.views.generic.edit import CreateView
 
 from ..forms import RegistroForm, ReservaForm, BusquedaAlojamientoForm
 from ..models import Alojamiento, Artesania, Comentario, Foto, LugarTuristico, Reserva, Tradicion
+from ..notifications import enviar_correo_verificacion, notificar_reserva_nueva
 
 SECCIONES_HISTORIA = [
     {
@@ -169,7 +170,7 @@ class ReservaCreateView(CreateView):
     def dispatch(self, request, *args, **kwargs):
         if not request.user.is_authenticated:
             messages.info(request, "Inicia sesión para reservar tu estancia.")
-            return redirect_to_login(request)
+            return redirect_to_login(request.get_full_path())
         return super().dispatch(request, *args, **kwargs)
 
     def get_initial(self):
@@ -181,7 +182,13 @@ class ReservaCreateView(CreateView):
 
     def form_valid(self, form):
         form.instance.huesped = self.request.user
+        respuesta = super().form_valid(form)
         messages.success(self.request, "¡Reserva registrada! El anfitrión la confirmará en breve.")
+        # Aviso por WhatsApp al administrador + correo al huésped
+        try:
+            notificar_reserva_nueva(self.object, self.request)
+        except Exception:
+            pass  # nunca romper la reserva por un fallo de notificación
         return super().form_valid(form)
 
 
@@ -215,9 +222,25 @@ class RegistroView(CreateView):
 
     def form_valid(self, form):
         self.object = form.save()
-        login(self.request, self.object)
-        messages.success(self.request, f"¡Bienvenido a Villa de Allende, {self.object.first_name or self.object.username}!")
-        return redirect(self.get_success_url())
+        # Enviar correo de verificación antes de dejar entrar
+        try:
+            enviar_correo_verificacion(self.object, self.request)
+        except Exception:
+            pass
+        messages.info(
+            self.request,
+            f"¡Cuenta creada, {self.object.first_name or self.object.username}! "
+            "Te enviamos un correo para verificar tu cuenta.",
+        )
+        return redirect("verificacion-pendiente")
+
+
+def _cuenta_sin_verificar(user):
+    from ..models import TokenVerificacion
+    return (
+        bool(user.email) and not user.is_staff
+        and TokenVerificacion.objects.filter(usuario=user).exists()
+    )
 
 
 def login_view(request):
@@ -230,6 +253,13 @@ def login_view(request):
         password = request.POST.get("password", "")
         user = authenticate(request, username=username, password=password)
         if user is not None:
+            if _cuenta_sin_verificar(user):
+                messages.warning(
+                    request,
+                    "Tu cuenta aún no está verificada. Revisa tu correo "
+                    "electrónico y sigue el enlace de verificación.",
+                )
+                return redirect("verificacion-pendiente")
             login(request, user)
             next_url = request.POST.get("next", "")
             if next_url and url_has_allowed_host_and_scheme(next_url, allowed_hosts={request.get_host()}):
@@ -294,3 +324,46 @@ def api_asistente_alojamientos(request):
         for a in Alojamiento.objects.order_by("precio_noche")[:6]
     ]
     return JsonResponse({"alojamientos": data})
+
+
+# ------------------------------------------------- verificación de correo ----
+def verificacion_pendiente(request):
+    """Pantalla 'revisa tu correo' con opción de reenviar."""
+    usuario = request.user if request.user.is_authenticated else None
+    reenviado = False
+    if request.method == "POST" and usuario:
+        from . import enviar_correo_verificacion as _ev
+        _ev(usuario, request)
+        reenviado = True
+        messages.info(request, "Reenviamos el correo de verificación.")
+    return render(request, "core/auth/verificacion_pendiente.html", {
+        "usuario": usuario,
+        "reenviado": reenviado,
+    })
+
+
+def verificar_correo(request, token):
+    """Activa la cuenta cuyo token coincide e inicia sesión."""
+    from django.contrib.auth import logout as django_logout
+    from ..models import TokenVerificacion
+
+    token_obj = TokenVerificacion.objects.filter(token=token).select_related("usuario").first()
+    if token_obj is None:
+        messages.error(request, "Ese enlace de verificación no es válido o ya fue usado.")
+        return redirect("login")
+
+    usuario = token_obj.usuario
+    # si otro usuario está logueado, lo sacamos para evitar confusiones
+    if request.user.is_authenticated and request.user.pk != usuario.pk:
+        django_logout(request)
+    token_obj.delete()
+    if not usuario.is_staff:
+        usuario.is_active = True
+        usuario.save(update_fields=["is_active"])
+    login(request, usuario, backend="django.contrib.auth.backends.ModelBackend")
+    messages.success(
+        request,
+        f"¡Correo verificado! Bienvenido a Villa de Allende, "
+        f"{usuario.first_name or usuario.username} 🎉",
+    )
+    return redirect("home")

@@ -125,3 +125,50 @@ usa un disco pagado o una base de datos Postgres de Render.
   Tradiciones y en cada ficha de alojamiento. Solo usuarios con sesión pueden
   publicar; todos pueden leer. Los administradores los moderan desde
   **Panel → Comentarios** (mostrar/ocultar).
+
+## 🗄️ Base de datos real (Postgres en Render)
+
+- El proyecto lee `DATABASE_URL`. En Render, el `render.yaml` ya crea una base
+  Postgres gratuita y conecta la variable automáticamente (Blueprint).
+- Si despliegas manualmente: crea una **Postgres** en Render → Internal
+  Database URL → pégala como variable de entorno `DATABASE_URL` del web service.
+- Las migraciones y el seed corren solos al arrancar (`render-start.sh`).
+
+## ✉️ Correo de verificación
+
+Al registrarse, el sitio envía un correo con enlace de verificación
+(`/cuenta/verificar/<token>/`). Sin verificación no se puede iniciar sesión.
+
+Variables de entorno (sin ellas, los correos se imprimen en los logs de Render):
+
+| Variable | Ejemplo (Gmail) |
+|---|---|
+| `SMTP_HOST` | `smtp.gmail.com` |
+| `SMTP_PORT` | `587` |
+| `SMTP_USER` | `tucorreo@gmail.com` |
+| `SMTP_PASS` | contraseña de aplicación de Gmail |
+| `DEFAULT_FROM_EMAIL` | `Villa de Allende <tucorreo@gmail.com>` |
+
+## 💬 WhatsApp (nuevas reservas)
+
+Cada reserva nueva envía un mensaje de WhatsApp al administrador. Se usa la API
+de Twilio; sin credenciales el mensaje queda registrado como "pendiente" en el
+panel (Notificaciones) con enlace `wa.me` para envío manual.
+
+| Variable | Descripción |
+|---|---|
+| `TWILIO_ACCOUNT_SID` | SID de tu cuenta Twilio |
+| `TWILIO_AUTH_TOKEN` | Token de Twilio |
+| `TWILIO_WHATSAPP_FROM` | `whatsapp:+14155238886` (sandbox) o tu número aprobado |
+| `WHATSAPP_DESTINO` | `whatsapp:+5215615535795` (ya configurado) |
+
+> Nota del sandbox de Twilio: el destinatario debe enviar primero un mensaje
+> `join <código>` al número del sandbox para poder recibir mensajes.
+
+## 📊 Estadísticas y mapa
+
+- El dashboard del panel (`/panel/`) incluye gráficas (Chart.js): reservas por
+  mes, usuarios nuevos, estados, top alojamientos y comentarios por sección,
+  más el historial de notificaciones enviadas.
+- La página de turismo incluye un mapa (Leaflet/OpenStreetMap) con los lugares
+  turísticos y botón **"Mi ubicación"** que sigue tu posición en tiempo real.
