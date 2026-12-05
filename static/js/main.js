@@ -47,7 +47,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 // Aparición suave de tarjetas al hacer scroll (revelar)
 (function () {
-  const SELECTOR = ".spot-card, .craft-row, .gallery-item, .card-aloj, .stat, .tips__col";
+  const SELECTOR = ".spot-card, .craft-row, .gallery-item, .card-aloj, .stat, .tips__col, .mapa-caja";
   const objetivos = document.querySelectorAll(SELECTOR);
   if (!objetivos.length || !("IntersectionObserver" in window)) return;
 

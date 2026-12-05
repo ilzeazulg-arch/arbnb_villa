@@ -6,7 +6,14 @@
 (function () {
   "use strict";
   const contenedor = document.getElementById("mapa-villa");
-  if (!contenedor || typeof L === "undefined") return;
+  if (!contenedor) return;
+  if (typeof L === "undefined") {
+    // el CDN no cargó (sin internet, bloqueador, etc.)
+    contenedor.innerHTML =
+      '<p style="padding:2rem;text-align:center;color:#5a6b60">' +
+      "No se pudo cargar el mapa (revisa tu conexión). 🗺️</p>";
+    return;
+  }
 
   const lugares = window.LUGARES_MAPA || [];
   const CENTRO = [19.3733, -100.1272]; // Villa de Allende, Edo. de México
@@ -35,6 +42,13 @@
     );
   });
   if (lugares.length) mapa.fitBounds(grupo.getBounds().pad(0.25));
+
+  // recalcular tamaño cuando cambie el layout (animaciones, resize, pestañas)
+  const recalcular = () => mapa.invalidateSize();
+  window.addEventListener("load", recalcular);
+  window.addEventListener("resize", recalcular);
+  setTimeout(recalcular, 600);
+  setTimeout(recalcular, 1200);
 
   const btn = document.getElementById("mapa-ubicacion");
   const estado = document.getElementById("mapa-estado");

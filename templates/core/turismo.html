@@ -57,8 +57,10 @@
     <h2 class="titulo-seccion">Todos los lugares, en vivo</h2>
     <p class="subtitulo">Toca “Mi ubicación” para ver qué tan cerca estás de cada rincón de la Villa 📍</p>
 
-    <div class="mapa-caja revelar">
-      <div id="mapa-villa" class="mapa" role="application" aria-label="Mapa de lugares turísticos de Villa de Allende"></div>
+    <div class="mapa-caja">
+      <div id="mapa-villa" class="mapa" role="application" aria-label="Mapa de lugares turísticos de Villa de Allende">
+        <noscript><p class="empty">Activa JavaScript para ver el mapa.</p></noscript>
+      </div>
       <div class="mapa__panel">
         <button id="mapa-ubicacion" class="boton boton--primario">📍 Mi ubicación</button>
         <p id="mapa-estado" class="mapa__estado">Mostrando los lugares turísticos de la Villa.</p>
@@ -71,8 +73,8 @@
 {% endblock %}
 
 {% block extra_js %}
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
   window.LUGARES_MAPA = [
     {% for lugar in lugares %}{% if lugar.lat and lugar.lng %}
