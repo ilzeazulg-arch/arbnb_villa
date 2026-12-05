@@ -19,9 +19,12 @@
   const CENTRO = [19.3733, -100.1272]; // Villa de Allende, Edo. de México
 
   const mapa = L.map(contenedor, { scrollWheelZoom: false }).setView(CENTRO, 12);
-  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  // Carto/OpenStreetMap: servidores que sí permiten apps en la nube (los
+  // tiles oficiales de OSM bloquean con 403 a Render/heroku/etc.)
+  L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
     maxZoom: 19,
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+    subdomains: "abcd",
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
   }).addTo(mapa);
 
   const grupo = L.featureGroup().addTo(mapa);

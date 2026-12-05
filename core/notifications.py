@@ -77,13 +77,38 @@ def enviar_correo_reserva(reserva, request):
 
 
 # -------------------------------------------------------------- whatsapp ----
+def _enviar_callmebot(texto, destino):
+    """CallMeBot: API gratuita para WhatsApp personal.
+
+    Solo requiere la apikey que CallMeBot te da por WhatsApp una vez que
+    autorizas tu número. Muy fácil, sin cuentas empresariales.
+    """
+    numero = destino.replace("whatsapp:+", "")
+    try:
+        resp = requests.get(
+            "https://api.callmebot.com/whatsapp.php",
+            params={"phone": numero, "text": texto, "apikey": settings.CALLMEBOT_APIKEY},
+            timeout=10,
+        )
+        if resp.status_code == 200:
+            return _registrar(Notificacion.Canal.WHATSAPP, Notificacion.Estado.ENVIADO, destino, "WhatsApp", texto)
+        return _registrar(
+            Notificacion.Canal.WHATSAPP, Notificacion.Estado.ERROR, destino,
+            "WhatsApp", texto, f"CallMeBot {resp.status_code}: {resp.text[:300]}",
+        )
+    except Exception as exc:
+        return _registrar(Notificacion.Canal.WHATSAPP, Notificacion.Estado.ERROR, destino, "WhatsApp", texto, str(exc))
+
+
 def enviar_whatsapp(texto):
     """Envía un mensaje de WhatsApp al número configurado (WHATSAPP_DESTINO).
 
-    Con credenciales de Twilio envía de verdad; sin ellas, queda como
-    "pendiente" con el enlace wa.me listo para envío manual.
+    Orden de métodos: CallMeBot (solo apikey) → Twilio (credenciales) →
+    "pendiente" con enlace wa.me para envío manual.
     """
     destino = settings.WHATSAPP_DESTINO
+    if settings.CALLMEBOT_APIKEY:
+        return _enviar_callmebot(texto, destino)
     if settings.TWILIO_ACCOUNT_SID and settings.TWILIO_AUTH_TOKEN:
         try:
             resp = requests.post(

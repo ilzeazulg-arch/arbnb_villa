@@ -27,7 +27,9 @@ services:
         sync: false
       - key: DEFAULT_FROM_EMAIL
         sync: false
-      # --- WhatsApp vía Twilio (rellena con tus credenciales) ---
+      # --- WhatsApp vía CallMeBot (fácil: apikey gratis) o Twilio ---
+      - key: CALLMEBOT_APIKEY
+        sync: false
       - key: TWILIO_ACCOUNT_SID
         sync: false
       - key: TWILIO_AUTH_TOKEN

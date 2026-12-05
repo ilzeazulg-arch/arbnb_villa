@@ -108,7 +108,8 @@ else:
     EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", "Villa de Allende <no-reply@villadeallende.mx>")
 
-# ---- WhatsApp (Twilio). Sin variables => se registra en consola / BD ----
+# ---- WhatsApp. Prioridad: CallMeBot (fácil) → Twilio → pendiente ----
+CALLMEBOT_APIKEY = os.environ.get("CALLMEBOT_APIKEY", "")
 TWILIO_ACCOUNT_SID = os.environ.get("TWILIO_ACCOUNT_SID", "")
 TWILIO_AUTH_TOKEN = os.environ.get("TWILIO_AUTH_TOKEN", "")
 TWILIO_WHATSAPP_FROM = os.environ.get("TWILIO_WHATSAPP_FROM", "whatsapp:+14155238886")  # sandbox
