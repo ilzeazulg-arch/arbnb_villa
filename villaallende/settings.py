@@ -49,6 +49,7 @@ TEMPLATES = [
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
                 "core.context.nav_links",
+                "core.views.panel.mensajes_pendientes",
             ],
         },
     },
@@ -107,6 +108,8 @@ if SMTP_HOST:
 else:
     EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", "Villa de Allende <no-reply@villadeallende.mx>")
+# Correo del administrador que recibe los mensajes de contacto
+CONTACTO_EMAIL = os.environ.get("CONTACTO_EMAIL", "")
 
 # ---- WhatsApp. Prioridad: Green API (QR) → CallMeBot → Twilio → pendiente ----
 GREENAPI_ID_INSTANCE = os.environ.get("GREENAPI_ID_INSTANCE", "")

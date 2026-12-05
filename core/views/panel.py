@@ -4,14 +4,21 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.mixins import UserPassesTestMixin
 from django.db.models import Count, Sum
-from django.http import JsonResponse
+from django.http import HttpResponseForbidden, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_POST
 from django.views.generic import ListView
 
-from ..models import (Alojamiento, Artesania, Comentario, Foto, LugarTuristico,
-                      Notificacion, Reserva, Tradicion, User)
+
+def mensajes_pendientes(request):
+    """Contador de mensajes de contacto sin leer (badge del sidebar)."""
+    if not request.user.is_staff:
+        return {}
+    return {"mensajes_nuevos": ContactoMensaje.objects.filter(estado=ContactoMensaje.Estado.NUEVO).count()}
+
+from ..models import (Alojamiento, Artesania, Comentario, ContactoMensaje, Foto,
+                      LugarTuristico, Notificacion, Reserva, Tradicion, User)
 
 
 class StaffRequiredMixin(UserPassesTestMixin):
@@ -235,3 +242,35 @@ def api_estadisticas(request):
         "comentarios_por_seccion": comentarios,
         "resumen": resumen,
     })
+
+
+# ------------------------------------------------------- mensajes contacto ----
+class PanelMensajesView(StaffRequiredMixin, ListView):
+    """Mensajes enviados desde la página de contacto."""
+    template_name = "panel/mensajes.html"
+    context_object_name = "mensajes"
+    paginate_by = 15
+
+    def get_queryset(self):
+        from ..models import ContactoMensaje
+        qs = ContactoMensaje.objects.all()
+        estado = self.request.GET.get("estado", "")
+        if estado in ("nuevo", "leido", "contest"):
+            qs = qs.filter(estado=estado)
+        return qs
+
+
+@login_required
+@require_POST
+def panel_mensaje_estado(request, pk):
+    """Marca un mensaje de contacto como leído o contestado."""
+    from ..models import ContactoMensaje
+    if not request.user.is_staff:
+        return HttpResponseForbidden("Solo administradores")
+    mensaje = get_object_or_404(ContactoMensaje, pk=pk)
+    nuevo = request.POST.get("estado", "leido")
+    if nuevo in ("nuevo", "leido", "contest"):
+        mensaje.estado = nuevo
+        mensaje.save(update_fields=["estado"])
+        messages.success(request, f"Mensaje marcado como {mensaje.get_estado_display()}.")
+    return redirect("panel-mensajes")

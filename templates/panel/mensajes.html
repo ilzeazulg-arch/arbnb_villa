@@ -1,0 +1,54 @@
+{% extends "panel/base_panel.html" %}
+{% block title %}Mensajes · Panel Villa de Allende{% endblock %}
+
+{% block panel_content %}
+<header class="panel-header">
+  <div>
+    <h1>Mensajes de contacto</h1>
+    <p>Lo que la gente envía desde la página de contacto del sitio.</p>
+  </div>
+  <div class="panel-header__actions">
+    <a class="btn btn--outline btn--sm {% if not request.GET.estado %}is-active{% endif %}" href="{% url 'panel-mensajes' %}">Todos</a>
+    <a class="btn btn--outline btn--sm {% if request.GET.estado == 'nuevo' %}is-active{% endif %}" href="?estado=nuevo">Nuevos</a>
+    <a class="btn btn--outline btn--sm {% if request.GET.estado == 'leido' %}is-active{% endif %}" href="?estado=leido">Leídos</a>
+    <a class="btn btn--outline btn--sm {% if request.GET.estado == 'contest' %}is-active{% endif %}" href="?estado=contest">Contestados</a>
+  </div>
+</header>
+
+{% if mensajes %}
+  <div class="mensajes-lista">
+    {% for m in mensajes %}
+      <article class="panel-card mensaje {% if m.estado == 'nuevo' %}mensaje--nuevo{% endif %}">
+        <div class="mensaje__cabecera">
+          <div>
+            <strong class="mensaje__asunto">{{ m.asunto }}</strong>
+            <span class="status status--{{ m.estado }}">{{ m.get_estado_display }}</span>
+          </div>
+          <small>{{ m.creado|date:"d/m/Y H:i" }}</small>
+        </div>
+        <p class="mensaje__de">De: <strong>{{ m.nombre }}</strong> · <a href="mailto:{{ m.correo }}">{{ m.correo }}</a></p>
+        <p class="mensaje__texto">{{ m.mensaje|linebreaksbr }}</p>
+        <div class="mensaje__acciones">
+          <form method="post" action="{% url 'panel-mensaje-estado' m.pk %}">
+            {% csrf_token %}
+            <input type="hidden" name="estado" value="leido">
+            <button type="submit" class="btn btn--outline btn--sm">👁 Marcar leído</button>
+          </form>
+          <form method="post" action="{% url 'panel-mensaje-estado' m.pk %}">
+            {% csrf_token %}
+            <input type="hidden" name="estado" value="contest">
+            <button type="submit" class="btn btn--outline btn--sm">✅ Contestado</button>
+          </form>
+          <a class="btn btn--primary btn--sm" href="mailto:{{ m.correo }}?subject=Re: {{ m.asunto|urlencode }}">✉️ Responder</a>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+
+  {% if is_paginated %}
+    {% include "includes/pagination.html" %}
+  {% endif %}
+{% else %}
+  <section class="panel-card"><p class="empty">No hay mensajes{% if request.GET.estado %} con ese estado{% endif %} todavía.</p></section>
+{% endif %}
+{% endblock %}

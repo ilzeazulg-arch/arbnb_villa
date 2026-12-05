@@ -5,6 +5,7 @@ NAV_LINKS = [
     {"url": "historia", "label": "Historia"},
     {"url": "tradiciones", "label": "Tradiciones"},
     {"url": "galeria", "label": "Galería"},
+    {"url": "contacto", "label": "Contacto"},
 ]
 
 

@@ -178,3 +178,26 @@ def notificar_reserva_nueva(reserva, request):
         except Exception as exc:
             log.warning("No se pudo enviar correo de reserva: %s", exc)
     return wa, correo
+
+
+def enviar_correo_contacto(mensaje_contacto, request):
+    """Avisa al administrador que llegó un mensaje de contacto."""
+    destino = (
+        getattr(settings, "CONTACTO_EMAIL", "")
+        or settings.EMAIL_HOST_USER
+        or settings.DEFAULT_FROM_EMAIL
+    )
+    texto = (
+        f"Nuevo mensaje de contacto del sitio:\n\n"
+        f"Nombre: {mensaje_contacto.nombre}\n"
+        f"Correo: {mensaje_contacto.correo}\n"
+        f"Asunto: {mensaje_contacto.asunto}\n\n"
+        f"{mensaje_contacto.mensaje}\n"
+    )
+    return enviar_correo(
+        destino=destino,
+        asunto=f"[Contacto] {mensaje_contacto.asunto}",
+        contexto={"m": mensaje_contacto},
+        plantilla_txt="emails/contacto.txt",
+        plantilla_html="emails/contacto.html",
+    )

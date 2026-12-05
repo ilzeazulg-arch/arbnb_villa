@@ -184,3 +184,33 @@
 .status--enviado   { background: #e3f2e9; color: #1f8a4c; }
 .status--pendiente { background: #fdf3e3; color: #a3722a; }
 .status--error     { background: #fbeae8; color: #a53a2d; }
+
+/* ================== Mensajes de contacto ================== */
+.sidebar__badge {
+  background: #e05a3a;
+  color: #fff;
+  font-size: .68rem;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 999px;
+  margin-left: 2px;
+}
+.panel-header__actions { display: flex; gap: .4rem; flex-wrap: wrap; }
+.panel-header__actions .btn.is-active { background: var(--verde-700, #2c523c); color: #fff; }
+.mensajes-lista { display: grid; gap: .9rem; }
+.mensaje--nuevo { border-left: 4px solid #e05a3a; }
+.mensaje__cabecera { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; }
+.mensaje__asunto { font-size: 1rem; margin-right: .5rem; }
+.mensaje__de { color: #5a6b60; font-size: .88rem; margin: .3rem 0 .6rem; }
+.mensaje__texto {
+  background: var(--arena-50, #faf7f2);
+  border: 1px solid var(--arena-200, #eee0cd);
+  border-radius: var(--radio-sm, 8px);
+  padding: .8rem 1rem;
+  font-size: .92rem;
+  line-height: 1.6;
+}
+.mensaje__acciones { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .8rem; }
+.status--nuevo   { background: #fbeae8; color: #a53a2d; }
+.status--leido   { background: #eef1f4; color: #55636e; }
+.status--contest { background: #e3f2e9; color: #1f8a4c; }

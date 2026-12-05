@@ -1,7 +1,7 @@
 from django.contrib import admin
 
-from .models import (Alojamiento, Artesania, Comentario, Foto, LugarTuristico,
-                     Notificacion, Reserva, TokenVerificacion, Tradicion)
+from .models import (Alojamiento, Artesania, Comentario, ContactoMensaje, Foto,
+                     LugarTuristico, Notificacion, Reserva, TokenVerificacion, Tradicion)
 
 admin.site.site_header = "Villa de Allende — Administración"
 admin.site.site_title = "Villa de Allende"
@@ -65,3 +65,10 @@ class NotificacionAdmin(admin.ModelAdmin):
 @admin.register(TokenVerificacion)
 class TokenVerificacionAdmin(admin.ModelAdmin):
     list_display = ("usuario", "creado")
+
+
+@admin.register(ContactoMensaje)
+class ContactoMensajeAdmin(admin.ModelAdmin):
+    list_display = ("asunto", "nombre", "correo", "estado", "creado")
+    list_filter = ("estado",)
+    readonly_fields = ("nombre", "correo", "asunto", "mensaje", "creado")

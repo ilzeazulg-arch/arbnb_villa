@@ -1,0 +1,9 @@
+Nuevo mensaje de contacto del sitio Villa de Allende:
+
+Nombre: {{ m.nombre }}
+Correo: {{ m.correo }}
+Asunto: {{ m.asunto }}
+
+{{ m.mensaje }}
+
+— Enviado desde la página de contacto 🏞️

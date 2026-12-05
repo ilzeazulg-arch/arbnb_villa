@@ -17,6 +17,7 @@ from .site import (
     api_asistente_alojamientos,
     verificacion_pendiente,
     verificar_correo,
+    contacto,
 )
 from .panel import (
     PanelAlojamientosView,
@@ -27,4 +28,6 @@ from .panel import (
     PanelComentariosView,
     panel_comentario_estado,
     api_estadisticas,
+    PanelMensajesView,
+    panel_mensaje_estado,
 )

@@ -12,6 +12,7 @@ urlpatterns = [
     path("historia/", views.historia, name="historia"),
     path("tradiciones/", views.tradiciones, name="tradiciones"),
     path("galeria/", views.galeria, name="galeria"),
+    path("contacto/", views.contacto, name="contacto"),
     path("comentarios/", views.crear_comentario, name="crear-comentario"),
     path("api/asistente/alojamientos/", views.api_asistente_alojamientos, name="api-asistente-alojamientos"),
     path("reservar/", views.ReservaCreateView.as_view(), name="reservar"),
@@ -28,6 +29,8 @@ urlpatterns = [
     path("panel/reservas/<int:pk>/estado/", panel.panel_reserva_estado, name="panel-reserva-estado"),
     path("panel/alojamientos/", panel.PanelAlojamientosView.as_view(), name="panel-alojamientos"),
     path("panel/comentarios/", panel.PanelComentariosView.as_view(), name="panel-comentarios"),
+    path("panel/mensajes/", panel.PanelMensajesView.as_view(), name="panel-mensajes"),
+    path("panel/mensajes/<int:pk>/estado/", panel.panel_mensaje_estado, name="panel-mensaje-estado"),
     path("panel/comentarios/<int:pk>/estado/", panel.panel_comentario_estado, name="panel-comentario-estado"),
     path("panel/<str:seccion>/", panel.PanelCatalogoView.as_view(), name="panel-catalogo"),
 ]

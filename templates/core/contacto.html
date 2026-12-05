@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Contacto · Villa de Allende{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages.css' %}">{% endblock %}
+
+{% block content %}
+<section class="page-head page-head--image">
+  <img class="page-head__bg" src="{% static 'img/turismo/malecon.jpg' %}" alt="">
+  <div class="container">
+    <p class="eyebrow eyebrow--light">Contacto</p>
+    <h1 class="page-head__title">Estamos para ayudarte</h1>
+    <p class="page-head__sub">Dudas sobre reservas, turismo o tu estancia: escríbenos y te respondemos.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container contacto-grid">
+
+    <!-- ======== información de contacto ======== -->
+    <div class="contacto-info">
+      <h2 class="contacto-info__titulo">Información de la Villa</h2>
+
+      <div class="contacto-tarjeta">
+        <span class="contacto-tarjeta__icono">📍</span>
+        <div>
+          <h3>Ubicación</h3>
+          <p>Plaza Principal s/n, Centro<br>Villa de Allende, Estado de México, México</p>
+        </div>
+      </div>
+
+      <div class="contacto-tarjeta">
+        <span class="contacto-tarjeta__icono">☎️</span>
+        <div>
+          <h3>Teléfono y WhatsApp</h3>
+          <p><a href="tel:+525615535795">56 1553 5795</a><br>
+             <a href="https://wa.me/5215615535795" target="_blank" rel="noopener">Escríbenos por WhatsApp</a></p>
+        </div>
+      </div>
+
+      <div class="contacto-tarjeta">
+        <span class="contacto-tarjeta__icono">✉️</span>
+        <div>
+          <h3>Correo</h3>
+          <p><a href="mailto:contacto@villadeallende.mx">contacto@villadeallende.mx</a></p>
+        </div>
+      </div>
+
+      <div class="contacto-tarjeta">
+        <span class="contacto-tarjeta__icono">🕑</span>
+        <div>
+          <h3>Horario de atención</h3>
+          <p>Lunes a viernes: 9:00 – 18:00<br>Sábados y domingos: 9:00 – 14:00</p>
+        </div>
+      </div>
+
+      <div class="contacto-tarjeta">
+        <span class="contacto-tarjeta__icono">🚗</span>
+        <div>
+          <h3>Cómo llegar</h3>
+          <p>A 1 h 40 min de Toluca por la carretera Toluca–Valle de Bravo.<br>
+             A 2 h 30 min de la CDMX por la México–Toluca.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======== formulario ======== -->
+    <div class="contacto-form-caja">
+      <h2 class="contacto-form-caja__titulo">Escríbenos 💬</h2>
+
+      {% if enviado %}
+        <div class="contacto-exito">
+          <strong>¡Mensaje enviado! 🎉</strong>
+          <p>Gracias por contactarnos. Te responderemos muy pronto al correo que nos dejaste.</p>
+        </div>
+      {% endif %}
+
+      <form method="post" class="contacto-form" novalidate>
+        {% csrf_token %}
+        {% for field in form %}
+          <div class="field">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% if field.errors %}<p class="field__error">{{ field.errors.0 }}</p>{% endif %}
+          </div>
+        {% endfor %}
+        <button type="submit" class="btn btn--primary btn--block">Enviar mensaje ✈️</button>
+        <p class="contacto-form__nota">Respondemos normalmente en menos de 24 horas.</p>
+      </form>
+    </div>
+
+  </div>
+</section>
+
+<section class="section section--tinted">
+  <div class="container">
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq">
+      <details class="faq__item">
+        <summary>¿Cómo reservo una cabaña?</summary>
+        <p>Entra a <a href="{% url 'alojamientos' %}">Alojamientos</a>, elige tu cabaña, presiona "Reservar" y escoge tus fechas. Recibirás la confirmación por correo y WhatsApp.</p>
+      </details>
+      <details class="faq__item">
+        <summary>¿Puedo cancelar mi reserva?</summary>
+        <p>Sí, desde <a href="{% url 'mis-reservas' %}">Mis reservas</a> puedes cancelar sin costo antes de la fecha de entrada.</p>
+      </details>
+      <details class="faq__item">
+        <summary>¿Qué actividades hay para niños?</summary>
+        <p>Paseo en lancha por la laguna, el malecón con juegos, y en temporada de fiestas los juegos mecánicos de la plaza.</p>
+      </details>
+      <details class="faq__item">
+        <summary>¿Hace frío en la sierra?</summary>
+        <p>Las noches son frescas todo el año (8–12 °C). Trae suéter o chamarra, sobre todo de noviembre a febrero.</p>
+      </details>
+    </div>
+  </div>
+</section>
+{% endblock %}

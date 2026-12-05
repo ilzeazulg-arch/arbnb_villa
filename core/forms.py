@@ -105,3 +105,15 @@ class ComentarioForm(forms.ModelForm):
                 "placeholder": "Comparte tu experiencia o recomendación…",
             }),
         }
+
+
+class ContactoForm(forms.Form):
+    """Formulario público de contacto."""
+    nombre = forms.CharField(max_length=80, label="Tu nombre")
+    correo = forms.EmailField(label="Tu correo electrónico")
+    asunto = forms.CharField(max_length=140, label="Asunto")
+    mensaje = forms.CharField(
+        label="Mensaje",
+        max_length=2000,
+        widget=forms.Textarea(attrs={"rows": 5, "placeholder": "Cuéntanos en qué te podemos ayudar…"}),
+    )

@@ -226,3 +226,26 @@ class Notificacion(models.Model):
 
     def __str__(self):
         return f"{self.canal} → {self.destino} ({self.estado})"
+
+
+class ContactoMensaje(models.Model):
+    """Mensajes enviados desde la página de contacto."""
+    class Estado(models.TextChoices):
+        NUEVO = "nuevo", "Nuevo"
+        LEIDO = "leido", "Leído"
+        CONTESTADO = "contest", "Contestado"
+
+    nombre = models.CharField(max_length=80)
+    correo = models.EmailField()
+    asunto = models.CharField(max_length=140)
+    mensaje = models.TextField(max_length=2000)
+    estado = models.CharField(max_length=8, choices=Estado.choices, default=Estado.NUEVO)
+    creado = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-creado"]
+        verbose_name = "Mensaje de contacto"
+        verbose_name_plural = "Mensajes de contacto"
+
+    def __str__(self):
+        return f"{self.asunto} · {self.nombre}"

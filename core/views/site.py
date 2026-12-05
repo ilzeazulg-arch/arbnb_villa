@@ -367,3 +367,32 @@ def verificar_correo(request, token):
         f"{usuario.first_name or usuario.username} 🎉",
     )
     return redirect("home")
+
+
+# --------------------------------------------------------------- contacto ----
+def contacto(request):
+    """Página de contacto con información del municipio y formulario."""
+    from ..forms import ContactoForm
+    from ..models import ContactoMensaje
+    from ..notifications import enviar_correo_contacto
+
+    enviado = False
+    if request.method == "POST":
+        form = ContactoForm(request.POST)
+        if form.is_valid():
+            m = ContactoMensaje.objects.create(**form.cleaned_data)
+            try:
+                enviar_correo_contacto(m, request)
+            except Exception:
+                pass  # el mensaje queda guardado aunque falle el correo
+            enviado = True
+            form = ContactoForm()
+    else:
+        inicial = {}
+        if request.user.is_authenticated:
+            inicial = {
+                "nombre": request.user.get_full_name() or request.user.username,
+                "correo": request.user.email,
+            }
+        form = ContactoForm(initial=inicial)
+    return render(request, "core/contacto.html", {"form": form, "enviado": enviado})

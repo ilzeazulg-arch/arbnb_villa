@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="es"><body style="margin:0;background:#faf7f2;font-family:Arial,Helvetica,sans-serif;color:#1c2b24">
+<div style="max-width:520px;margin:0 auto;padding:32px 24px">
+  <div style="background:linear-gradient(120deg,#0d1f1a,#2c523c);border-radius:14px 14px 0 0;padding:26px 28px;color:#fff">
+    <h1 style="margin:0;font-size:22px">✉️ Nuevo mensaje de contacto</h1>
+    <p style="margin:6px 0 0;color:#cfe3d6;font-size:14px">Villa de Allende · sitio web</p>
+  </div>
+  <div style="background:#fff;border:1px solid #eee0cd;border-top:0;border-radius:0 0 14px 14px;padding:28px">
+    <p style="margin:0 0 4px;color:#6b7a72;font-size:13px">De</p>
+    <p style="margin:0 0 14px;font-weight:bold">{{ m.nombre }} &lt;{{ m.correo }}&gt;</p>
+    <p style="margin:0 0 4px;color:#6b7a72;font-size:13px">Asunto</p>
+    <p style="margin:0 0 14px;font-weight:bold">{{ m.asunto }}</p>
+    <div style="background:#faf7f2;border:1px solid #eee0cd;border-radius:10px;padding:16px;font-size:14px;line-height:1.6;white-space:pre-wrap">{{ m.mensaje }}</div>
+  </div>
+  <p style="text-align:center;color:#9aa8a0;font-size:12px;margin-top:18px">Villa de Allende, Estado de México 🏞️</p>
+</div>
+</body></html>
