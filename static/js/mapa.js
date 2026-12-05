@@ -1,7 +1,8 @@
 /* ============================================================
-   mapa.js — Mapa de Villa de Allende (Leaflet), estilo Google.
-   Capas: mapa / satélite / noche, control de escala, popups
-   personalizados y ubicación del visitante en tiempo real.
+   mapa.js — Mapa de Villa de Allende, Edo. de México (Leaflet).
+   Capas estilo Google: Mapa / Satélite / Híbrido, escala,
+   popups personalizados y ubicación del visitante en vivo.
+   Tiles: OpenStreetMap (mirror FOSSGIS) + Esri. Sin API keys.
    ============================================================ */
 (function () {
   "use strict";
@@ -16,44 +17,55 @@
   }
 
   const lugares = window.LUGARES_MAPA || [];
-  const CENTRO = [19.3733, -100.1272]; // Villa de Allende, Edo. de México
+  const CENTRO = [19.3733, -100.1272]; // pueblo de Villa de Allende, Edo. de México
+  const ZOOM_INICIO = 14;
 
   const mapa = L.map(contenedor, {
     scrollWheelZoom: false,
     zoomControl: false, // lo agregamos abajo con posición Google
-  }).setView(CENTRO, 12);
+  }).setView(CENTRO, ZOOM_INICIO);
 
-  /* ---------- capas base (estilo Google Maps) ---------- */
-  const capaMapa = L.tileLayer(
-    "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
-      maxZoom: 19, subdomains: "abcd",
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
-    }
-  );
+  /* ---------- capas base (estilo Google Maps, sin API key) ---------- */
+  // Mapa: mirror de OpenStreetMap operado por FOSSGIS (permite apps web)
+  const capaMapa = L.tileLayer("https://tile.openstreetmap.de/{z}/{x}/{y}.png", {
+    maxZoom: 18,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · <a href="https://fossgis.de">FOSSGIS</a>',
+  });
+  // Satélite: imágenes reales de Esri/Maxar
   const capaSatelite = L.tileLayer(
     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
-      maxZoom: 19,
+      maxZoom: 18,
       attribution: "Imágenes &copy; Esri, Maxar, Earthstar Geographics",
     }
   );
-  const capaNoche = L.tileLayer(
-    "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
-      maxZoom: 19, subdomains: "abcd",
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
+  // Híbrido: satélite + nombres de calles y lugares
+  const capaEtiquetas = L.tileLayer(
+    "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}", {
+      maxZoom: 18,
     }
   );
+  const capaHibrido = L.layerGroup([capaSatelite, capaEtiquetas]);
+
   capaMapa.addTo(mapa);
 
   /* ---------- controles estilo Google ---------- */
   L.control.zoom({ position: "bottomright" }).addTo(mapa);
   L.control.scale({ imperial: false, position: "bottomleft" }).addTo(mapa);
   L.control.layers(
-    { "🗺️ Mapa": capaMapa, "🛰️ Satélite": capaSatelite, "🌙 Noche": capaNoche },
+    { "🗺️ Mapa": capaMapa, "🛰️ Satélite": capaSatelite, "🛰️ Híbrido": capaHibrido },
     {},
     { position: "topright", collapsed: false }
   ).addTo(mapa);
 
-  /* ---------- marcadores ---------- */
+  /* ---------- letrero del municipio ---------- */
+  const letrero = L.divIcon({
+    className: "mapa-letrero",
+    html: '<span class="mapa-letrero__txt">Villa de Allende · Edo. de México</span>',
+    iconSize: [0, 0],
+  });
+  L.marker(CENTRO, { icon: letrero, interactive: false }).addTo(mapa);
+
+  /* ---------- marcadores de lugares ---------- */
   const grupo = L.featureGroup().addTo(mapa);
   const iconoVerde = L.divIcon({
     className: "mapa-pin",
@@ -74,7 +86,6 @@
       "</div>"
     );
   });
-  if (lugares.length) mapa.fitBounds(grupo.getBounds().pad(0.25));
 
   /* ---------- ubicación en vivo ---------- */
   function pintarUsuario(lat, lng, precision) {
@@ -93,7 +104,7 @@
       radius: Math.min(precision || 50, 500),
       color: "#1f8a4c", weight: 1, fillColor: "#1f8a4c", fillOpacity: .12,
     }).addTo(mapa);
-    mapa.setView([lat, lng], 13, { animate: true });
+    mapa.setView([lat, lng], 14, { animate: true });
   }
 
   const btn = document.getElementById("mapa-ubicacion");

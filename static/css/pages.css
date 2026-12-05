@@ -504,3 +504,19 @@
   color: #33443b;
   font-size: .68rem;
 }
+
+/* letrero flotante del municipio sobre el mapa */
+.mapa-letrero { background: none; border: none; }
+.mapa-letrero__txt {
+  display: inline-block;
+  translate: 0 -12px;
+  background: rgba(13, 31, 26, .82);
+  color: #fff;
+  font-family: var(--fuente-display, Georgia, serif);
+  font-size: .85rem;
+  letter-spacing: .3px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  box-shadow: 0 4px 14px rgba(13,31,26,.35);
+  white-space: nowrap;
+}
