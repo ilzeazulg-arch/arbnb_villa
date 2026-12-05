@@ -108,7 +108,9 @@ else:
     EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", "Villa de Allende <no-reply@villadeallende.mx>")
 
-# ---- WhatsApp. Prioridad: CallMeBot (fácil) → Twilio → pendiente ----
+# ---- WhatsApp. Prioridad: Green API (QR) → CallMeBot → Twilio → pendiente ----
+GREENAPI_ID_INSTANCE = os.environ.get("GREENAPI_ID_INSTANCE", "")
+GREENAPI_API_TOKEN = os.environ.get("GREENAPI_API_TOKEN", "")
 CALLMEBOT_APIKEY = os.environ.get("CALLMEBOT_APIKEY", "")
 TWILIO_ACCOUNT_SID = os.environ.get("TWILIO_ACCOUNT_SID", "")
 TWILIO_AUTH_TOKEN = os.environ.get("TWILIO_AUTH_TOKEN", "")

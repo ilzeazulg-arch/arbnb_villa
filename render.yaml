@@ -27,7 +27,11 @@ services:
         sync: false
       - key: DEFAULT_FROM_EMAIL
         sync: false
-      # --- WhatsApp vía CallMeBot (fácil: apikey gratis) o Twilio ---
+      # --- WhatsApp vía Green API (QR, recomendado), CallMeBot o Twilio ---
+      - key: GREENAPI_ID_INSTANCE
+        sync: false
+      - key: GREENAPI_API_TOKEN
+        sync: false
       - key: CALLMEBOT_APIKEY
         sync: false
       - key: TWILIO_ACCOUNT_SID

@@ -154,11 +154,18 @@ Variables de entorno (sin ellas, los correos se imprimen en los logs de Render):
 Cada reserva nueva envía un mensaje de WhatsApp al administrador. Hay dos
 formas, en orden de preferencia:
 
-**Opción fácil — CallMeBot (gratis, sin tarjeta):**
-1. Desde el WhatsApp del número que recibirá los avisos, manda un mensaje a
-   `+34 644 66 32 62` con el texto: `I allow callmebot to send me messages`
-2. CallMeBot te responde con tu **apikey** (código tipo `A123456`).
-3. En Render agrega la variable `CALLMEBOT_APIKEY` con ese código. ¡Listo!
+**Opción recomendada — Green API (gratis, conexión por QR):**
+1. Crea cuenta en `green-api.com` → **Add instance** (plan gratis).
+2. Escanea el **QR** con el WhatsApp del número que recibirá los avisos
+   (WhatsApp → Dispositivos vinculados), igual que WhatsApp Web.
+3. Copia tus datos: `idInstance` y `apiTokenInstance`.
+4. En Render agrega:
+   - `GREENAPI_ID_INSTANCE` → tu idInstance
+   - `GREENAPI_API_TOKEN` → tu apiTokenInstance
+
+**Opción simple — CallMeBot:** manda `I allow callmebot to send me messages`
+a `+34 644 66 32 62` y usa la apikey que responde como `CALLMEBOT_APIKEY`
+(cuando el servicio tenga cupo disponible).
 
 **Opción robusta — Twilio:** ver tabla siguiente (requiere sandbox/join).
 

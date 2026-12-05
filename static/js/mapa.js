@@ -1,7 +1,7 @@
 /* ============================================================
-   mapa.js — Mapa en tiempo real de Villa de Allende (Leaflet).
-   Muestra los lugares turísticos con coordenadas y, si el
-   visitante lo permite, su ubicación actual en vivo.
+   mapa.js — Mapa de Villa de Allende (Leaflet), estilo Google.
+   Capas: mapa / satélite / noche, control de escala, popups
+   personalizados y ubicación del visitante en tiempo real.
    ============================================================ */
 (function () {
   "use strict";
@@ -18,15 +18,42 @@
   const lugares = window.LUGARES_MAPA || [];
   const CENTRO = [19.3733, -100.1272]; // Villa de Allende, Edo. de México
 
-  const mapa = L.map(contenedor, { scrollWheelZoom: false }).setView(CENTRO, 12);
-  // Carto/OpenStreetMap: servidores que sí permiten apps en la nube (los
-  // tiles oficiales de OSM bloquean con 403 a Render/heroku/etc.)
-  L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
-    maxZoom: 19,
-    subdomains: "abcd",
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
-  }).addTo(mapa);
+  const mapa = L.map(contenedor, {
+    scrollWheelZoom: false,
+    zoomControl: false, // lo agregamos abajo con posición Google
+  }).setView(CENTRO, 12);
 
+  /* ---------- capas base (estilo Google Maps) ---------- */
+  const capaMapa = L.tileLayer(
+    "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+      maxZoom: 19, subdomains: "abcd",
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
+    }
+  );
+  const capaSatelite = L.tileLayer(
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
+      maxZoom: 19,
+      attribution: "Imágenes &copy; Esri, Maxar, Earthstar Geographics",
+    }
+  );
+  const capaNoche = L.tileLayer(
+    "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
+      maxZoom: 19, subdomains: "abcd",
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
+    }
+  );
+  capaMapa.addTo(mapa);
+
+  /* ---------- controles estilo Google ---------- */
+  L.control.zoom({ position: "bottomright" }).addTo(mapa);
+  L.control.scale({ imperial: false, position: "bottomleft" }).addTo(mapa);
+  L.control.layers(
+    { "🗺️ Mapa": capaMapa, "🛰️ Satélite": capaSatelite, "🌙 Noche": capaNoche },
+    {},
+    { position: "topright", collapsed: false }
+  ).addTo(mapa);
+
+  /* ---------- marcadores ---------- */
   const grupo = L.featureGroup().addTo(mapa);
   const iconoVerde = L.divIcon({
     className: "mapa-pin",
@@ -39,23 +66,17 @@
   let circuloPrecision = null;
 
   lugares.forEach((l) => {
-    const m = L.marker([l.lat, l.lng], { icon: iconoVerde }).addTo(grupo);
+    const m = L.marker([l.lat, l.lng], { icon: iconoVerde, riseOnHover: true }).addTo(grupo);
     m.bindPopup(
-      "<strong>" + l.nombre + "</strong><br><small>" + l.categoria + "</small>"
+      "<div class='popup-lugar'>" +
+      "<strong>" + l.nombre + "</strong>" +
+      "<span class='popup-lugar__chip'>" + l.categoria + "</span>" +
+      "</div>"
     );
   });
   if (lugares.length) mapa.fitBounds(grupo.getBounds().pad(0.25));
 
-  // recalcular tamaño cuando cambie el layout (animaciones, resize, pestañas)
-  const recalcular = () => mapa.invalidateSize();
-  window.addEventListener("load", recalcular);
-  window.addEventListener("resize", recalcular);
-  setTimeout(recalcular, 600);
-  setTimeout(recalcular, 1200);
-
-  const btn = document.getElementById("mapa-ubicacion");
-  const estado = document.getElementById("mapa-estado");
-
+  /* ---------- ubicación en vivo ---------- */
   function pintarUsuario(lat, lng, precision) {
     if (marcadorUsuario) mapa.removeLayer(marcadorUsuario);
     if (circuloPrecision) mapa.removeLayer(circuloPrecision);
@@ -74,6 +95,9 @@
     }).addTo(mapa);
     mapa.setView([lat, lng], 13, { animate: true });
   }
+
+  const btn = document.getElementById("mapa-ubicacion");
+  const estado = document.getElementById("mapa-estado");
 
   if (btn) {
     btn.addEventListener("click", () => {
@@ -94,4 +118,11 @@
       );
     });
   }
+
+  // recalcular tamaño cuando cambie el layout (animaciones, resize, pestañas)
+  const recalcular = () => mapa.invalidateSize();
+  window.addEventListener("load", recalcular);
+  window.addEventListener("resize", recalcular);
+  setTimeout(recalcular, 600);
+  setTimeout(recalcular, 1200);
 })();

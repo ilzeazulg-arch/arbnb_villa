@@ -77,6 +77,27 @@ def enviar_correo_reserva(reserva, request):
 
 
 # -------------------------------------------------------------- whatsapp ----
+def _enviar_green_api(texto, destino):
+    """Green API: envía WhatsApp vinculando el número por QR (como WhatsApp
+    Web). Solo requiere idInstance y apiTokenInstance de green-api.com."""
+    numero = destino.replace("whatsapp:+", "")
+    chat_id = f"{numero}@c.us"
+    url = (
+        f"https://api.green-api.com/waInstance{settings.GREENAPI_ID_INSTANCE}"
+        f"/sendMessage/{settings.GREENAPI_API_TOKEN}"
+    )
+    try:
+        resp = requests.post(url, json={"chatId": chat_id, "message": texto}, timeout=15)
+        if resp.status_code == 200:
+            return _registrar(Notificacion.Canal.WHATSAPP, Notificacion.Estado.ENVIADO, destino, "WhatsApp", texto)
+        return _registrar(
+            Notificacion.Canal.WHATSAPP, Notificacion.Estado.ERROR, destino,
+            "WhatsApp", texto, f"Green API {resp.status_code}: {resp.text[:300]}",
+        )
+    except Exception as exc:
+        return _registrar(Notificacion.Canal.WHATSAPP, Notificacion.Estado.ERROR, destino, "WhatsApp", texto, str(exc))
+
+
 def _enviar_callmebot(texto, destino):
     """CallMeBot: API gratuita para WhatsApp personal.
 
@@ -103,10 +124,12 @@ def _enviar_callmebot(texto, destino):
 def enviar_whatsapp(texto):
     """Envía un mensaje de WhatsApp al número configurado (WHATSAPP_DESTINO).
 
-    Orden de métodos: CallMeBot (solo apikey) → Twilio (credenciales) →
-    "pendiente" con enlace wa.me para envío manual.
+    Orden de métodos: Green API (QR, recomendado) → CallMeBot (apikey) →
+    Twilio (credenciales) → "pendiente" con enlace wa.me para envío manual.
     """
     destino = settings.WHATSAPP_DESTINO
+    if settings.GREENAPI_ID_INSTANCE and settings.GREENAPI_API_TOKEN:
+        return _enviar_green_api(texto, destino)
     if settings.CALLMEBOT_APIKEY:
         return _enviar_callmebot(texto, destino)
     if settings.TWILIO_ACCOUNT_SID and settings.TWILIO_AUTH_TOKEN:
