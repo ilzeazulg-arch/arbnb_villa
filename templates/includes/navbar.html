@@ -21,7 +21,7 @@
     </nav>
 
     <form class="buscador" action="{% url 'buscar' %}" method="get" role="search" autocomplete="off">
-      <svg class="buscador__lupa" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <button class="buscador__lupa" type="submit" aria-label="Buscar"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></button>
       <input class="buscador__input" type="search" name="q" value="{{ request.GET.q|default:'' }}" placeholder="Buscar cabañas, lugares, comunidades…" aria-label="Buscar en el sitio">
       <kbd class="buscador__kbd" aria-hidden="true">/</kbd>
       <div class="buscador__panel" id="buscador-panel" hidden></div>

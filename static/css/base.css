@@ -373,3 +373,28 @@ p { color: var(--tinta-600); }
   }
   .buscador__panel { top: calc(100% + 8px); min-width: 0; }
 }
+
+/* lupa como botón de búsqueda real */
+button.buscador__lupa {
+  flex: none; display: grid; place-items: center;
+  width: 28px; height: 28px; border-radius: 50%;
+  color: var(--verde-700); cursor: pointer;
+  transition: background .2s ease, transform .2s ease;
+}
+button.buscador__lupa:hover { background: rgba(49, 138, 103, .15); transform: scale(1.1); }
+.navbar--hero button.buscador__lupa { color: rgba(255, 255, 255, .9); }
+.navbar--hero button.buscador__lupa:hover { background: rgba(255, 255, 255, .18); }
+
+/* móvil: buscador siempre bien visible */
+@media (max-width: 900px) {
+  .buscador {
+    background: rgba(255, 255, 255, .97);
+    border-color: var(--verde-700);
+    box-shadow: 0 8px 22px rgba(17, 48, 38, .25), inset 0 1px 0 rgba(255,255,255,.9);
+  }
+  .buscador .buscador__input { font-size: 1rem; padding: .35rem 0; }
+  .navbar--hero .buscador { background: rgba(255, 255, 255, .97); }
+  .navbar--hero .buscador .buscador__input { color: var(--verde-950); }
+  .navbar--hero .buscador .buscador__input::placeholder { color: var(--tinta-600); }
+  .navbar--hero button.buscador__lupa { color: var(--verde-700); }
+}
