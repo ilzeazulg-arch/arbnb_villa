@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Mi perfil · Villa de Allende{% endblock %}
+{% block body_class %}pag-perfil{% endblock %}
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'css/pages.css' %}">
+  <link rel="stylesheet" href="{% static 'css/perfil.css' %}">
+{% endblock %}
+
+{% block content %}
+<!-- ======== fondo glass ======== -->
+<div class="pf-fondo" aria-hidden="true">
+  <span class="pf-orbe pf-orbe--1"></span>
+  <span class="pf-orbe pf-orbe--2"></span>
+  <span class="pf-orbe pf-orbe--3"></span>
+</div>
+
+<section class="pf-hero">
+  <div class="container">
+    <p class="eyebrow">Mi espacio</p>
+    <h1 class="pf-titulo">Personaliza tu <em>perfil</em></h1>
+    <p class="pf-sub">Elige tu avatar, tu color y cuéntale a la Villa quién eres. Todo se actualiza en vivo ✨</p>
+  </div>
+</section>
+
+<section class="pf-grid-wrap">
+  <div class="container pf-grid">
+
+    <!-- ======== tarjeta de vista previa (se actualiza en vivo) ======== -->
+    <aside class="pf-preview-col">
+      <div class="pf-preview glass-fuerte" id="pf-preview" data-color="{{ perfil.color }}" data-username="@{{ user.username }}">
+        <div class="pf-preview__banner"></div>
+        <div class="pf-preview__avatar" id="pv-avatar">{{ perfil.avatar }}</div>
+        <h2 class="pf-preview__nombre" id="pv-nombre">
+          {{ user.first_name|default:user.username }} {{ user.last_name }}
+        </h2>
+        <p class="pf-preview__user">@{{ user.username }}</p>
+        <p class="pf-preview__ciudad" id="pv-ciudad">{% if perfil.ciudad %}📍 {{ perfil.ciudad }}{% endif %}</p>
+        <p class="pf-preview__bio" id="pv-bio">{% if perfil.bio %}“{{ perfil.bio }}”{% else %}<span class="pf-preview__bio-vacia">Aún no tienes bio… ¡escribe una! 🖊️</span>{% endif %}</p>
+        <div class="pf-preview__stats">
+          <div><strong>{{ stats.reservas }}</strong><span>reservas</span></div>
+          <div><strong>{{ stats.comentarios }}</strong><span>comentarios</span></div>
+          <div><strong>{{ stats.miembro_desde|date:"Y" }}</strong><span>miembro</span></div>
+        </div>
+      </div>
+      <p class="pf-preview__nota">Así te ven los demás en tus comentarios 😉</p>
+    </aside>
+
+    <!-- ======== formulario glass ======== -->
+    <div class="pf-form-col">
+      <form method="post" class="pf-form glass-fuerte" novalidate>
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+          <p class="pf-error">{{ form.non_field_errors.0 }}</p>
+        {% endif %}
+
+        <!-- nombre -->
+        <fieldset class="pf-bloque">
+          <legend>Tu nombre</legend>
+          <div class="pf-campos-dobles">
+            <div class="pf-campo">
+              <label for="{{ form.first_name.id_for_label }}">{{ form.first_name.label }}</label>
+              {{ form.first_name }}
+            </div>
+            <div class="pf-campo">
+              <label for="{{ form.last_name.id_for_label }}">{{ form.last_name.label }}</label>
+              {{ form.last_name }}
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- avatar -->
+        <fieldset class="pf-bloque">
+          <legend>Elige tu avatar</legend>
+          <div class="pf-avatares" id="pf-avatares">
+            {% for choice in form.avatar %}
+            <label class="pf-avatar {% if choice.data.selected %}is-elegido{% endif %}">
+              <input type="radio" name="avatar" value="{{ choice.data.value }}" {% if choice.data.selected %}checked{% endif %}>
+              <span>{{ choice.data.value }}</span>
+            </label>
+            {% endfor %}
+          </div>
+        </fieldset>
+
+        <!-- color -->
+        <fieldset class="pf-bloque">
+          <legend>Tu color de acento</legend>
+          <div class="pf-colores" id="pf-colores">
+            {% for choice in form.color %}
+            <label class="pf-color pf-color--{{ choice.data.value }} {% if choice.data.selected %}is-elegido{% endif %}"
+                   title="{{ choice.data.label }}">
+              <input type="radio" name="color" value="{{ choice.data.value }}" {% if choice.data.selected %}checked{% endif %}>
+            </label>
+            {% endfor %}
+          </div>
+        </fieldset>
+
+        <!-- ciudad y bio -->
+        <fieldset class="pf-bloque">
+          <legend>Sobre ti</legend>
+          <div class="pf-campo">
+            <label for="{{ form.ciudad.id_for_label }}">{{ form.ciudad.label }}</label>
+            {{ form.ciudad }}
+          </div>
+          <div class="pf-campo">
+            <label for="{{ form.bio.id_for_label }}">{{ form.bio.label }}</label>
+            {{ form.bio }}
+            <p class="pf-contador"><span id="pf-bio-contador">{{ perfil.bio|length }}</span>/240</p>
+          </div>
+        </fieldset>
+
+        {% if form.errors %}
+          {% for field, errors in form.errors.items %}
+            {% if field != "__all__" %}<p class="pf-error">{{ errors.0 }}</p>{% endif %}
+          {% endfor %}
+        {% endif %}
+
+        <button type="submit" class="btn btn--primary btn--block pf-guardar">Guardar cambios 💾</button>
+      </form>
+    </div>
+
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}<script src="{% static 'js/perfil.js' %}" defer></script>{% endblock %}

@@ -21,6 +21,7 @@ from .site import (
     comunidades,
     buscar,
     api_buscar,
+    perfil,
 )
 from .panel import (
     PanelAlojamientosView,

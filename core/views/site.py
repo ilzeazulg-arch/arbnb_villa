@@ -572,3 +572,33 @@ def api_buscar(request):
     from ..buscador import resultados_planos
     q = request.GET.get("q", "").strip()
     return JsonResponse({"q": q, "resultados": resultados_planos(q)})
+
+
+# ============ Perfil de usuario ============
+@login_required
+def perfil(request):
+    """Página para personalizar el perfil (avatar, color, bio)."""
+    from ..forms import PerfilForm
+    from ..models import Perfil, Comentario, Reserva
+
+    perfil_obj, _ = Perfil.objects.get_or_create(user=request.user)
+    guardado = False
+    if request.method == "POST":
+        form = PerfilForm(request.POST, instance=perfil_obj, user=request.user)
+        if form.is_valid():
+            form.save()
+            return redirect("perfil")
+    else:
+        form = PerfilForm(instance=perfil_obj, user=request.user)
+
+    stats = {
+        "reservas": Reserva.objects.filter(huesped=request.user).count(),
+        "comentarios": Comentario.objects.filter(usuario=request.user).count(),
+        "miembro_desde": request.user.date_joined,
+    }
+    return render(request, "core/perfil.html", {
+        "form": form,
+        "perfil": perfil_obj,
+        "stats": stats,
+        "guardado": guardado,
+    })

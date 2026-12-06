@@ -22,6 +22,7 @@
       <h4>Cuenta</h4>
       <ul class="footer__links">
         {% if user.is_authenticated %}
+          <li><a href="{% url 'perfil' %}">Mi perfil</a></li>
           <li><a href="{% url 'mis-reservas' %}">Mis reservas</a></li>
           <li><a href="{% url 'reservar' %}">Reservar estancia</a></li>
           {% if user.is_staff %}<li><a href="{% url 'panel-home' %}">Panel de administración</a></li>{% endif %}

@@ -21,6 +21,7 @@ urlpatterns = [
     path("reservar/", views.ReservaCreateView.as_view(), name="reservar"),
     path("mis-reservas/", views.mis_reservas, name="mis-reservas"),
     path("mis-reservas/<int:pk>/cancelar/", views.cancelar_reserva, name="cancelar-reserva"),
+    path("cuenta/perfil/", views.perfil, name="perfil"),
     path("cuenta/login/", views.login_view, name="login"),
     path("cuenta/registro/", views.RegistroView.as_view(), name="registro"),
     path("cuenta/logout/", views.logout_view, name="logout"),

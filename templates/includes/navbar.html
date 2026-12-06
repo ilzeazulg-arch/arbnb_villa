@@ -29,6 +29,7 @@
 
     <div class="nav__auth">
       {% if user.is_authenticated %}
+        <a href="{% url 'perfil' %}" class="btn btn--ghost btn--sm">Mi perfil</a>
         <a href="{% url 'mis-reservas' %}" class="btn btn--ghost btn--sm">Mis reservas</a>
         {% if user.is_staff %}
           <a href="{% url 'panel-home' %}" class="btn btn--outline btn--sm">Panel</a>

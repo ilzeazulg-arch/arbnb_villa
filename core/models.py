@@ -249,3 +249,45 @@ class ContactoMensaje(models.Model):
 
     def __str__(self):
         return f"{self.asunto} · {self.nombre}"
+
+
+class Perfil(models.Model):
+    """Personalización del perfil de usuario (avatar, bio y color)."""
+    user = models.OneToOneField(User, on_delete=models.CASCADE, related_name="perfil")
+
+    class Avatar(models.TextChoices):
+        MONTANA = "🏔️", "Montaña"
+        LAGO = "🏞️", "Lago"
+        PINE = "🌲", "Pino"
+        MARIPOSA = "🦋", "Mariposa"
+        SOL = "🌞", "Sol"
+        LUNA = "🌙", "Luna"
+        FIRE = "🔥", "Fuego"
+        CACTUS = "🌵", "Cactus"
+        AGUILA = "🦅", "Águila"
+        LOBO = "🐺", "Lobo"
+        CAFE = "☕", "Café"
+        GUITARRA = "🎸", "Guitarra"
+
+    class Color(models.TextChoices):
+        ESMERALDA = "esmeralda", "Esmeralda"
+        JADE = "jade", "Jade"
+        OCEANO = "oceano", "Océano"
+        ATARDECER = "atardecer", "Atardecer"
+        LAVANDA = "lavanda", "Lavanda"
+        CORAL = "coral", "Coral"
+
+    avatar = models.CharField(max_length=8, choices=Avatar.choices, default=Avatar.MONTANA)
+    color = models.CharField(max_length=12, choices=Color.choices, default=Color.ESMERALDA)
+    bio = models.TextField(max_length=240, blank=True)
+    ciudad = models.CharField("Ciudad de origen", max_length=80, blank=True)
+    actualizado = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return f"Perfil de {self.user.username}"
+
+    @property
+    def iniciales(self):
+        nombre = (self.user.get_full_name() or self.user.username).strip()
+        partes = nombre.split()
+        return (partes[0][0] + (partes[-1][0] if len(partes) > 1 else "")).upper()

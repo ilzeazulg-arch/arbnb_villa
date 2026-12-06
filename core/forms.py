@@ -117,3 +117,35 @@ class ContactoForm(forms.Form):
         max_length=2000,
         widget=forms.Textarea(attrs={"rows": 5, "placeholder": "Cuéntanos en qué te podemos ayudar…"}),
     )
+
+
+class PerfilForm(forms.ModelForm):
+    """Personalización del perfil: nombre, bio, avatar y color."""
+    first_name = forms.CharField(label="Nombre", max_length=60, required=False)
+    last_name = forms.CharField(label="Apellidos", max_length=60, required=False)
+
+    class Meta:
+        from .models import Perfil
+        model = Perfil
+        fields = ["avatar", "color", "bio", "ciudad"]
+        widgets = {
+            "bio": forms.Textarea(attrs={"rows": 3, "maxlength": 240,
+                                         "placeholder": "Cuéntale a la Villa quién eres y qué te gusta hacer…"}),
+        }
+
+    def __init__(self, *args, **kwargs):
+        self.user = kwargs.pop("user", None)
+        super().__init__(*args, **kwargs)
+        if self.user:
+            self.initial.setdefault("first_name", self.user.first_name)
+            self.initial.setdefault("last_name", self.user.last_name)
+
+    def save(self, commit=True):
+        perfil = super().save(commit=False)
+        if self.user:
+            self.user.first_name = self.cleaned_data.get("first_name", "").strip()
+            self.user.last_name = self.cleaned_data.get("last_name", "").strip()
+            self.user.save()
+        if commit:
+            perfil.save()
+        return perfil
