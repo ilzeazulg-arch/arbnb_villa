@@ -28,19 +28,62 @@ def _registrar(canal, estado, destino, asunto, cuerpo, detalle=""):
 
 
 # ---------------------------------------------------------------- correo ----
+def _enviar_via_brevo_api(destino, asunto, cuerpo_txt, cuerpo_html):
+    """Envía el correo por la API HTTPS de Brevo (puerto 443, siempre accesible
+    desde Render, a diferencia del SMTP que sale bloqueado).
+    Lanza excepción si algo falla; devuelve None si no hay API key."""
+    api_key = getattr(settings, "BREVO_API_KEY", "")
+    if not api_key:
+        return False
+    from email.utils import parseaddr
+    nombre, correo = parseaddr(settings.DEFAULT_FROM_EMAIL)
+    resp = requests.post(
+        "https://api.brevo.com/v3/smtp/email",
+        headers={"api-key": api_key, "content-type": "application/json",
+                 "accept": "application/json"},
+        json={
+            "sender": {"name": nombre or "Villa de Allende", "email": correo},
+            "to": [{"email": destino}],
+            "subject": asunto,
+            "textContent": cuerpo_txt,
+            "htmlContent": cuerpo_html or f"<pre>{cuerpo_txt}</pre>",
+        },
+        timeout=12,
+    )
+    if resp.status_code >= 400:
+        raise RuntimeError(f"Brevo API {resp.status_code}: {resp.text[:200]}")
+    return True
+
+
 def enviar_correo(destino, asunto, contexto, plantilla_txt, plantilla_html=None):
-    """Envía un correo de texto (y HTML opcional). Devuelve la Notificacion."""
+    """Envía un correo de texto (y HTML opcional). Devuelve la Notificacion.
+
+    Orden de intentos: 1) API de Brevo (HTTPS, si BREVO_API_KEY existe),
+    2) SMTP configurado, 3) consola (sin SMTP). Nunca lanza excepción."""
     cuerpo_txt = render_to_string(plantilla_txt, contexto)
-    msg = EmailMultiAlternatives(asunto, cuerpo_txt, settings.DEFAULT_FROM_EMAIL, [destino])
-    if plantilla_html:
-        msg.attach_alternative(render_to_string(plantilla_html, contexto), "text/html")
+    cuerpo_html = render_to_string(plantilla_html, contexto) if plantilla_html else None
     detalle = ""
+
+    # 1) Brevo por API HTTPS (la red de Render bloquea el SMTP saliente)
+    if getattr(settings, "BREVO_API_KEY", ""):
+        try:
+            _enviar_via_brevo_api(destino, asunto, cuerpo_txt, cuerpo_html)
+            return _registrar(Notificacion.Canal.CORREO, Notificacion.Estado.ENVIADO,
+                              destino, asunto, cuerpo_txt, "enviado vía Brevo API")
+        except Exception as exc:
+            detalle = f"Brevo: {exc}"
+            log.warning("Brevo API falló para %s: %s", destino, exc)
+
+    # 2) SMTP clásico / 3) consola
+    msg = EmailMultiAlternatives(asunto, cuerpo_txt, settings.DEFAULT_FROM_EMAIL, [destino])
+    if cuerpo_html:
+        msg.attach_alternative(cuerpo_html, "text/html")
     try:
         msg.send(fail_silently=False)
         estado = Notificacion.Estado.ENVIADO
     except Exception as exc:  # SMTP mal configurado u offline
         estado = Notificacion.Estado.ERROR
-        detalle = str(exc)
+        detalle = f"{detalle}; {exc}" if detalle else str(exc)
         log.warning("No se pudo enviar correo a %s: %s", destino, exc)
     return _registrar(Notificacion.Canal.CORREO, estado, destino, asunto, cuerpo_txt, detalle)
 

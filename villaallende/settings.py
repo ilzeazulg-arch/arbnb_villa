@@ -111,6 +111,9 @@ if SMTP_HOST:
 else:
     EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", "Villa de Allende <no-reply@villadeallende.mx>")
+# Brevo (API HTTPS): la red de Render bloquea el SMTP saliente, así que los
+# correos salen por la API de Brevo. Crear cuenta gratis en brevo.com (300/día).
+BREVO_API_KEY = os.environ.get("BREVO_API_KEY", "")
 # Correo del administrador que recibe los mensajes de contacto
 CONTACTO_EMAIL = os.environ.get("CONTACTO_EMAIL", "")
 
