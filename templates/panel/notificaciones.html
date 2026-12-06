@@ -1,0 +1,59 @@
+{% extends "panel/base_panel.html" %}
+{% block title %}Notificaciones · Panel Villa de Allende{% endblock %}
+
+{% block panel_content %}
+<header class="panel-header">
+  <div>
+    <h1>Notificaciones</h1>
+    <p>Historial de correos y WhatsApp que el sitio intenta enviar.</p>
+  </div>
+  <div class="panel-header__actions">
+    <a class="btn btn--outline btn--sm {% if not f_canal and not f_estado %}is-active{% endif %}" href="{% url 'panel-notificaciones' %}">Todos ({{ total }})</a>
+    <a class="btn btn--outline btn--sm {% if f_estado == 'enviado' %}is-active{% endif %}" href="?estado=enviado">🟢 Enviados ({{ n_enviados }})</a>
+    <a class="btn btn--outline btn--sm {% if f_estado == 'error' %}is-active{% endif %}" href="?estado=error">🔴 Errores ({{ n_errores }})</a>
+    <a class="btn btn--outline btn--sm {% if f_estado == 'pendiente' %}is-active{% endif %}" href="?estado=pendiente">🟡 Pendientes ({{ n_pendientes }})</a>
+  </div>
+</header>
+
+<section class="panel-card notif-prueba">
+  <div class="notif-prueba__info">
+    <strong>¿Dudas si el correo funciona?</strong>
+    <span>Manda un correo de prueba al instante y aquí mismo verás el resultado (o el error exacto).</span>
+  </div>
+  <form method="post" action="{% url 'panel-probar-correo' %}" class="notif-prueba__form">
+    {% csrf_token %}
+    <input type="email" name="destino" value="{{ correo_destino }}" placeholder="correo@destino.com" required>
+    <button type="submit" class="btn btn--primary btn--sm">📬 Probar correo</button>
+  </form>
+</section>
+
+{% if notificaciones %}
+  <div class="panel-card">
+    <table class="table notif-table">
+      <thead>
+        <tr><th>Canal</th><th>Destino</th><th>Asunto</th><th>Estado</th><th>Detalle</th><th>Fecha</th></tr>
+      </thead>
+      <tbody>
+        {% for n in notificaciones %}
+          <tr>
+            <td>{% if n.canal == 'correo' %}📧{% else %}📲{% endif %} {{ n.get_canal_display }}</td>
+            <td class="notif-dest">{{ n.destino|truncatechars:28 }}</td>
+            <td>{{ n.asunto|truncatechars:36 }}</td>
+            <td><span class="status status--{{ n.estado }}">{{ n.get_estado_display }}</span></td>
+            <td class="notif-detalle" {% if n.detalle %}title="{{ n.detalle }}"{% endif %}>
+              {% if n.detalle %}{{ n.detalle|truncatechars:60 }}{% else %}—{% endif %}
+            </td>
+            <td>{{ n.creado|date:"d/m/Y H:i" }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="notif-nota">Mostrando los últimos {{ notificaciones|length }} intentos. El historial completo está en <a href="/admin/core/notificacion/">Django Admin → Notificaciones</a>.</p>
+{% else %}
+  <section class="panel-card">
+    <p class="empty">Aún no hay notificaciones registradas.</p>
+    <p class="empty">💡 Cuando alguien se registre, reserve o escriba por contacto, el intento de correo/WhatsApp aparecerá aquí.</p>
+  </section>
+{% endif %}
+{% endblock %}

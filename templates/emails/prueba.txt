@@ -1,0 +1,9 @@
+Hola {{ usuario.get_short_name|default:usuario.username }} 👋
+
+Este es un correo de PRUEBA enviado desde el panel de Villa de Allende.
+
+Si estás leyendo esto, ¡la configuración de correo del sitio funciona! 🎉
+A partir de ahora los usuarios recibirán sus correos de bienvenida,
+verificación y confirmaciones de reserva sin problema.
+
+Villa de Allende, Estado de México 🏞️

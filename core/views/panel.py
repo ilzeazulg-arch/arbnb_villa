@@ -389,3 +389,57 @@ def panel_buscar(request):
     grupos = _panel_resultados(q)
     total = sum(len(v) for v in grupos.values())
     return render(request, "panel/buscar.html", {"q": q, "grupos": grupos, "total": total})
+
+
+# ------------------------------------------------------- notificaciones ----
+def panel_notificaciones(request):
+    """Historial completo de correos y WhatsApp enviados por el sitio."""
+    if not request.user.is_staff:
+        messages.error(request, "Necesitas permisos de administrador para acceder al panel.")
+        return redirect("home")
+
+    canal = request.GET.get("canal", "")
+    estado = request.GET.get("estado", "")
+    qs = Notificacion.objects.order_by("-creado")
+    if canal in ("correo", "whatsapp"):
+        qs = qs.filter(canal=canal)
+    if estado in ("enviado", "pendiente", "error"):
+        qs = qs.filter(estado=estado)
+
+    context = {
+        "notificaciones": qs[:100],
+        "total": Notificacion.objects.count(),
+        "n_enviados": Notificacion.objects.filter(estado=Notificacion.Estado.ENVIADO).count(),
+        "n_errores": Notificacion.objects.filter(estado=Notificacion.Estado.ERROR).count(),
+        "n_pendientes": Notificacion.objects.filter(estado=Notificacion.Estado.PENDIENTE).count(),
+        "f_canal": canal,
+        "f_estado": estado,
+        "correo_destino": request.user.email or "admin@villadeallende.mx",
+    }
+    return render(request, "panel/notificaciones.html", context)
+
+
+@require_POST
+def panel_probar_correo(request):
+    """Envía un correo de prueba al admin para verificar la config SMTP."""
+    if not request.user.is_staff:
+        return HttpResponseForbidden("Solo personal autorizado")
+    from ..notifications import enviar_correo
+
+    destino = (request.POST.get("destino") or request.user.email or "").strip()
+    if not destino:
+        messages.error(request, "Escribe un correo de destino para la prueba.")
+        return redirect("panel-notificaciones")
+
+    notif = enviar_correo(
+        destino=destino,
+        asunto="Correo de prueba · Villa de Allende",
+        contexto={"usuario": request.user},
+        plantilla_txt="emails/prueba.txt",
+        plantilla_html="emails/prueba.html",
+    )
+    if notif.estado == Notificacion.Estado.ENVIADO:
+        messages.success(request, f"✅ Correo de prueba ENVIADO a {destino}. Revisa la bandeja (y el spam).")
+    else:
+        messages.error(request, f"❌ El correo NO salió. Motivo: {notif.detalle or 'desconocido'}")
+    return redirect("panel-notificaciones")

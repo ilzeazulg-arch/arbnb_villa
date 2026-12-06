@@ -32,6 +32,7 @@
         <a class="sidebar__link {% if request.resolver_match.url_name == 'panel-alojamientos' %}is-active{% endif %}" href="{% url 'panel-alojamientos' %}">Alojamientos</a>
         <a class="sidebar__link {% if request.resolver_match.url_name == 'panel-comentarios' %}is-active{% endif %}" href="{% url 'panel-comentarios' %}">Comentarios</a>
         <a class="sidebar__link {% if request.resolver_match.url_name == 'panel-mensajes' %}is-active{% endif %}" href="{% url 'panel-mensajes' %}">Mensajes de contacto{% if mensajes_nuevos %} <span class="sidebar__badge">{{ mensajes_nuevos }}</span>{% endif %}</a>
+        <a class="sidebar__link {% if request.resolver_match.url_name == 'panel-notificaciones' %}is-active{% endif %}" href="{% url 'panel-notificaciones' %}">Notificaciones</a>
         <p class="sidebar__label">Contenido</p>
         <a class="sidebar__link {% if request.resolver_match.url_name == 'panel-catalogo' and request.resolver_match.kwargs.seccion == 'turismo' %}is-active{% endif %}" href="{% url 'panel-catalogo' 'turismo' %}">Lugares turísticos</a>
         <a class="sidebar__link {% if request.resolver_match.url_name == 'panel-catalogo' and request.resolver_match.kwargs.seccion == 'artesanias' %}is-active{% endif %}" href="{% url 'panel-catalogo' 'artesanias' %}">Artesanías</a>

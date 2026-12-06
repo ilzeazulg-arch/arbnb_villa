@@ -38,5 +38,7 @@ urlpatterns = [
     path("panel/mensajes/", panel.PanelMensajesView.as_view(), name="panel-mensajes"),
     path("panel/mensajes/<int:pk>/estado/", panel.panel_mensaje_estado, name="panel-mensaje-estado"),
     path("panel/comentarios/<int:pk>/estado/", panel.panel_comentario_estado, name="panel-comentario-estado"),
+    path("panel/notificaciones/", panel.panel_notificaciones, name="panel-notificaciones"),
+    path("panel/notificaciones/probar/", panel.panel_probar_correo, name="panel-probar-correo"),
     path("panel/<str:seccion>/", panel.PanelCatalogoView.as_view(), name="panel-catalogo"),
 ]

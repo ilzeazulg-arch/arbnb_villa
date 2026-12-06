@@ -295,3 +295,23 @@
   margin: 0 0 .2rem; letter-spacing: -.01em;
 }
 .panel-busca .panel-sub { color: #a9bcb0; font-size: .95rem; line-height: 1.55; }
+
+/* ------------------------- Notificaciones ------------------------- */
+.notif-prueba {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem;
+  background: linear-gradient(120deg, rgba(49,138,103,.10), rgba(168,220,196,.14));
+  border: 1px solid rgba(49,138,103,.25);
+}
+.notif-prueba__info { display: flex; flex-direction: column; gap: .2rem; }
+.notif-prueba__info span { font-size: .85rem; color: #4c5f56; }
+.notif-prueba__form { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+.notif-prueba__form input {
+  padding: .55rem .8rem; border: 1px solid var(--arena-100); border-radius: 8px;
+  min-width: 230px; font-size: .9rem;
+}
+.notif-table td { font-size: .85rem; }
+.notif-dest { font-weight: 600; }
+.notif-detalle { max-width: 260px; color: #a53a2d; font-size: .78rem; }
+.notif-nota { font-size: .82rem; color: #6b7a72; margin-top: .8rem; }
+.notif-nota a { color: #2e7457; font-weight: 600; }
