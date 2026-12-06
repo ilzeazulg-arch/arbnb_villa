@@ -274,3 +274,118 @@ def panel_mensaje_estado(request, pk):
         mensaje.save(update_fields=["estado"])
         messages.success(request, f"Mensaje marcado como {mensaje.get_estado_display()}.")
     return redirect("panel-mensajes")
+
+
+# ============ Buscador del panel ============
+def _panel_resultados(q, limite_por_grupo=5):
+    """Busca en reservas, alojamientos, comentarios, mensajes y usuarios."""
+    from django.db.models import Q
+    from django.contrib.auth.models import User  # noqa: PLC0415
+
+    q = (q or "").strip()
+    if len(q) < 2:
+        return {}
+    grupos = {}
+
+    reservas = Reserva.objects.filter(
+        Q(huesped__username__icontains=q) | Q(huesped__first_name__icontains=q)
+        | Q(huesped__last_name__icontains=q) | Q(alojamiento__nombre__icontains=q)
+        | Q(estado__icontains=q)
+    ).select_related("alojamiento", "huesped")[:limite_por_grupo]
+    if reservas:
+        grupos["Reservas"] = [
+            {
+                "titulo": f"{r.alojamiento.nombre} · {r.huesped.get_full_name() or r.huesped.username}",
+                "detalle": f"{r.entrada:%d %b %Y} → {r.salida:%d %b %Y} · {r.get_estado_display()} · {r.personas} personas",
+                "url": "/panel/reservas/",
+                "icono": "🗓️",
+            }
+            for r in reservas
+        ]
+
+    alojamientos = Alojamiento.objects.filter(
+        Q(nombre__icontains=q) | Q(ubicacion__icontains=q) | Q(categoria__icontains=q)
+    )[:limite_por_grupo]
+    if alojamientos:
+        grupos["Alojamientos"] = [
+            {
+                "titulo": a.nombre,
+                "detalle": f"{a.get_categoria_display()} · ${a.precio_noche}/noche · {a.ubicacion}",
+                "url": "/panel/alojamientos/",
+                "icono": "🏡",
+            }
+            for a in alojamientos
+        ]
+
+    comentarios = Comentario.objects.filter(
+        Q(nombre__icontains=q) | Q(texto__icontains=q) | Q(seccion__icontains=q)
+    )[:limite_por_grupo]
+    if comentarios:
+        grupos["Comentarios"] = [
+            {
+                "titulo": f"{c.nombre} en {c.get_seccion_display()}",
+                "detalle": (c.texto[:80] + "…") if len(c.texto) > 80 else c.texto,
+                "url": "/panel/comentarios/",
+                "icono": "💬",
+            }
+            for c in comentarios
+        ]
+
+    mensajes = ContactoMensaje.objects.filter(
+        Q(nombre__icontains=q) | Q(correo__icontains=q)
+        | Q(asunto__icontains=q) | Q(mensaje__icontains=q)
+    )[:limite_por_grupo]
+    if mensajes:
+        grupos["Mensajes de contacto"] = [
+            {
+                "titulo": f"{m.nombre} — {m.asunto}",
+                "detalle": f"{m.correo} · {m.get_estado_display()}",
+                "url": "/panel/mensajes/",
+                "icono": "✉️",
+            }
+            for m in mensajes
+        ]
+
+    usuarios = User.objects.filter(
+        Q(username__icontains=q) | Q(email__icontains=q)
+        | Q(first_name__icontains=q) | Q(last_name__icontains=q)
+    )[:limite_por_grupo]
+    if usuarios:
+        grupos["Usuarios"] = [
+            {
+                "titulo": u.get_full_name() or u.username,
+                "detalle": f"@{u.username} · {u.email or 'sin correo'}"
+                          + (" · staff" if u.is_staff else ""),
+                "url": "/admin/auth/user/",
+                "icono": "👤",
+            }
+            for u in usuarios
+        ]
+
+    return grupos
+
+
+def _resumen_plano(grupos, limite=8):
+    planos = []
+    for grupo, items in grupos.items():
+        for item in items:
+            planos.append(dict(item, grupo=grupo))
+    return planos[:limite]
+
+
+def api_panel_buscar(request):
+    """JSON para el dropdown del buscador del panel (solo staff)."""
+    if not request.user.is_staff:
+        return HttpResponseForbidden("Solo personal autorizado")
+    q = request.GET.get("q", "").strip()
+    return JsonResponse({"q": q, "resultados": _resumen_plano(_panel_resultados(q))})
+
+
+def panel_buscar(request):
+    """Página de resultados del buscador del panel."""
+    if not request.user.is_staff:
+        return HttpResponseForbidden("Solo personal autorizado")
+    q = request.GET.get("q", "").strip()
+    grupos = _panel_resultados(q)
+    total = sum(len(v) for v in grupos.values())
+    return render(request, "panel/buscar.html", {"q": q, "grupos": grupos, "total": total})

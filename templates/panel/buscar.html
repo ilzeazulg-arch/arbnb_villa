@@ -1,0 +1,50 @@
+{% extends "panel/base_panel.html" %}
+{% load static %}
+
+{% block title %}Buscar{% if q %} “{{ q }}”{% endif %} · Panel · Villa de Allende{% endblock %}
+
+{% block panel_content %}
+<section class="panel-busca">
+  <header class="panel-busca__head">
+    <h1 class="panel-titulo">Buscar en el panel</h1>
+    <p class="panel-sub">
+      {% if q %}
+        {% if total %}{{ total }} resultado{{ total|pluralize }} para <strong>“{{ q }}”</strong> en reservas, alojamientos, comentarios, mensajes y usuarios.{% else %}Sin resultados para <strong>“{{ q }}”</strong>.{% endif %}
+      {% else %}
+        Encuentra reservas, alojamientos, comentarios, mensajes de contacto y usuarios.
+      {% endif %}
+    </p>
+  </header>
+
+  <form class="busca-grande busca-grande--panel" action="{% url 'panel-buscar' %}" method="get" role="search">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+    <input type="search" name="q" value="{{ q }}" placeholder="Ej. Luis, cabaña, pendiente, barbacoa…" aria-label="Buscar en el panel" autofocus>
+    <button type="submit" class="btn btn--primary">Buscar</button>
+  </form>
+
+  {% if q and total == 0 %}
+    <div class="panel-card panel-busca__vacio">
+      <span aria-hidden="true">🤔</span>
+      <p>Nada encontrado. Prueba con el nombre de un huésped, un alojamiento, un estado (“pendiente”, “confirmada”) o una palabra del mensaje.</p>
+    </div>
+  {% endif %}
+
+  {% for grupo, items in grupos.items %}
+    <section class="panel-card panel-busca__grupo">
+      <h2 class="panel-busca__grupo-titulo">{{ grupo }}</h2>
+      <div class="busca-resultados">
+        {% for r in items %}
+          <a class="busca-resultado" href="{{ r.url }}">
+            <span class="busca-resultado__icono" aria-hidden="true">{{ r.icono }}</span>
+            <span class="busca-resultado__texto">
+              <strong>{{ r.titulo }}</strong>
+              <small>{{ r.detalle }}</small>
+            </span>
+            <span class="busca-resultado__flecha" aria-hidden="true">→</span>
+          </a>
+        {% endfor %}
+      </div>
+    </section>
+  {% endfor %}
+</section>
+{% endblock %}

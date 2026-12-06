@@ -7,6 +7,7 @@
   var form = document.querySelector(".buscador");
   if (!form) return;
 
+  var API = form.dataset.api || "/api/buscar/";
   var input = form.querySelector(".buscador__input");
   var panel = document.getElementById("buscador-panel");
   var timer = null;
@@ -61,7 +62,7 @@
   function consultar() {
     var q = input.value.trim();
     if (q.length < 2) { cerrar(); return; }
-    fetch("/api/buscar/?q=" + encodeURIComponent(q))
+    fetch(API + "?q=" + encodeURIComponent(q))
       .then(function (r) { return r.json(); })
       .then(function (data) { render(data.resultados || [], q); })
       .catch(cerrar);

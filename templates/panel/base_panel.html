@@ -20,6 +20,11 @@
         <span class="brand__mark" aria-hidden="true">◈</span>
         <span class="brand__text"><strong>Villa de Allende</strong><small>Panel de administración</small></span>
       </a>
+      <form class="buscador buscador--panel" action="{% url 'panel-buscar' %}" method="get" role="search" autocomplete="off" data-api="/panel/api/buscar/">
+        <svg class="buscador__lupa" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input class="buscador__input" type="search" name="q" placeholder="Buscar en el panel…" aria-label="Buscar en el panel">
+        <div class="buscador__panel" id="buscador-panel" hidden></div>
+      </form>
       <nav class="sidebar__nav">
         <p class="sidebar__label">Operación</p>
         <a class="sidebar__link {% if request.resolver_match.url_name == 'panel-home' %}is-active{% endif %}" href="{% url 'panel-home' %}">Dashboard</a>
@@ -46,6 +51,7 @@
       {% block panel_content %}{% endblock %}
     </div>
   </div>
+  <script src="{% static 'js/buscador.js' %}" defer></script>
   {% block extra_scripts %}{% endblock %}
 </body>
 </html>
