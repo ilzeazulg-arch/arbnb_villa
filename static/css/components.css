@@ -25,7 +25,7 @@
 .stay-card__badge {
   position: absolute;
   top: 1rem; left: 1rem;
-  background: rgba(13, 31, 26, .78);
+  background: rgba(10, 30, 25, .78);
   color: #fff;
   font-size: .74rem;
   font-weight: 600;
@@ -100,7 +100,7 @@
   position: absolute;
   inset-inline: 0; bottom: 0;
   padding: 2rem 1rem .85rem;
-  background: linear-gradient(to top, rgba(13, 31, 26, .85), transparent);
+  background: linear-gradient(to top, rgba(10, 30, 25, .85), transparent);
   color: #fff;
   font-size: .88rem;
   opacity: 0;

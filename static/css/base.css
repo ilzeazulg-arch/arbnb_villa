@@ -6,13 +6,13 @@
    ============================================================ */
 
 :root {
-  /* Paleta inspirada en lago, bosque y barro mazahua */
-  --verde-950: #0d1f1a;
-  --verde-900: #14291f;
-  --verde-800: #1d3a2a;
-  --verde-700: #2c523c;
-  --verde-600: #3d6b4f;
-  --verde-100: #e7efe7;
+  /* Paleta elegante: esmeralda profundo, salvia y barro mazahua */
+  --verde-950: #0a1e19;
+  --verde-900: #0f2a22;
+  --verde-800: #16392e;
+  --verde-700: #1f4f3c;
+  --verde-600: #2f6a52;
+  --verde-100: #e6efe9;
   --arena-50:  #faf7f2;
   --arena-100: #f3ede3;
   --arena-200: #e8ddcd;
@@ -27,9 +27,9 @@
   --radio-lg: 22px;
   --radio-pill: 999px;
 
-  --sombra-sm: 0 1px 3px rgba(20, 41, 31, .10);
-  --sombra-md: 0 10px 30px rgba(20, 41, 31, .12);
-  --sombra-lg: 0 24px 60px rgba(13, 31, 26, .22);
+  --sombra-sm: 0 1px 3px rgba(15, 42, 34, .10);
+  --sombra-md: 0 10px 30px rgba(15, 42, 34, .12);
+  --sombra-lg: 0 24px 60px rgba(10, 30, 25, .22);
 
   --fuente-display: "Fraunces", Georgia, "Times New Roman", serif;
   --fuente-texto: "Inter", -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -278,7 +278,7 @@ p { color: var(--tinta-600); }
   z-index: 100;
   display: none;
   place-items: center;
-  background: rgba(13, 31, 26, .88);
+  background: rgba(10, 30, 25, .88);
   padding: 2rem;
 }
 .lightbox.is-open { display: grid; }
@@ -331,7 +331,7 @@ p { color: var(--tinta-600); }
   background: rgba(255, 255, 255, .92);
   border: 1px solid var(--arena-200);
   border-radius: 18px;
-  box-shadow: 0 24px 50px rgba(13, 31, 26, .25), inset 0 1px 0 rgba(255,255,255,.7);
+  box-shadow: 0 24px 50px rgba(10, 30, 25, .25), inset 0 1px 0 rgba(255,255,255,.7);
   backdrop-filter: blur(20px) saturate(1.5);
   -webkit-backdrop-filter: blur(20px) saturate(1.5);
   padding: .5rem; z-index: 60;
