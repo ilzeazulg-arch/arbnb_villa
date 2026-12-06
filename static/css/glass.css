@@ -7,10 +7,10 @@
 :root {
   --glass-bg: rgba(255, 255, 255, .55);
   --glass-bg-fuerte: rgba(255, 255, 255, .72);
-  --glass-bg-oscuro: rgba(10, 30, 25, .55);
+  --glass-bg-oscuro: rgba(17, 48, 38, .55);
   --glass-borde: rgba(255, 255, 255, .65);
   --glass-borde-suave: rgba(255, 255, 255, .35);
-  --glass-sombra: 0 8px 32px rgba(10, 30, 25, .12), 0 2px 8px rgba(10, 30, 25, .08);
+  --glass-sombra: 0 8px 32px rgba(17, 48, 38, .12), 0 2px 8px rgba(17, 48, 38, .08);
   --glass-brillo: inset 0 1px 0 rgba(255, 255, 255, .85),
                   inset 0 -1px 0 rgba(255, 255, 255, .25),
                   inset 1px 0 0 rgba(255, 255, 255, .4);
@@ -53,7 +53,7 @@
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
   border-bottom: 1px solid var(--glass-borde-suave);
-  box-shadow: 0 4px 24px rgba(10, 30, 25, .08);
+  box-shadow: 0 4px 24px rgba(17, 48, 38, .08);
 }
 .navbar.navbar--solid {
   background: var(--glass-bg-fuerte);
@@ -81,10 +81,10 @@
 .btn {
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 2px 8px rgba(10, 30, 25, .12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 2px 8px rgba(17, 48, 38, .12);
 }
 .btn--primary {
-  background: linear-gradient(160deg, #35705a, #2a6e52 60%, #1d523f);
+  background: linear-gradient(160deg, #3d8a68, #318a67 60%, #2a6e52);
   border: 1px solid rgba(255, 255, 255, .25);
 }
 .btn--primary:hover { filter: brightness(1.07); }
@@ -122,31 +122,31 @@
 .comentarios__form textarea {
   background: rgba(255, 255, 255, .55);
   border: 1px solid var(--glass-borde-suave);
-  box-shadow: inset 0 1px 2px rgba(10, 30, 25, .06);
+  box-shadow: inset 0 1px 2px rgba(17, 48, 38, .06);
 }
 .auth-form input:focus,
 .contacto-form input:focus,
 .comentarios__form textarea:focus,
 .contacto-form textarea:focus {
   background: rgba(255, 255, 255, .85);
-  outline: 2px solid rgba(42, 110, 82, .35);
+  outline: 2px solid rgba(49, 138, 103, .35);
 }
 
 /* ---------- panel de administración ---------- */
 .panel-body {
   /* fondo con profundidad para que el cristal se aprecie */
   background:
-    radial-gradient(900px 500px at 8% -10%, rgba(42, 110, 82, .14), transparent 60%),
+    radial-gradient(900px 500px at 8% -10%, rgba(49, 138, 103, .14), transparent 60%),
     radial-gradient(800px 460px at 100% 0%, rgba(214, 178, 108, .16), transparent 55%),
-    radial-gradient(700px 500px at 50% 115%, rgba(42, 110, 82, .10), transparent 60%),
+    radial-gradient(700px 500px at 50% 115%, rgba(49, 138, 103, .10), transparent 60%),
     #eef1ea;
 }
 .sidebar {
-  background: linear-gradient(175deg, rgba(10, 30, 25, .82), rgba(10, 30, 25, .65));
+  background: linear-gradient(175deg, rgba(17, 48, 38, .82), rgba(17, 48, 38, .65));
   -webkit-backdrop-filter: blur(20px) saturate(1.5);
   backdrop-filter: blur(20px) saturate(1.5);
   border-right: 1px solid rgba(255, 255, 255, .12);
-  box-shadow: inset -1px 0 0 rgba(255, 255, 255, .06), 0 0 40px rgba(10, 30, 25, .25);
+  box-shadow: inset -1px 0 0 rgba(255, 255, 255, .06), 0 0 40px rgba(17, 48, 38, .25);
 }
 .sidebar__link {
   border: 1px solid transparent;
@@ -158,7 +158,7 @@
   transform: translateX(3px);
 }
 .sidebar__link.is-active {
-  background: linear-gradient(120deg, rgba(42, 110, 82, .55), rgba(42, 110, 82, .30));
+  background: linear-gradient(120deg, rgba(49, 138, 103, .55), rgba(49, 138, 103, .30));
   border-color: rgba(255, 255, 255, .22);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25);
 }
@@ -173,7 +173,7 @@
   border-radius: 18px;
 }
 .stat:hover { transform: translateY(-3px); transition: transform .25s ease; }
-.panel-card .table thead th { color: var(--verde-950, #0a1e19); }
+.panel-card .table thead th { color: var(--verde-950, #113026); }
 .table tbody tr { transition: background .2s ease; }
 .table tbody tr:hover { background: rgba(255, 255, 255, .45); }
 .mensaje,
@@ -193,7 +193,7 @@
   border-radius: 26px;
 }
 .temix__cabecera {
-  background: linear-gradient(120deg, rgba(10, 30, 25, .88), rgba(44, 82, 60, .78));
+  background: linear-gradient(120deg, rgba(17, 48, 38, .88), rgba(44, 82, 60, .78));
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
 }
@@ -212,7 +212,7 @@
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6);
 }
 .temix__msg--humano {
-  background: linear-gradient(140deg, rgba(42, 110, 82, .88), rgba(23, 104, 58, .82));
+  background: linear-gradient(140deg, rgba(49, 138, 103, .88), rgba(23, 104, 58, .82));
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, .22);
