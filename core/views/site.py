@@ -221,23 +221,46 @@ class RegistroView(CreateView):
         return super().dispatch(request, *args, **kwargs)
 
     def form_valid(self, form):
+        from django.contrib.auth import login
+        from ..models import Notificacion, TokenVerificacion
+        from ..notifications import enviar_correo_bienvenida, enviar_correo_verificacion
+
         self.object = form.save()
-        # Enviar correo de bienvenida + verificación antes de dejar entrar
+
+        # correo de bienvenida (si falla, no bloquea el registro)
         try:
-            from ..notifications import enviar_correo_bienvenida
             enviar_correo_bienvenida(self.object, self.request)
         except Exception:
             pass
+
+        # correo de verificación: si el SMTP falla, NO atrapamos al usuario
+        verificacion_enviada = False
         try:
-            enviar_correo_verificacion(self.object, self.request)
+            notif = enviar_correo_verificacion(self.object, self.request)
+            verificacion_enviada = bool(
+                notif and notif.estado == Notificacion.Estado.ENVIADO
+            )
         except Exception:
-            pass
-        messages.info(
+            verificacion_enviada = False
+
+        if verificacion_enviada:
+            messages.info(
+                self.request,
+                f"¡Cuenta creada, {self.object.first_name or self.object.username}! "
+                "Te enviamos un correo para verificar tu cuenta.",
+            )
+            return redirect("verificacion-pendiente")
+
+        # el correo no se pudo enviar: activamos la cuenta y entramos directo
+        TokenVerificacion.objects.filter(usuario=self.object).delete()
+        login(self.request, self.object, backend="django.contrib.auth.backends.ModelBackend")
+        messages.warning(
             self.request,
             f"¡Cuenta creada, {self.object.first_name or self.object.username}! "
-            "Te enviamos un correo para verificar tu cuenta.",
+            "No pudimos enviarte el correo de verificación en este momento, "
+            "así que activamos tu cuenta directamente. ¡Bienvenido a la Villa! 🎉",
         )
-        return redirect("verificacion-pendiente")
+        return redirect("perfil")
 
 
 def _cuenta_sin_verificar(user):
@@ -337,7 +360,7 @@ def verificacion_pendiente(request):
     usuario = request.user if request.user.is_authenticated else None
     reenviado = False
     if request.method == "POST" and usuario:
-        from . import enviar_correo_verificacion as _ev
+        from ..notifications import enviar_correo_verificacion as _ev
         _ev(usuario, request)
         reenviado = True
         messages.info(request, "Reenviamos el correo de verificación.")
