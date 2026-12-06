@@ -19,6 +19,8 @@ from .site import (
     verificar_correo,
     contacto,
     comunidades,
+    buscar,
+    api_buscar,
 )
 from .panel import (
     PanelAlojamientosView,

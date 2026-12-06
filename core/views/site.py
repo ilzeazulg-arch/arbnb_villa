@@ -549,3 +549,26 @@ def comunidades(request):
         "comunidades": COMUNIDADES,
         "otras": COMUNIDADES_OTRAS,
     })
+
+
+# ============ Buscador global ============
+def buscar(request):
+    """Página de resultados del buscador global."""
+    from ..buscador import buscar_contenido, SECCIONES
+    q = request.GET.get("q", "").strip()
+    grupos = buscar_contenido(q) if q else {}
+    total = sum(len(v) for v in grupos.values())
+    return render(request, "core/buscar.html", {
+        "q": q,
+        "grupos": grupos,
+        "total": total,
+        "sugerencias": SECCIONES[:6],
+    })
+
+
+def api_buscar(request):
+    """JSON para el dropdown del buscador en la navbar."""
+    from django.http import JsonResponse
+    from ..buscador import resultados_planos
+    q = request.GET.get("q", "").strip()
+    return JsonResponse({"q": q, "resultados": resultados_planos(q)})

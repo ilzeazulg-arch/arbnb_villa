@@ -20,6 +20,13 @@
       </ul>
     </nav>
 
+    <form class="buscador" action="{% url 'buscar' %}" method="get" role="search" autocomplete="off">
+      <svg class="buscador__lupa" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input class="buscador__input" type="search" name="q" value="{{ request.GET.q|default:'' }}" placeholder="Buscar cabañas, lugares, comunidades…" aria-label="Buscar en el sitio">
+      <kbd class="buscador__kbd" aria-hidden="true">/</kbd>
+      <div class="buscador__panel" id="buscador-panel" hidden></div>
+    </form>
+
     <div class="nav__auth">
       {% if user.is_authenticated %}
         <a href="{% url 'mis-reservas' %}" class="btn btn--ghost btn--sm">Mis reservas</a>

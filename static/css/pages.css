@@ -605,3 +605,84 @@
 }
 .faq__item[open] summary::after { rotate: 45deg; }
 .faq__item p { margin: .6rem 0 0; color: #5a6b60; font-size: .92rem; line-height: 1.6; }
+
+/* ================== Página de búsqueda ================== */
+.pag-buscar main { background: linear-gradient(180deg, #f4f8f4, #eaf1ea); min-height: 60vh; }
+.titulo-pagina { font-family: var(--fuente-display, serif); font-size: clamp(1.8rem, 4vw, 2.6rem); margin: .2rem 0 .5rem; color: #12241c; }
+.titulo-pagina em { font-style: normal; color: #1f8a4c; }
+.subtitulo-pagina { color: #4c5c53; margin: 0 0 1.6rem; }
+
+.busca-grande {
+  display: flex; align-items: center; gap: .8rem;
+  padding: .7rem .7rem .7rem 1.2rem; margin-bottom: 2rem;
+  border-radius: 999px; background: rgba(255, 255, 255, .7);
+  border: 1px solid rgba(13, 31, 26, .12);
+  box-shadow: 0 14px 34px rgba(13, 31, 26, .1), inset 0 1px 0 rgba(255,255,255,.8);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  transition: box-shadow .25s ease, border-color .25s ease;
+}
+.busca-grande:focus-within { border-color: #1f8a4c; box-shadow: 0 14px 34px rgba(31,138,76,.18), 0 0 0 4px rgba(31,138,76,.12); }
+.busca-grande svg { color: #5a6b60; flex: none; }
+.busca-grande input {
+  flex: 1; border: none; outline: none; background: transparent;
+  font: inherit; font-size: 1rem; color: #12241c; min-width: 0;
+}
+.busca-grande input::placeholder { color: #8d979f; }
+.busca-grande .btn { flex: none; border-radius: 999px; padding: .7rem 1.4rem; }
+
+.busca-vacio {
+  text-align: center; padding: 2.2rem 1.5rem; margin-bottom: 2rem;
+  border-radius: 22px; background: rgba(255,255,255,.6);
+  border: 1px dashed rgba(13,31,26,.2);
+}
+.busca-vacio span { font-size: 2.2rem; display: block; margin-bottom: .5rem; }
+.busca-vacio h2 { margin: 0 0 .4rem; font-family: var(--fuente-display, serif); color: #12241c; }
+.busca-vacio p { margin: 0 0 1.1rem; color: #4c5c53; }
+
+.busca-sugerencias { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; margin: 1.4rem 0; }
+.busca-sugerencias--home { justify-content: flex-start; }
+.busca-sugerencia {
+  padding: .55rem 1.1rem; border-radius: 999px; text-decoration: none;
+  font-size: .88rem; font-weight: 600; color: #17301f;
+  background: rgba(255,255,255,.7); border: 1px solid rgba(13,31,26,.14);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.8);
+  transition: transform .25s ease, background .25s ease, border-color .25s ease;
+}
+.busca-sugerencia:hover { transform: translateY(-3px); background: rgba(127,224,165,.3); border-color: rgba(31,138,76,.4); }
+
+.busca-grupo { margin-bottom: 2rem; }
+.busca-grupo__titulo {
+  font-family: var(--fuente-display, serif); font-size: 1.25rem;
+  color: #2c523c; margin: 0 0 .8rem; padding-bottom: .4rem;
+  border-bottom: 2px solid rgba(31,138,76,.25); display: inline-block;
+}
+.busca-resultados { display: grid; gap: .7rem; }
+.busca-resultado {
+  display: flex; align-items: center; gap: 1rem;
+  padding: .95rem 1.1rem; border-radius: 16px; text-decoration: none;
+  background: rgba(255,255,255,.65); border: 1px solid rgba(13,31,26,.1);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.7);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.busca-resultado:hover {
+  transform: translateX(6px);
+  border-color: rgba(31,138,76,.4);
+  box-shadow: 0 12px 28px rgba(13,31,26,.14), inset 0 1px 0 rgba(255,255,255,.7);
+}
+.busca-resultado__icono {
+  flex: none; width: 44px; height: 44px; display: grid; place-items: center;
+  font-size: 1.2rem; border-radius: 12px;
+  background: linear-gradient(135deg, rgba(127,224,165,.4), rgba(255,255,255,.6));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.7);
+}
+.busca-resultado__texto { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.busca-resultado__texto strong { color: #12241c; font-size: .98rem; }
+.busca-resultado__texto small { color: #5a6b60; font-size: .82rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.busca-resultado__flecha { color: #1f8a4c; font-weight: 700; transition: transform .25s ease; }
+.busca-resultado:hover .busca-resultado__flecha { transform: translateX(4px); }
+
+@media (max-width: 600px) {
+  .busca-grande { flex-wrap: nowrap; padding: .5rem .5rem .5rem 1rem; }
+  .busca-grande .btn { padding: .6rem 1rem; font-size: .88rem; }
+}

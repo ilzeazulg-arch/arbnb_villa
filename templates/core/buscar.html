@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{% if q %}“{{ q }}” · Búsqueda{% else %}Búsqueda{% endif %} · Villa de Allende{% endblock %}
+{% block body_class %}pag-buscar{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages.css' %}">{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container narrow">
+
+    <p class="eyebrow">Buscador</p>
+
+    {% if q %}
+      <h1 class="titulo-pagina">Resultados para <em>“{{ q }}”</em></h1>
+      <p class="subtitulo-pagina">
+        {% if total %}{{ total }} resultado{{ total|pluralize }} encontrado{{ total|pluralize }} en todo el sitio.{% else %}No encontramos nada con ese término.{% endif %}
+      </p>
+    {% else %}
+      <h1 class="titulo-pagina">¿Qué andas buscando?</h1>
+      <p class="subtitulo-pagina">Cabañas, lugares turísticos, comunidades, artesanías, tradiciones… todo el Valle de Quencio en un solo lugar.</p>
+    {% endif %}
+
+    <!-- buscador grande en la página -->
+    <form class="busca-grande" action="{% url 'buscar' %}" method="get" role="search">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="search" name="q" value="{{ q }}" placeholder="Ej. cabaña, laguna, barbacoa, Mazahua…" aria-label="Buscar en el sitio" autofocus>
+      <button type="submit" class="btn btn--primary">Buscar</button>
+    </form>
+
+    {% if q and total == 0 %}
+      <div class="busca-vacio">
+        <span aria-hidden="true">🤔</span>
+        <h2>Sin resultados</h2>
+        <p>Prueba con otras palabras o explora estas secciones:</p>
+        <div class="busca-sugerencias">
+          {% for s in sugerencias %}
+            <a class="busca-sugerencia" href="{{ s.url }}">{{ s.icono }} {{ s.titulo }}</a>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+
+    {% for grupo, items in grupos.items %}
+      <section class="busca-grupo">
+        <h2 class="busca-grupo__titulo">{{ grupo }}</h2>
+        <div class="busca-resultados">
+          {% for r in items %}
+            <a class="busca-resultado" href="{{ r.url }}">
+              <span class="busca-resultado__icono" aria-hidden="true">{{ r.icono }}</span>
+              <span class="busca-resultado__texto">
+                <strong>{{ r.titulo }}</strong>
+                <small>{{ r.detalle }}</small>
+              </span>
+              <span class="busca-resultado__flecha" aria-hidden="true">→</span>
+            </a>
+          {% endfor %}
+        </div>
+      </section>
+    {% endfor %}
+
+    {% if not q %}
+      <div class="busca-sugerencias busca-sugerencias--home">
+        {% for s in sugerencias %}
+          <a class="busca-sugerencia" href="{{ s.url }}">{{ s.icono }} {{ s.titulo }}</a>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+  </div>
+</section>
+{% endblock %}
