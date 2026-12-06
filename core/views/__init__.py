@@ -18,6 +18,7 @@ from .site import (
     verificacion_pendiente,
     verificar_correo,
     contacto,
+    comunidades,
 )
 from .panel import (
     PanelAlojamientosView,

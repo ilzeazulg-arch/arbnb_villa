@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Comunidades · Villa de Allende{% endblock %}
+{% block body_class %}pag-comunidades{% endblock %}
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'css/pages.css' %}">
+  <link rel="stylesheet" href="{% static 'css/comunidades.css' %}">
+{% endblock %}
+
+{% block content %}
+<!-- ======== fondo de la escena ======== -->
+<div class="com-fondo" aria-hidden="true">
+  <span class="com-orbe com-orbe--1"></span>
+  <span class="com-orbe com-orbe--2"></span>
+  <span class="com-orbe com-orbe--3"></span>
+</div>
+
+<!-- ======== encabezado ======== -->
+<section class="com-hero">
+  <div class="container">
+    <p class="com-hero__eyebrow">75 localidades · Valle de Quencio</p>
+    <h1 class="com-hero__titulo">Explora las <em>comunidades</em> de la Villa</h1>
+    <p class="com-hero__sub">
+      Pueblos mazahuas entre bosques de pino, milpas y montañas. Toca una tarjeta
+      para conocer cada comunidad.
+    </p>
+  </div>
+</section>
+
+<!-- ======== explorador de tarjetas ======== -->
+<section class="com-escenario" aria-label="Explorador de comunidades">
+  <button class="com-flecha com-flecha--izq" id="com-prev" aria-label="Comunidad anterior">‹</button>
+
+  <div class="com-mazo" id="com-mazo">
+    {% for c in comunidades %}
+    <article class="com-card" data-idx="{{ forloop.counter0 }}" tabindex="0"
+             aria-label="{{ c.nombre }}, {{ c.tipo }}">
+      <div class="com-card__media">
+        <img src="{% static 'img/comunidades/' %}{{ c.slug }}.jpg" alt="Paisaje de {{ c.nombre }}" loading="lazy">
+        <span class="com-card__tipo">{{ c.tipo }}</span>
+      </div>
+      <div class="com-card__cuerpo">
+        <h2 class="com-card__nombre">{{ c.nombre }}</h2>
+        <p class="com-card__desc">{{ c.descripcion }}</p>
+        <div class="com-card__datos">
+          <span>📍 {{ c.coords }}</span>
+          <span>👥 {{ c.habitantes }} hab.</span>
+          <span>⛰️ {{ c.altitud }}</span>
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+
+  <button class="com-flecha com-flecha--der" id="com-next" aria-label="Comunidad siguiente">›</button>
+</section>
+
+<div class="com-puntos" id="com-puntos" role="tablist" aria-label="Ir a comunidad"></div>
+
+<!-- ======== las demás localidades ======== -->
+<section class="com-mas">
+  <div class="container">
+    <h2 class="com-mas__titulo">Y muchas comunidades más…</h2>
+    <p class="com-mas__sub">El municipio suma 75 localidades; estas son algunas de las que también te reciben con los brazos abiertos.</p>
+    <div class="com-chips">
+      {% for nombre in otras %}
+      <span class="com-chip">{{ nombre }}</span>
+      {% endfor %}
+    </div>
+    <div class="com-cta">
+      <a class="btn btn--primary" href="{% url 'turismo' %}">Ver lugares turísticos 🗺️</a>
+      <a class="btn btn--ghost" href="{% url 'alojamientos' %}">Buscar dónde hospedarme</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}<script src="{% static 'js/comunidades.js' %}" defer></script>{% endblock %}

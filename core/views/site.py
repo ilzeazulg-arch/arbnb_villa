@@ -396,3 +396,156 @@ def contacto(request):
             }
         form = ContactoForm(initial=inicial)
     return render(request, "core/contacto.html", {"form": form, "enviado": enviado})
+
+
+# ============ Comunidades del municipio ============
+COMUNIDADES = [
+    {
+        "slug": "san-jose",
+        "nombre": "San José Villa de Allende",
+        "tipo": "Cabecera municipal",
+        "habitantes": "1,547",
+        "altitud": "2,540 m",
+        "coords": "19.3655° N, 100.1292° O",
+        "descripcion": (
+            "El corazón del municipio. Aquí está la parroquia de San José, cuyo templo "
+            "se comenzó a construir en 1554, la plaza principal, la presidencia municipal "
+            "y el mercado donde converge todo el valle. Sus calles empedradas guardan "
+            "más de cuatro siglos de historia mazahua."
+        ),
+    },
+    {
+        "slug": "san-felipe",
+        "nombre": "San Felipe Santiago",
+        "tipo": "Pueblo mazahua",
+        "habitantes": "3,773",
+        "altitud": "2,491 m",
+        "coords": "19.4100° N, 100.1030° O",
+        "descripcion": (
+            "La localidad más grande del municipio. Es famoso por sus tejedores mazahuas: "
+            "en sus patios se tiñe lana con tintes naturales y se tejen quexquémitles en "
+            "telar de cintura, una tradición que se hereda de abuelas a nietas."
+        ),
+    },
+    {
+        "slug": "el-jacal",
+        "nombre": "El Jacal",
+        "tipo": "Pueblo",
+        "habitantes": "2,521",
+        "altitud": "2,520 m",
+        "coords": "19.3850° N, 100.0820° O",
+        "descripcion": (
+            "Tierra de milpas y de lecherías. En El Jacal la vida gira en torno al maíz: "
+            "sus laderas se cubren de milpas en temporal y sus hornos de pan campirano "
+            "despiertan antes que el sol. Ideal para caminatas entre campos y arroyos."
+        ),
+    },
+    {
+        "slug": "vare-chiquichuca",
+        "nombre": "Vare Chiquichuca",
+        "tipo": "Comunidad",
+        "habitantes": "1,899",
+        "altitud": "2,580 m",
+        "coords": "19.3520° N, 100.1560° O",
+        "descripcion": (
+            "Una de las comunidades más altas del municipio, con vistas abiertas a la "
+            "sierra. Sus bosques de pino-encino son corredor de la mariposa monarca en "
+            "invierno y sus festividades de mayo juntan a las familias de toda la zona."
+        ),
+    },
+    {
+        "slug": "loma-juarez",
+        "nombre": "Loma de Juárez",
+        "tipo": "Comunidad",
+        "habitantes": "1,659",
+        "altitud": "2,470 m",
+        "coords": "19.3990° N, 100.1210° O",
+        "descripcion": (
+            "Asentada sobre una loma con panorámica de todo el valle de Quencio. Es un "
+            "pueblo comercial y emprendedor: sus tienditas, herrerías y talleres abastecen "
+            "a las comunidades vecinas. Su fiesta patronal llena la calle de color."
+        ),
+    },
+    {
+        "slug": "sabana-rosario",
+        "nombre": "Sabana del Rosario",
+        "tipo": "Pueblo histórico",
+        "habitantes": "1,614",
+        "altitud": "2,530 m",
+        "coords": "19.3410° N, 100.1100° O",
+        "descripcion": (
+            "Nació como hacienda colonial —la hacienda de Sabana del Rosario— y hoy es un "
+            "pueblo tranquilo de casonas antiguas y trojes. Sus habitantes conservan el "
+            "mazahua como lengua de casa y celebran al Señor del Rosario cada octubre."
+        ),
+    },
+    {
+        "slug": "san-jeronimo",
+        "nombre": "San Jerónimo Totoltepec",
+        "tipo": "Pueblo",
+        "habitantes": "1,581",
+        "altitud": "2,500 m",
+        "coords": "19.4230° N, 100.1420° O",
+        "descripcion": (
+            "Pueblo de raíz mazahua profunda, cuyo nombre en náhuatl significa 'cerro de "
+            "las guajolotas'. Sus aperos agrícolas y sus bandas de viento animan las "
+            "fiestas de San Jerónimo a finales de septiembre."
+        ),
+    },
+    {
+        "slug": "los-berros",
+        "nombre": "Los Berros",
+        "tipo": "Comunidad",
+        "habitantes": "1,551",
+        "altitud": "2,610 m",
+        "coords": "19.3280° N, 100.1740° O",
+        "descripcion": (
+            "En las faldas del Bosque de Bosencheve, es la puerta a los parajes más "
+            "silvestres del municipio. De aquí parten las caminatas a las lagunas de "
+            "Laguna Verde y Laguna Seca, santuario temporal de aves acuáticas."
+        ),
+    },
+    {
+        "slug": "san-ildefonso",
+        "nombre": "San Ildefonso",
+        "tipo": "Pueblo",
+        "habitantes": "1,316",
+        "altitud": "2,555 m",
+        "coords": "19.3100° N, 100.1450° O",
+        "descripcion": (
+            "Su templo de San Ildefonso es uno de los más fotogénicos de la región, "
+            "enmarcado por oyameles. La comunidad vive del campo y de la lechería, y su "
+            "sabor insignia es la barbacoa de borrego preparada en horno de pozo."
+        ),
+    },
+    {
+        "slug": "la-joya",
+        "nombre": "La Joya",
+        "tipo": "Comunidad",
+        "habitantes": "1,469",
+        "altitud": "2,480 m",
+        "coords": "19.3720° N, 100.0650° O",
+        "descripcion": (
+            "La comunidad más oriental, rumbo a Villa Victoria. Su nombre no es casualidad: "
+            "desde su mirador natural, el valle se ve como una joya verde rodeada de "
+            "montañas. Es zona de invernaderos de tomate y flor de cempasúchil."
+        ),
+    },
+]
+
+COMUNIDADES_OTRAS = [
+    "Santa Cruz", "El Boncho", "Los Tules", "Salitre del Cerro",
+    "Cabecera de Indígenas", "San Cayetano", "Batán Chico", "Bosencheve",
+    "Cerro de Guadalupe", "Cuesta del Carmen", "Mesas de San Martín",
+    "Sabana de la Peña", "Las Dalias", "Filiberto Gómez", "El Aventurero",
+    "Mesas de Zacango", "Sabana del Madroño", "La Piedra",
+    "Sabana del Refugio", "Buenavista Veintitrés",
+]
+
+
+def comunidades(request):
+    """Explorador de comunidades del municipio de Villa de Allende."""
+    return render(request, "core/comunidades.html", {
+        "comunidades": COMUNIDADES,
+        "otras": COMUNIDADES_OTRAS,
+    })

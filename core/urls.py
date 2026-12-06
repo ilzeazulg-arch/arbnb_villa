@@ -12,6 +12,7 @@ urlpatterns = [
     path("historia/", views.historia, name="historia"),
     path("tradiciones/", views.tradiciones, name="tradiciones"),
     path("galeria/", views.galeria, name="galeria"),
+    path("comunidades/", views.comunidades, name="comunidades"),
     path("contacto/", views.contacto, name="contacto"),
     path("comentarios/", views.crear_comentario, name="crear-comentario"),
     path("api/asistente/alojamientos/", views.api_asistente_alojamientos, name="api-asistente-alojamientos"),

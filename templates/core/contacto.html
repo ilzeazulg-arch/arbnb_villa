@@ -2,113 +2,164 @@
 {% load static %}
 
 {% block title %}Contacto · Villa de Allende{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages.css' %}">{% endblock %}
+{% block body_class %}pag-contacto{% endblock %}
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'css/pages.css' %}">
+  <link rel="stylesheet" href="{% static 'css/contacto.css' %}">
+{% endblock %}
 
 {% block content %}
-<section class="page-head page-head--image">
-  <img class="page-head__bg" src="{% static 'img/turismo/malecon.jpg' %}" alt="">
-  <div class="container">
-    <p class="eyebrow eyebrow--light">Contacto</p>
-    <h1 class="page-head__title">Estamos para ayudarte</h1>
-    <p class="page-head__sub">Dudas sobre reservas, turismo o tu estancia: escríbenos y te respondemos.</p>
+<!-- ======== fondo glass ======== -->
+<div class="ct-fondo" aria-hidden="true">
+  <span class="ct-orbe ct-orbe--1"></span>
+  <span class="ct-orbe ct-orbe--2"></span>
+  <span class="ct-orbe ct-orbe--3"></span>
+  <span class="ct-linea ct-linea--1"></span>
+  <span class="ct-linea ct-linea--2"></span>
+</div>
+
+<!-- ======== héroe glass ======== -->
+<section class="ct-hero">
+  <div class="ct-hero__panel glass-fuerte">
+    <span class="ct-hero__sello" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+      </svg>
+    </span>
+    <p class="ct-hero__eyebrow">Contacto</p>
+    <h1 class="ct-hero__titulo">Hablemos de tu <em>próximo viaje</em></h1>
+    <p class="ct-hero__sub">
+      Dudas sobre reservas, turismo o tu estancia en la Villa.
+      Respondemos en menos de 24 horas.
+    </p>
+    <div class="ct-hero__acciones">
+      <a class="ct-btn ct-btn--primario" href="#formulario">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        Escribir mensaje
+      </a>
+      <a class="ct-btn ct-btn--vidrio" href="https://wa.me/5215615535795" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.4 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.6 1.9z"/></svg>
+        WhatsApp directo
+      </a>
+    </div>
   </div>
 </section>
 
-<section class="section">
-  <div class="container contacto-grid">
+<!-- ======== tarjetas de información ======== -->
+<section class="ct-info">
+  <div class="container">
+    <div class="ct-info__grid">
 
-    <!-- ======== información de contacto ======== -->
-    <div class="contacto-info">
-      <h2 class="contacto-info__titulo">Información de la Villa</h2>
+      <article class="ct-tarjeta glass">
+        <span class="ct-tarjeta__icono ct-tarjeta__icono--verde">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </span>
+        <h3>Ubicación</h3>
+        <p>Plaza Principal s/n, Centro<br>Villa de Allende, Edo. de México</p>
+      </article>
 
-      <div class="contacto-tarjeta">
-        <span class="contacto-tarjeta__icono">📍</span>
-        <div>
-          <h3>Ubicación</h3>
-          <p>Plaza Principal s/n, Centro<br>Villa de Allende, Estado de México, México</p>
-        </div>
-      </div>
+      <article class="ct-tarjeta glass">
+        <span class="ct-tarjeta__icono ct-tarjeta__icono--celeste">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.4 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.6 1.9z"/></svg>
+        </span>
+        <h3>Teléfono y WhatsApp</h3>
+        <p><a href="tel:+525615535795">56 1553 5795</a><br>
+           <a href="https://wa.me/5215615535795" target="_blank" rel="noopener">Escríbenos por WhatsApp</a></p>
+      </article>
 
-      <div class="contacto-tarjeta">
-        <span class="contacto-tarjeta__icono">☎️</span>
-        <div>
-          <h3>Teléfono y WhatsApp</h3>
-          <p><a href="tel:+525615535795">56 1553 5795</a><br>
-             <a href="https://wa.me/5215615535795" target="_blank" rel="noopener">Escríbenos por WhatsApp</a></p>
-        </div>
-      </div>
+      <article class="ct-tarjeta glass">
+        <span class="ct-tarjeta__icono ct-tarjeta__icono--arena">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+        </span>
+        <h3>Correo</h3>
+        <p><a href="mailto:contacto@villadeallende.mx">contacto@villadeallende.mx</a></p>
+      </article>
 
-      <div class="contacto-tarjeta">
-        <span class="contacto-tarjeta__icono">✉️</span>
-        <div>
-          <h3>Correo</h3>
-          <p><a href="mailto:contacto@villadeallende.mx">contacto@villadeallende.mx</a></p>
-        </div>
-      </div>
+      <article class="ct-tarjeta glass">
+        <span class="ct-tarjeta__icono ct-tarjeta__icono--naranja">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </span>
+        <h3>Horario</h3>
+        <p>Lunes a viernes: 9:00 – 18:00<br>Sábados y domingos: 9:00 – 14:00</p>
+      </article>
 
-      <div class="contacto-tarjeta">
-        <span class="contacto-tarjeta__icono">🕑</span>
-        <div>
-          <h3>Horario de atención</h3>
-          <p>Lunes a viernes: 9:00 – 18:00<br>Sábados y domingos: 9:00 – 14:00</p>
-        </div>
-      </div>
+      <article class="ct-tarjeta glass">
+        <span class="ct-tarjeta__icono ct-tarjeta__icono--verde">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17h4V5H2v12h3m5 0a2 2 0 1 0 4 0m-4 0a2 2 0 1 1-4 0m14 0a2 2 0 1 1-4 0"/><path d="M14 9h4l3 4v4h-3"/></svg>
+        </span>
+        <h3>Cómo llegar</h3>
+        <p>1 h 40 min de Toluca · 2 h 30 min de la CDMX</p>
+      </article>
 
-      <div class="contacto-tarjeta">
-        <span class="contacto-tarjeta__icono">🚗</span>
-        <div>
-          <h3>Cómo llegar</h3>
-          <p>A 1 h 40 min de Toluca por la carretera Toluca–Valle de Bravo.<br>
-             A 2 h 30 min de la CDMX por la México–Toluca.</p>
-        </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== formulario ======== -->
+<section class="ct-formulario" id="formulario">
+  <div class="container ct-form__grid">
+
+    <div class="ct-form__lateral">
+      <h2>Escríbenos <span aria-hidden="true">💬</span></h2>
+      <p>Cuéntanos qué necesitas: una reserva, un evento, información de una comunidad
+         o simplemente recomendaciones para tu viaje.</p>
+      <ul class="ct-form__lista">
+        <li>✅ Respuesta en menos de 24 h</li>
+        <li>✅ Atención directa del equipo de la Villa</li>
+        <li>✅ Tu mensaje llega a nuestro panel de administración</li>
+      </ul>
+      <div class="ct-form__sello">
+        <strong>47,709</strong>
+        <span>vecinos te esperan en 75 comunidades</span>
       </div>
     </div>
 
-    <!-- ======== formulario ======== -->
-    <div class="contacto-form-caja">
-      <h2 class="contacto-form-caja__titulo">Escríbenos 💬</h2>
-
+    <div class="ct-form__caja glass-fuerte">
       {% if enviado %}
-        <div class="contacto-exito">
+        <div class="ct-exito">
+          <span class="ct-exito__check" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          </span>
           <strong>¡Mensaje enviado! 🎉</strong>
           <p>Gracias por contactarnos. Te responderemos muy pronto al correo que nos dejaste.</p>
         </div>
       {% endif %}
 
-      <form method="post" class="contacto-form" novalidate>
+      <form method="post" class="ct-form" novalidate>
         {% csrf_token %}
         {% for field in form %}
-          <div class="field">
+          <div class="ct-campo">
             <label for="{{ field.id_for_label }}">{{ field.label }}</label>
             {{ field }}
-            {% if field.errors %}<p class="field__error">{{ field.errors.0 }}</p>{% endif %}
+            {% if field.errors %}<p class="ct-campo__error">{{ field.errors.0 }}</p>{% endif %}
           </div>
         {% endfor %}
-        <button type="submit" class="btn btn--primary btn--block">Enviar mensaje ✈️</button>
-        <p class="contacto-form__nota">Respondemos normalmente en menos de 24 horas.</p>
+        <button type="submit" class="ct-btn ct-btn--primario ct-btn--block">Enviar mensaje ✈️</button>
+        <p class="ct-form__nota">Respondemos normalmente en menos de 24 horas.</p>
       </form>
     </div>
 
   </div>
 </section>
 
-<section class="section section--tinted">
+<!-- ======== FAQ ======== -->
+<section class="ct-faq">
   <div class="container">
-    <h2>Preguntas frecuentes</h2>
-    <div class="faq">
-      <details class="faq__item">
+    <h2 class="ct-faq__titulo">Preguntas frecuentes</h2>
+    <div class="ct-faq__lista">
+      <details class="ct-pregunta glass">
         <summary>¿Cómo reservo una cabaña?</summary>
         <p>Entra a <a href="{% url 'alojamientos' %}">Alojamientos</a>, elige tu cabaña, presiona "Reservar" y escoge tus fechas. Recibirás la confirmación por correo y WhatsApp.</p>
       </details>
-      <details class="faq__item">
+      <details class="ct-pregunta glass">
         <summary>¿Puedo cancelar mi reserva?</summary>
         <p>Sí, desde <a href="{% url 'mis-reservas' %}">Mis reservas</a> puedes cancelar sin costo antes de la fecha de entrada.</p>
       </details>
-      <details class="faq__item">
+      <details class="ct-pregunta glass">
         <summary>¿Qué actividades hay para niños?</summary>
         <p>Paseo en lancha por la laguna, el malecón con juegos, y en temporada de fiestas los juegos mecánicos de la plaza.</p>
       </details>
-      <details class="faq__item">
+      <details class="ct-pregunta glass">
         <summary>¿Hace frío en la sierra?</summary>
         <p>Las noches son frescas todo el año (8–12 °C). Trae suéter o chamarra, sobre todo de noviembre a febrero.</p>
       </details>
