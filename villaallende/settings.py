@@ -105,6 +105,9 @@ if SMTP_HOST:
     EMAIL_USE_TLS = os.environ.get("SMTP_TLS", "true").lower() != "false"
     EMAIL_HOST_USER = os.environ.get("SMTP_USER", "")
     EMAIL_HOST_PASSWORD = os.environ.get("SMTP_PASS", "")
+    # Límite de tiempo para conectar/enviar: sin esto, un SMTP colgado
+    # bloquea al worker de gunicorn hasta que Render lo mata (500).
+    EMAIL_TIMEOUT = int(os.environ.get("EMAIL_TIMEOUT", "12"))
 else:
     EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", "Villa de Allende <no-reply@villadeallende.mx>")

@@ -28,6 +28,13 @@ class Command(BaseCommand):
             return
 
         p = urlparse(master)
+        if not p.hostname or not p.username:
+            self.stdout.write(self.style.ERROR(
+                "POSTGRES_MASTER_URL no se leyó bien (sin host o usuario). "
+                "Cópiala de nuevo usando el botón de copiar de Render, "
+                "debe verse así: postgres://usuario:password@host:5432/nombre_base"
+            ))
+            return
         self.stdout.write(f"· Conectando a la instancia {p.hostname}:{p.port or 5432} ...")
         try:
             conn = psycopg2.connect(
