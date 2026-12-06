@@ -41,6 +41,12 @@
     "Qué puedo hacer",
     "Tradiciones y fiestas",
     "¿Cómo reservo?",
+    "¿Dónde puedo comer?",
+    "¿Qué clima hace?",
+    "¿Puedo ir con niños?",
+    "¿Aceptan mascotas?",
+    "¿Cómo llego desde CDMX?",
+    "¿Qué compro de recuerdo?",
     "¿Quién eres, Temix?",
   ];
 
@@ -201,6 +207,78 @@
     }
     if (tiene(t, ["adios", "bye", "nos vemos", "hasta luego"])) {
       return msgTemix("¡Hasta pronto, viajero! Que la sierra te acompañe 🌄 Puedes reservar cuando quieras: " + link("/reservar/", "Reservar"));
+    }
+    /* ---------- temas extra ---------- */
+    if (tiene(t, ["comer", "comida", "restaurant", "restaurante", "dónde comer", "donde comer", "trucha", "comidas", "antojitos", "desayunar", "cenar"])) {
+      return msgTemix(
+        "¡Aquí se come riquísimo! 🍽️<ul>" +
+        "<li><strong>Trucha ahumada y frita</strong> en el malecón, recién sacada de la laguna</li>" +
+        "<li><strong>Quesadillas y sopes mazahuas</strong> en el mercado municipal</li>" +
+        "<li><strong>Pulque curado y nieves artesanales</strong> cerca de la plaza</li></ul>" +
+        "Pregunta por los puestos de doña Chole, son leyenda local 😄"
+      );
+    }
+    if (tiene(t, ["clima", "tiempo", "llueve", "frio", "frío", "temperatura", "lleva", "maleta", "empacar", "vestir", "ropa"])) {
+      return msgTemix(
+        "En la Villa tenemos clima de montaña ⛰️<ul>" +
+        "<li><strong>Días</strong>: templados (18–24 °C), ideales para caminar</li>" +
+        "<li><strong>Noches</strong>: frescas todo el año (8–12 °C), lleva suéter o chamarra</li>" +
+        "<li><strong>Nov–Feb</strong>: madrugadas heladas; <strong>Jun–Sep</strong>: lluvias por la tarde</li></ul>" +
+        "Consejo de leopardo: impermeable ligero y Tenis cómodos siempre 🎒"
+      );
+    }
+    if (tiene(t, ["niño", "niños", "ninos", "familia", "familiar", "peques", "hijos"])) {
+      return msgTemix(
+        "¡Los peques la pasan increíble! 👨‍👩‍👧‍👦<ul>" +
+        "<li>Paseo en <strong>lancha por la laguna</strong> (con chaleco incluido)</li>" +
+        "<li><strong>Malecón</strong> con juegos y espacio para correr</li>" +
+        "<li>En la fiesta patronal: <strong>juegos mecánicos</strong> y dulces</li></ul>" +
+        "Las cabañas tienen capacidad familiar de hasta 8 personas. " + link("/alojamientos/", "Ver cuáles")
+      );
+    }
+    if (tiene(t, ["mascota", "mascotas", "perro", "gato", "pet friendly", "perrito"])) {
+      return msgTemix(
+        "¡Guau, claro que sí! 🐕 Varias cabañas son <strong>pet friendly</strong> " +
+        "(pide confirmación al anfitrión al reservar). En el bosque y el malecón " +
+        "tu peludito es bienvenido con correa. Yo, como buen gato grande, apruebo 🐆"
+      );
+    }
+    if (tiene(t, ["comprar", "recuerdo", "souvenir", "regalo", "que compro", "que llevar", "mercado", "tianguis"])) {
+      return msgTemix(
+        "Souvenirs con alma mazahua 🎁<ul>" +
+        "<li><strong>Quexquémitl tejido</strong> en telar de cintura</li>" +
+        "<li><strong>Piezas de barro</strong> cocidas en horno de leña</li>" +
+        "<li><strong>Joyería de chaquira</strong> hecha a mano</li></ul>" +
+        "El <strong>tianguis dominical</strong> es el mejor lugar: " + link("/artesanias/", "Conoce las artesanías")
+      );
+    }
+    if (tiene(t, ["cajero", "banco", "dinero", "efectivo", "tarjeta", "pago", "atm"])) {
+      return msgTemix(
+        "💳 En la cabecera hay cajeros (bancomer y mercado pagos) y tiendas que aceptan tarjeta, " +
+        "pero en el malecón y los talleres <strong>recomiendo efectivo</strong>. " +
+        "Las reservas del sitio no requieren pago en línea: pagas con tu anfitrión."
+      );
+    }
+    if (tiene(t, ["gasolinera", "gasolina", "pemex", "hospital", "farmacia", "medico", "médico", "emergencia", "seguridad", "seguro"])) {
+      return msgTemix(
+        "🚑 Datos útiles:<ul>" +
+        "<li><strong>Gasolinera</strong> sobre la carretera a Valle de Bravo</li>" +
+        "<li><strong>Centro de salud</strong> en la cabecera; hospital cercano en Valle de Bravo (30 min)</li>" +
+        "<li><strong>Emergencias</strong>: 911 en todo México</li></ul>" +
+        "La Villa es tranquila, pero como siempre: cuida tus cosas y disfruta con calma 🌿"
+      );
+    }
+    if (tiene(t, ["mapa", "ubicacion", "ubicación", "donde queda", "dónde queda", "ubicado"])) {
+      return msgTemix(
+        "📍 Tenemos un mapa interactivo con satélite y tu ubicación en vivo: " + link("/turismo/", "Míralo en Turismo") +
+        ". Villa de Allende está al suroeste del Estado de México, entre Toluca y Valle de Bravo 🗺️"
+      );
+    }
+    if (tiene(t, ["contacto", "telefono", "teléfono", "correo", "email", "duda", "ayuda humana", "hablar con alguien"])) {
+      return msgTemix(
+        "¡Claro! Escríbenos desde " + link("/contacto/", "Contacto") +
+        " 📮 o al WhatsApp <strong>56 1553 5795</strong>. Respondemos en menos de 24 horas ⏱️"
+      );
     }
     msgTemix(
       "Mmm, esa no me la sé todavía 😅 pero sí sé mucho de:<ul>" +

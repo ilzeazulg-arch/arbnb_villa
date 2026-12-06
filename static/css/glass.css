@@ -1,0 +1,257 @@
+/* ============================================================
+   glass.css — Sistema "Liquid Glass" para Villa de Allende.
+   Cristal esmerilado con blur, brillo especular y bordes de luz.
+   Depende de base.css (variables). Fallback sin backdrop-filter.
+   ============================================================ */
+
+:root {
+  --glass-bg: rgba(255, 255, 255, .55);
+  --glass-bg-fuerte: rgba(255, 255, 255, .72);
+  --glass-bg-oscuro: rgba(13, 31, 26, .55);
+  --glass-borde: rgba(255, 255, 255, .65);
+  --glass-borde-suave: rgba(255, 255, 255, .35);
+  --glass-sombra: 0 8px 32px rgba(13, 31, 26, .12), 0 2px 8px rgba(13, 31, 26, .08);
+  --glass-brillo: inset 0 1px 0 rgba(255, 255, 255, .85),
+                  inset 0 -1px 0 rgba(255, 255, 255, .25),
+                  inset 1px 0 0 rgba(255, 255, 255, .4);
+  --glass-blur: blur(18px) saturate(1.6);
+}
+
+/* ---------- utilidad base ---------- */
+.glass,
+.glass-fuerte {
+  position: relative;
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-borde-suave);
+  box-shadow: var(--glass-sombra), var(--glass-brillo);
+}
+.glass-fuerte { background: var(--glass-bg-fuerte); }
+
+/* reflejo especular que recorre la superficie al pasar el mouse */
+.glass::before,
+.glass-fuerte::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(115deg,
+    rgba(255, 255, 255, .28) 0%,
+    rgba(255, 255, 255, .05) 28%,
+    transparent 45%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .35s ease;
+}
+.glass:hover::before,
+.glass-fuerte:hover::before { opacity: 1; }
+
+/* ---------- navbar flotante de cristal ---------- */
+.navbar {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border-bottom: 1px solid var(--glass-borde-suave);
+  box-shadow: 0 4px 24px rgba(13, 31, 26, .08);
+}
+.navbar.navbar--solid {
+  background: var(--glass-bg-fuerte);
+}
+/* en el hero la navbar ya es transparente: al hacer scroll se vuelve glass */
+.navbar.navbar--hero.navbar--solid {
+  background: var(--glass-bg);
+}
+
+/* ---------- tarjetas del sitio ---------- */
+.card,
+.comentario,
+.contacto-tarjeta,
+.faq__item,
+.comentarios__form,
+.mensaje__texto {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-borde-suave);
+  box-shadow: var(--glass-sombra), var(--glass-brillo);
+}
+
+/* ---------- botones con efecto burbuja ---------- */
+.btn {
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 2px 8px rgba(13, 31, 26, .12);
+}
+.btn--primary {
+  background: linear-gradient(160deg, #2f7a4f, #1f8a4c 60%, #17683a);
+  border: 1px solid rgba(255, 255, 255, .25);
+}
+.btn--primary:hover { filter: brightness(1.07); }
+
+/* ---------- auth (login y registro): panel de cristal ---------- */
+.auth-panel {
+  background:
+    linear-gradient(rgba(250, 247, 242, .28), rgba(250, 247, 242, .28)),
+    url("/static/img/turismo/lago-valle.jpg") center/cover;
+}
+.auth-panel__inner {
+  background: var(--glass-bg-fuerte);
+  -webkit-backdrop-filter: blur(24px) saturate(1.7);
+  backdrop-filter: blur(24px) saturate(1.7);
+  border: 1px solid var(--glass-borde);
+  border-radius: 26px;
+  box-shadow: var(--glass-sombra), var(--glass-brillo);
+  padding: 2.2rem 2rem;
+}
+.auth-panel__inner .btn--block { border-radius: 14px; }
+.auth-showcase blockquote {
+  background: var(--glass-bg-oscuro);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: 18px;
+  padding: 1.2rem 1.4rem;
+}
+
+/* campos de formulario translúcidos */
+.auth-form input,
+.auth-form textarea,
+.contacto-form input,
+.contacto-form textarea,
+.comentarios__form textarea {
+  background: rgba(255, 255, 255, .55);
+  border: 1px solid var(--glass-borde-suave);
+  box-shadow: inset 0 1px 2px rgba(13, 31, 26, .06);
+}
+.auth-form input:focus,
+.contacto-form input:focus,
+.comentarios__form textarea:focus,
+.contacto-form textarea:focus {
+  background: rgba(255, 255, 255, .85);
+  outline: 2px solid rgba(31, 138, 76, .35);
+}
+
+/* ---------- panel de administración ---------- */
+.panel-body {
+  /* fondo con profundidad para que el cristal se aprecie */
+  background:
+    radial-gradient(900px 500px at 8% -10%, rgba(31, 138, 76, .14), transparent 60%),
+    radial-gradient(800px 460px at 100% 0%, rgba(214, 178, 108, .16), transparent 55%),
+    radial-gradient(700px 500px at 50% 115%, rgba(31, 138, 76, .10), transparent 60%),
+    #eef1ea;
+}
+.sidebar {
+  background: linear-gradient(175deg, rgba(13, 31, 26, .82), rgba(13, 31, 26, .65));
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  backdrop-filter: blur(20px) saturate(1.5);
+  border-right: 1px solid rgba(255, 255, 255, .12);
+  box-shadow: inset -1px 0 0 rgba(255, 255, 255, .06), 0 0 40px rgba(13, 31, 26, .25);
+}
+.sidebar__link {
+  border: 1px solid transparent;
+  transition: background .25s ease, border-color .25s ease, transform .2s ease;
+}
+.sidebar__link:hover {
+  background: rgba(255, 255, 255, .10);
+  border-color: rgba(255, 255, 255, .14);
+  transform: translateX(3px);
+}
+.sidebar__link.is-active {
+  background: linear-gradient(120deg, rgba(31, 138, 76, .55), rgba(31, 138, 76, .30));
+  border-color: rgba(255, 255, 255, .22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25);
+}
+.panel-card,
+.stat,
+.grafica-caja {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-borde-suave);
+  box-shadow: var(--glass-sombra), var(--glass-brillo);
+  border-radius: 18px;
+}
+.stat:hover { transform: translateY(-3px); transition: transform .25s ease; }
+.panel-card .table thead th { color: var(--verde-950, #0d1f1a); }
+.table tbody tr { transition: background .2s ease; }
+.table tbody tr:hover { background: rgba(255, 255, 255, .45); }
+.mensaje,
+.mensaje__texto {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+/* ---------- chatbot Temix ---------- */
+.temix__panel {
+  background: var(--glass-bg-fuerte);
+  -webkit-backdrop-filter: blur(26px) saturate(1.7);
+  backdrop-filter: blur(26px) saturate(1.7);
+  border: 1px solid var(--glass-borde);
+  box-shadow: var(--glass-sombra), var(--glass-brillo);
+  border-radius: 26px;
+}
+.temix__cabecera {
+  background: linear-gradient(120deg, rgba(13, 31, 26, .88), rgba(44, 82, 60, .78));
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+.temix__flotante {
+  background: radial-gradient(circle at 35% 30%, rgba(253, 246, 227, .95), rgba(243, 226, 184, .85));
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, .7);
+  box-shadow: var(--glass-sombra), var(--glass-brillo);
+}
+.temix__msg--temix {
+  background: rgba(255, 255, 255, .62);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-borde-suave);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6);
+}
+.temix__msg--humano {
+  background: linear-gradient(140deg, rgba(31, 138, 76, .88), rgba(23, 104, 58, .82));
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, .22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3);
+}
+.temix__chips .temix__chip {
+  background: rgba(255, 255, 255, .55);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--glass-borde-suave);
+}
+.temix__chips .temix__chip:hover {
+  background: rgba(255, 255, 255, .85);
+  transform: translateY(-2px);
+}
+
+/* ---------- overlay de despegue ---------- */
+.despegue__texto {
+  background: var(--glass-bg-oscuro);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: 20px;
+  padding: 1.4rem 2rem;
+}
+
+/* ---------- mensajes flash de cristal ---------- */
+.flash {
+  background: var(--glass-bg-fuerte);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-borde-suave);
+  box-shadow: var(--glass-sombra), var(--glass-brillo);
+}
+
+/* ---------- acceso sin soporte de blur ---------- */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root { --glass-bg: rgba(255, 255, 255, .96); --glass-bg-fuerte: rgba(255, 255, 255, .98); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glass::before, .glass-fuerte::before { display: none; }
+}

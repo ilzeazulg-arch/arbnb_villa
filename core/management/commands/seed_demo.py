@@ -183,29 +183,35 @@ class Command(BaseCommand):
             )
 
         usuario_demo = User.objects.filter(username="viajero").first()
-        for seccion, destino, nombre, texto in COMENTARIOS_DEMO:
+        from django.utils import timezone as _tz
+        import datetime as _dt
+        for seccion, destino, nombre, texto, dias_atras in COMENTARIOS_DEMO:
             existente = Comentario.objects.filter(
                 seccion=seccion, destino=destino, nombre=nombre,
             ).first()
             if existente is None:
-                Comentario.objects.create(
+                comentario = Comentario.objects.create(
                     seccion=seccion, destino=destino, nombre=nombre,
                     texto=texto,
                     usuario=usuario_demo if nombre == "Luis" else None,
                     visible=True,
                 )
+                # fecha de publicación realista (auto_now_add pone "hoy")
+                fecha = _tz.now() - _dt.timedelta(days=dias_atras, hours=dias_atras % 7)
+                Comentario.objects.filter(pk=comentario.pk).update(creado=fecha)
 
         self.stdout.write(self.style.SUCCESS(
             f"Datos demo listos · usuarios: admin / villa2024 · viajero / villa2024 · anfitrion / villa2024"
         ))
 
 
+# (sección, destino, nombre, texto, días hacia atrás de la publicación)
 COMENTARIOS_DEMO = [
-    ("turismo", "", "Luis", "El mirador al atardecer es otro nivel, lleven cámara y suéter."),
-    ("turismo", "", "Marifer", "La trucha ahumada del malecón… no la supera nada. 🔥"),
-    ("artesanias", "", "Carlos", "Compré un quexquémitl directo con las artesanas, calidad hermosa."),
-    ("historia", "", "Ana", "Me encantó la línea del tiempo, la historia del embalse es fascinante."),
-    ("tradiciones", "", "Diego", "Fui a la fiesta patronal en septiembre, las danzas son impresionantes."),
-    ("alojamiento", "cabana-lago", "Sofía", "La terraza al amanecer no tiene precio. Repetimos seguro. 🐆"),
-    ("alojamiento", "cabana-bosque", "Mariana", "Perfecta para desconectar; la tina exterior es mágica."),
+    ("turismo", "", "Luis", "El mirador al atardecer es otro nivel, lleven cámara y suéter.", 92),
+    ("turismo", "", "Marifer", "La trucha ahumada del malecón… no la supera nada. 🔥", 61),
+    ("artesanias", "", "Carlos", "Compré un quexquémitl directo con las artesanas, calidad hermosa.", 45),
+    ("historia", "", "Ana", "Me encantó la línea del tiempo, la historia del embalse es fascinante.", 30),
+    ("tradiciones", "", "Diego", "Fui a la fiesta patronal en septiembre, las danzas son impresionantes.", 17),
+    ("alojamiento", "cabana-lago", "Sofía", "La terraza al amanecer no tiene precio. Repetimos seguro. 🐆", 9),
+    ("alojamiento", "cabana-bosque", "Mariana", "Perfecta para desconectar; la tina exterior es mágica.", 3),
 ]
