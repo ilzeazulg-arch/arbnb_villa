@@ -222,7 +222,12 @@ class RegistroView(CreateView):
 
     def form_valid(self, form):
         self.object = form.save()
-        # Enviar correo de verificación antes de dejar entrar
+        # Enviar correo de bienvenida + verificación antes de dejar entrar
+        try:
+            from ..notifications import enviar_correo_bienvenida
+            enviar_correo_bienvenida(self.object, self.request)
+        except Exception:
+            pass
         try:
             enviar_correo_verificacion(self.object, self.request)
         except Exception:

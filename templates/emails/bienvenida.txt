@@ -1,0 +1,24 @@
+¡Bienvenido a Villa de Allende! 🎉
+
+Hola {{ usuario.first_name|default:usuario.username }}:
+
+¡Qué gusto tenerte aquí! 🏞️ Tu cuenta ya está creada y a punto de
+despegar hacia tu próxima aventura en la sierra.
+
+Desde tu cuenta podrás:
+
+- Reservar cabañas junto al lago en dos minutos 🛖
+- Descubrir los lugares turísticos y las comunidades del municipio 🗺️
+- Comentar y compartir tus experiencias con otros viajeros 💬
+- Personalizar tu perfil con avatar y color favorito 🎨
+
+SÓLO FALTA UN PASO: confirma tu correo electrónico para activar tu
+cuenta y empezar a reservar. Te acabamos de enviar otro correo con el
+botón de verificación — si no lo ves, revisa tu carpeta de spam.
+
+¡Nos vemos en el malecón!
+El equipo de Villa de Allende 🌲
+
+—
+Este mensaje llegó porque alguien creó una cuenta en
+Villa de Allende con este correo. Si no fuiste tú, ignóralo.

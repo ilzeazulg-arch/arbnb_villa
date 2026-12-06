@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es"><body style="margin:0;background:#faf7f2;font-family:Arial,Helvetica,sans-serif;color:#1c2b24">
+<div style="max-width:520px;margin:0 auto;padding:32px 24px">
+  <div style="background:linear-gradient(120deg,#113026,#2e7457);border-radius:14px 14px 0 0;padding:26px 28px;color:#fff">
+    <h1 style="margin:0;font-size:22px">¡Bienvenido a Villa de Allende! 🎉</h1>
+    <p style="margin:6px 0 0;color:#cfe3d6;font-size:14px">Turismo &amp; Alojamientos</p>
+  </div>
+  <div style="background:#fff;border:1px solid #eee0cd;border-top:0;border-radius:0 0 14px 14px;padding:28px">
+    <p style="font-size:15px;line-height:1.6">¡Hola <strong>{{ usuario.first_name|default:usuario.username }}</strong>! Qué gusto tenerte aquí 🏞️ Tu cuenta ya está creada y a punto de despegar hacia tu próxima aventura en la sierra.</p>
+
+    <div style="background:#faf7f2;border:1px solid #eee0cd;border-radius:12px;padding:16px 18px;margin:16px 0">
+      <p style="margin:0 0 8px;font-size:14px;font-weight:bold;color:#113026">Con tu cuenta podrás:</p>
+      <p style="margin:0;font-size:14px;line-height:1.9">
+        🛖 Reservar cabañas junto al lago en dos minutos<br>
+        🗺️ Descubrir lugares turísticos y comunidades<br>
+        💬 Comentar y compartir tus experiencias<br>
+        🎨 Personalizar tu perfil con avatar y color
+      </p>
+    </div>
+
+    <div style="background:#fdf6e8;border:1px solid #eedcb5;border-radius:12px;padding:14px 18px;margin:0 0 18px">
+      <p style="margin:0;font-size:14px;line-height:1.6;color:#7a5a1e"><strong>Sólo falta un paso:</strong> confirma tu correo para activar tu cuenta. Te acabamos de enviar otro correo con el botón de verificación — si no lo ves, revisa tu carpeta de spam.</p>
+    </div>
+
+    <p style="text-align:center;margin:22px 0">
+      <a href="{{ enlace_perfil }}" style="background:#2e7457;color:#fff;text-decoration:none;padding:13px 28px;border-radius:10px;font-weight:bold;display:inline-block">Personalizar mi perfil</a>
+    </p>
+    <p style="font-size:14px;color:#4c5c53;text-align:center;margin:0 0 4px">¡Nos vemos en el malecón! 🌲</p>
+    <p style="font-size:13px;color:#6b7a72;text-align:center;margin:0"><strong>— El equipo de Villa de Allende</strong></p>
+  </div>
+  <p style="text-align:center;color:#9aa8a0;font-size:12px;margin-top:18px">Este mensaje llegó porque alguien creó una cuenta con este correo. Si no fuiste tú, ignóralo.<br>Villa de Allende, Estado de México 🏞️</p>
+</div>
+</body></html>

@@ -201,3 +201,15 @@ def enviar_correo_contacto(mensaje_contacto, request):
         plantilla_txt="emails/contacto.txt",
         plantilla_html="emails/contacto.html",
     )
+
+
+def enviar_correo_bienvenida(usuario, request):
+    """Correo de bienvenida al crear una cuenta."""
+    enlace_perfil = request.build_absolute_uri("/cuenta/perfil/")
+    return enviar_correo(
+        destino=usuario.email,
+        asunto="¡Bienvenido a Villa de Allende! 🎉",
+        contexto={"usuario": usuario, "enlace_perfil": enlace_perfil},
+        plantilla_txt="emails/bienvenida.txt",
+        plantilla_html="emails/bienvenida.html",
+    )
