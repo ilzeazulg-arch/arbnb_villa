@@ -16,7 +16,7 @@ usará automáticamente, sin tocar código.
 
 | Archivo | Tamaño recomendado | Dónde aparece |
 |---|---|---|
-| `hero/hero-lago.jpg` | 1920 × 1280 px | Fondo grande del inicio |
+| `hero/letrero-villa.jpg` | 1600 × 1067 px | Fondo grande del inicio (letrero de bienvenida) |
 
 ## 2. Alojamientos — `/alojamientos/`
 
