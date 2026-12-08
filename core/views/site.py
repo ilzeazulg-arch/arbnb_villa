@@ -574,9 +574,25 @@ COMUNIDADES_OTRAS = [
 
 def comunidades(request):
     """Explorador de comunidades del municipio de Villa de Allende."""
+    import json
+    import re
+
+    puntos = []
+    for c in COMUNIDADES:
+        m = re.match(r"([\d.]+)°\s*([NS]),\s*([\d.]+)°\s*([EO])", c.get("coords", ""))
+        if not m:
+            continue
+        lat = float(m.group(1)) * (1 if m.group(2) == "N" else -1)
+        lng = float(m.group(3)) * (1 if m.group(4) == "E" else -1)
+        puntos.append({
+            "slug": c["slug"], "nombre": c["nombre"], "tipo": c["tipo"],
+            "habitantes": c["habitantes"], "lat": lat, "lng": lng,
+        })
+
     return render(request, "core/comunidades.html", {
         "comunidades": COMUNIDADES,
         "otras": COMUNIDADES_OTRAS,
+        "comunidades_mapa_json": json.dumps(puntos),
     })
 
 

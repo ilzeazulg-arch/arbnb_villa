@@ -74,8 +74,35 @@
   display: flex; flex-direction: column;
 }
 
-.com-card__media { position: relative; height: 46%; flex: none; }
-.com-card__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.com-card__media { position: relative; height: 46%; flex: none; overflow: hidden; }
+.com-card__media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease; }
+
+/* --- animación de las imágenes (Ken Burns + brillo en la activa) --- */
+.com-card[data-pos="0"] .com-card__media img {
+  animation: com-kenburns 18s ease-in-out infinite alternate;
+}
+@keyframes com-kenburns {
+  0%   { transform: scale(1) translate(0, 0); }
+  50%  { transform: scale(1.14) translate(2.5%, -2%); }
+  100% { transform: scale(1.06) translate(-2.5%, 1.5%); }
+}
+/* destello de luz que barre la foto de la tarjeta activa */
+.com-card[data-pos="0"] .com-card__media::before {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.16) 48%, rgba(168,220,196,.22) 52%, transparent 70%);
+  background-size: 250% 100%;
+  animation: com-brillo 5.5s ease-in-out infinite;
+}
+@keyframes com-brillo {
+  0%, 55%, 100% { background-position: 130% 0; }
+  25%           { background-position: -30% 0; }
+}
+/* pulso suave del borde de la tarjeta activa */
+.com-card[data-pos="0"] { animation: com-respira 4s ease-in-out infinite; }
+@keyframes com-respira {
+  0%, 100% { box-shadow: 0 30px 70px rgba(0,0,0,.55), 0 0 0 1px rgba(168,220,196,.28); }
+  50%      { box-shadow: 0 34px 80px rgba(0,0,0,.6), 0 0 0 1px rgba(168,220,196,.55), 0 0 34px rgba(58,135,103,.35); }
+}
 .com-card__media::after {
   content: ""; position: absolute; inset: 0;
   background: linear-gradient(180deg, transparent 45%, rgba(10, 20, 16, .92) 100%);
@@ -160,5 +187,44 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .com-card, .com-orbe, .com-chip { animation: none !important; transition-duration: .01s !important; }
+  .com-card, .com-orbe, .com-chip, .com-card__media img, .com-card__media::before { animation: none !important; transition-duration: .01s !important; }
 }
+
+/* --- sección del mapa --- */
+.com-mapa { position: relative; z-index: 1; max-width: 1100px; margin: 2.5rem auto 0; padding: 0 1.5rem 3.5rem; text-align: center; }
+.com-mapa__titulo { font-family: var(--fuente-display, serif); font-size: clamp(1.6rem, 3.4vw, 2.4rem); color: #fff; margin: 0 0 .5rem; }
+.com-mapa__sub { color: #aebfb2; margin: 0 0 1.4rem; font-size: .98rem; }
+.com-mapa__caja {
+  border-radius: 18px; overflow: hidden;
+  border: 1px solid rgba(168, 220, 196, .3);
+  background: rgba(17, 48, 38, .55);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .45);
+}
+.com-mapa__caja .mapa { height: 480px; }
+
+/* --- pines de comunidad --- */
+.com-pin { background: none; border: none; }
+.com-pin__punto {
+  display: flex; align-items: center; justify-content: center;
+  width: 34px; height: 34px; font-size: 17px;
+  border-radius: 50% 50% 50% 0; rotate: -45deg;
+  background: #318a67; border: 3px solid #fff;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, .45);
+  animation: com-pin-late 2.4s ease-in-out infinite;
+}
+.com-pin__punto > * { rotate: 45deg; }
+@keyframes com-pin-late {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.12); }
+}
+
+/* --- popup del mapa --- */
+.leaflet-popup-content-wrapper { border-radius: 12px; }
+.com-pop strong { font-size: .98rem; color: #113026; }
+.com-pop span { color: #4a5b50; font-size: .85rem; }
+.com-pop__ver {
+  display: inline-block; margin-top: .35rem; font-size: .82rem; font-weight: 600;
+  color: #318a67; text-decoration: none;
+}
+.com-pop__ver:hover { text-decoration: underline; }

@@ -54,7 +54,14 @@
   function ir(idx) {
     actual = ((idx % total) + total) % total;
     pintar();
+    // avisar al mapa (y a otras escuchas) que cambió la comunidad activa
+    document.dispatchEvent(new CustomEvent("com:cambio", { detail: { idx: actual } }));
   }
+
+  // el mapa (u otros) pueden pedir traer una tarjeta al centro
+  document.addEventListener("com:ir", function (e) {
+    if (typeof (e.detail || {}).idx === "number") ir(e.detail.idx);
+  });
 
   btnPrev.addEventListener("click", function () { ir(actual - 1); });
   btnNext.addEventListener("click", function () { ir(actual + 1); });

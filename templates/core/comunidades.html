@@ -58,6 +58,22 @@
 
 <div class="com-puntos" id="com-puntos" role="tablist" aria-label="Ir a comunidad"></div>
 
+<!-- ======== mapa de comunidades ======== -->
+<section class="com-mapa">
+  <div class="container">
+    <h2 class="com-mapa__titulo">Encuéntralas en el mapa</h2>
+    <p class="com-mapa__sub">
+      Toca un punto para viajar a esa comunidad — y mueve las tarjetas para que
+      el mapa te lleve hasta ella. 🧭
+    </p>
+    <div class="com-mapa__caja">
+      <div id="mapa-comunidades" class="mapa" role="application" aria-label="Mapa de las comunidades de Villa de Allende">
+        <noscript><p class="empty">Activa JavaScript para ver el mapa.</p></noscript>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ======== las demás localidades ======== -->
 <section class="com-mas">
   <div class="container">
@@ -76,4 +92,12 @@
 </section>
 {% endblock %}
 
-{% block extra_js %}<script src="{% static 'js/comunidades.js' %}" defer></script>{% endblock %}
+{% block extra_js %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+  window.COMUNIDADES_MAPA = {{ comunidades_mapa_json|safe }};
+</script>
+<script src="{% static 'js/comunidades.js' %}" defer></script>
+<script src="{% static 'js/comunidades-map.js' %}" defer></script>
+{% endblock %}
