@@ -44,10 +44,11 @@ creada para ti) y luego decirme cuál va dónde, y yo las conecto al sitio.
 
 | Archivo | Tamaño recomendado | Qué mostrar en la foto |
 |---|---|---|
-| `artesanias/alfareria.jpg` | 1000 × 750 px | Piezas de barro / alfarería |
-| `artesanias/textiles.jpg` | 1000 × 750 px | Tejidos mazahuas |
-| `artesanias/joyeria.jpg` | 1000 × 750 px | Joyería de chaquira |
-| `artesanias/tallado.jpg` | 1000 × 750 px | Tallado de madera |
+| `artesanias/barro.jpg` | 1000 × 750 px | Piezas de barro / alfarería |
+| `artesanias/bordado.jpg` | 1000 × 750 px | Tejidos mazahuas |
+| `artesanias/bordados.jpg` | 1000 × 750 px | Bordados mazahuas (morrales/bolsas) |
+| `artesanias/chaquira.jpg` | 1000 × 750 px | Joyería de chaquira |
+| `artesanias/madera.jpg` | 1000 × 750 px | Tallado de madera |
 
 ## 5. Galería — `/galeria/`
 

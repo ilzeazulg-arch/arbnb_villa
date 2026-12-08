@@ -68,16 +68,19 @@ LUGARES = [
 ARTESANIAS = [
     ("Textiles mazahuas", "textiles-mazahuas", "Telar de cintura",
      "Faldas, quexquémitl y morrales tejidos en telar de cintura con motivos en rojo, azul y verde que cuentan la cosmovisión mazahua. Los talleres de la cabecera venden directo a visitantes.",
-     "img/artesanias/textiles.jpg"),
+     "img/artesanias/bordado.jpg"),
     ("Alfarería de barro", "alfareria-barro", "Modelado y cocimiento",
      "Ollas, cazuelas y figuras decorativas modeladas con barro de la región y cocidas en hornos de leña, una tradición familiar que pasa de madres a hijas.",
-     "img/artesanias/alfareria.jpg"),
+     "img/artesanias/barro.jpg"),
     ("Tallado en madera", "tallado-madera", "Talla y acabado",
      "Máscaras, juguetes y utensilios tallados en madera de pino por artesanos de las comunidades del municipio.",
-     "img/artesanias/tallado.jpg"),
+     "img/artesanias/madera.jpg"),
     ("Joyería y chaquira", "joyeria-chaquira", "Enchaquirado",
      "Collares, aretes y pulseras de chaquira con diseños contemporáneos inspirados en los trajes de gala mazahuas.",
-     "img/artesanias/joyeria.jpg"),
+     "img/artesanias/chaquira.jpg"),
+    ("Bordados mazahuas", "bordados-mazahuas", "Bordado a mano",
+     "Morrales, bolsas y prendas bordadas a mano con flores y motivos mazahuas en hilos de colores vivos. Cada pieza tarda días de trabajo y ninguna es igual a otra.",
+     "img/artesanias/bordados.jpg"),
 ]
 
 TRADICIONES = [
