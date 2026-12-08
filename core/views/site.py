@@ -491,7 +491,8 @@ COMUNIDADES = [
         "descripcion": (
             "Asentada sobre una loma con panorámica de todo el valle de Quencio. Es un "
             "pueblo comercial y emprendedor: sus tienditas, herrerías y talleres abastecen "
-            "a las comunidades vecinas. Su fiesta patronal llena la calle de color."
+            "a las comunidades vecinas. Cada 2 de noviembre su feria de Día de Muertos "
+            "llena la calle de color, música y juegos mecánicos."
         ),
     },
     {
