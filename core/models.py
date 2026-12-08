@@ -7,7 +7,6 @@ class Alojamiento(models.Model):
         CABANA = "cabana", "Cabaña"
         CASA = "casa", "Casa de campo"
         LOFT = "loft", "Loft"
-        DOMO = "domo", "Domo / Glamping"
 
     nombre = models.CharField(max_length=120)
     slug = models.SlugField(max_length=140, unique=True)

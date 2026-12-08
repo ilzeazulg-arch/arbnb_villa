@@ -22,12 +22,11 @@ usará automáticamente, sin tocar código.
 
 | Archivo | Tamaño | Qué mostrar |
 |---|---|---|
-glamping.jpg` | 1200 × 900 | Campamento glamuroso ||/cabana-lago.jpg` | 1200 × 900 | Cabaña frente al lago |
-glamping.jpg` | 1200 × 900 | Campamento glamuroso ||/cabana-bosque.jpg` | 1200 × 900 | Cabaña entre pinos |
-glamping.jpg` | 1200 × 900 | Campamento glamuroso ||/cabana-panoramica.jpg` | 1200 × 900 | Cabaña con vista del valle |
-glamping.jpg` | 1200 × 900 | Campamento glamuroso ||/casa-sierra.jpg` | 1200 × 900 | Casa típica de la sierra |
-glamping.jpg` | 1200 × 900 | Campamento glamuroso ||/glamping.jpg` | 1200 × 900 | Campamento glamuroso |
-glamping.jpg` | 1200 × 900 | Campamento glamuroso ||/loft-noche.jpg` | 1200 × 900 | Loft iluminado de noche |
+| `/cabana-lago.jpg` | 1200 × 900 | Cabaña Mirador del Lago — foto real piedra/madera frente al lago |
+| `/cabana-bosque.jpg` | 1200 × 900 | Refugio del Bosque — interior real |
+| `/cabana-panoramica.jpg` | 1200 × 900 | Cabañas La Arriaga — foto real |
+| `/casa-sierra.jpg` | 1200 × 900 | Casa de Campo Metepec — alberca al atardecer |
+| `/loft-noche.jpg` | 1200 × 900 | Loft Estrella Sierra — cabaña iluminada de noche |
 
 ## 3. Turismo — `/turismo/`
 
