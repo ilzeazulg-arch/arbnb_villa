@@ -46,8 +46,8 @@ SECCIONES_HISTORIA = [
         "titulo": "El embalse de Valle de Bravo (1947)",
         "texto": (
             "La construcción de la presa Ing. José Antonio Alzate, concluida en 1947, inundó gran "
-            "parte del valle agrícola y transformó para siempre la región: nació la Laguna de "
-            "Villa Victoria y con ella el turismo de lago que hoy define a Villa de Allende."
+            "parte del valle agrícola y transformó para siempre la región: nació la laguna que "
+            "hoy abraza al municipio y con ella el turismo de lago que define a Villa de Allende."
         ),
     },
     {
@@ -555,7 +555,7 @@ COMUNIDADES = [
         "altitud": "2,480 m",
         "coords": "19.3720° N, 100.0650° O",
         "descripcion": (
-            "La comunidad más oriental, rumbo a Villa Victoria. Su nombre no es casualidad: "
+            "La comunidad más oriental del municipio. Su nombre no es casualidad: "
             "desde su mirador natural, el valle se ve como una joya verde rodeada de "
             "montañas. Es zona de invernaderos de tomate y flor de cempasúchil."
         ),

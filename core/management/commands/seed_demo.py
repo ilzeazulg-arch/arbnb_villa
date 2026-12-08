@@ -29,7 +29,7 @@ ALOJAMIENTOS = [
 
 # (nombre, slug, categoría, descripción, imagen, destacado, lat, lng)
 LUGARES = [
-    ("Laguna de Villa Victoria", "laguna-de-villa-victoria", "Agua y deportes",
+    ("Laguna de la Villa", "laguna-de-la-villa", "Agua y deportes",
      "El embalse de 1947 que baña el municipio: pesca de trucha y lobina, paseos en lancha y kayaks al amanecer, con el reflejo de la sierra como telón.",
      "img/turismo/lago-valle.jpg", True),
     ("Mirador del Cerro de la Cruz", "mirador-cerro", "Miradores",
@@ -144,7 +144,7 @@ class Command(BaseCommand):
             )
 
         COORDENADAS = {
-            "laguna-de-villa-victoria": (19.3405, -100.2118),
+            "laguna-de-la-villa": (19.3405, -100.2118),
             "mirador-cerro": (19.3722, -100.1285),
             "sierra-nanchititla": (18.9831, -100.2822),
             "malecon-local": (19.3712, -100.1265),
@@ -157,6 +157,9 @@ class Command(BaseCommand):
             "valle-escondido": (19.3870, -100.1180),
             "la-charca": (19.3900, -100.1580),
         }
+        # limpiar el registro con el nombre/slug anterior de la laguna
+        LugarTuristico.objects.filter(slug="laguna-de-villa-victoria").delete()
+
         for nombre, slug, cat, desc, img, dest in LUGARES:
             lat, lng = COORDENADAS.get(slug, (None, None))
             LugarTuristico.objects.update_or_create(

@@ -160,7 +160,7 @@
     if (tiene(t, ["turismo", "hacer", "actividad", "actividades", "lugar", "lugares", "visitar", "laguna", "lago", "mirador", "bosque", "cascada", "senderismo"])) {
       return msgTemix(
         "¡Hay de todo! 🏞️<ul>" +
-        "<li><strong>Laguna de Villa Victoria</strong>: lanchas, kayak y pesca de trucha</li>" +
+        "<li><strong>La laguna</strong>: lanchas, kayak y pesca de trucha</li>" +
         "<li><strong>Mirador del Cerro de la Cruz</strong>: vista 360° al atardecer</li>" +
         "<li><strong>Sierra de Nanchititla</strong>: senderismo, campismo y estrellas</li>" +
         "<li><strong>Malecón</strong>: trucha ahumada y el mejor paseo</li></ul>" +
