@@ -1,73 +1,118 @@
 # 📸 Guía de imágenes — Villa de Allende
 
 Todas las imágenes del sitio viven en `static/img/`. Para poner tus **propias
-fotos**, simplemente guarda tu imagen con **el mismo nombre** del archivo que
-quieres reemplazar (misma carpeta, misma extensión `.jpg`) y listo — la página
-la usará automáticamente, sin tocar código.
+fotos**: sube tu imagen a la carpeta que le toca **con el mismo nombre exacto**
+del archivo que quieres reemplazar (extensión `.jpg`) y listo — la página la
+usará automáticamente, sin tocar código.
 
-También puedes dejar tus fotos nuevas en **`static/img/mis-imagenes/`** (carpeta
-creada para ti) y luego decirme cuál va dónde, y yo las conecto al sitio.
-
+> ⚠️ **El nombre del archivo debe coincidir EXACTAMENTE** (respetando guiones
+> y minúsculas). Si subes con otro nombre, la página no lo va a tomar.
+>
 > 💡 Formato recomendado: **JPG horizontal**, comprimido (menos de 500 KB por foto).
 
 ---
 
-## 1. Portada (hero de la página principal)
+## 1. Portada (hero de la página principal) — `/`
 
 | Archivo | Tamaño recomendado | Dónde aparece |
 |---|---|---|
-| `hero/hero-lago.jpg` | 1920 × 1280 px | Fondo grande de la página de inicio (`/`) — la imagen que saluda al visitante |
+| `hero/hero-lago.jpg` | 1920 × 1280 px | Fondo grande del inicio |
 
-## 2. Alojamientos (las "casas Airbnb") — `/alojamientos/`
+## 2. Alojamientos — `/alojamientos/`
 
-| Archivo | Tamaño recomendado | Qué mostrar en la foto |
+| Archivo | Tamaño | Qué mostrar |
 |---|---|---|
-| `alojamientos/cabana-lago.jpg` | 1200 × 900 px | Cabaña frente al lago / laguna |
-| `alojamientos/cabana-bosque.jpg` | 1200 × 900 px | Cabaña entre pinos |
-| `alojamientos/cabana-panoramica.jpg` | 1200 × 900 px | Cabaña con vista del valle |
-| `alojamientos/casa-sierra.jpg` | 1200 × 900 px | Casa típica de la sierra |
-| `alojamientos/glamping.jpg` | 1200 × 900 px | Campamento glamuroso / casa de campaña |
-| `alojamientos/loft-noche.jpg` | 1200 × 900 px | Loft iluminado de noche |
+| `alojamientos/cabana-lago.jpg` | 1200 × 900 | Cabaña frente al lago |
+| `alojamientos/cabana-bosque.jpg` | 1200 × 900 | Cabaña entre pinos |
+| `alojamientos/cabana-panoramica.jpg` | 1200 × 900 | Cabaña con vista del valle |
+| `alojamientos/casa-sierra.jpg` | 1200 × 900 | Casa típica de la sierra |
+| `alojamientos/glamping.jpg` | 1200 × 900 | Campamento glamuroso |
+| `alojamientos/loft-noche.jpg` | 1200 × 900 | Loft iluminado de noche |
 
-## 3. Turismo (qué hacer) — `/turismo/`
+## 3. Turismo — `/turismo/`
 
-| Archivo | Tamaño recomendado | Qué mostrar en la foto |
+| Archivo | Tamaño | Qué mostrar |
 |---|---|---|
-| `turismo/lago-valle.jpg` | 1000 × 750 px | Laguna de Villa Victoria y el valle |
-| `turismo/bosque-noche.jpg` | 1000 × 750 px | Sierra Nanchititla / bosque |
-| `turismo/cascadas.jpg` | 1000 × 750 px | Cascadas cercanas |
-| `turismo/malecon.jpg` | 1000 × 750 px | El malecón del pueblo |
-| `turismo/mirador-cerro.jpg` | 1000 × 750 px | Mirador desde el cerro |
-| `turismo/iglesia-noche.jpg` | 1000 × 750 px | Parroquia de San Miguel |
+| `turismo/lago-valle.jpg` | 1000 × 750 | Laguna y el valle |
+| `turismo/bosque-noche.jpg` | 1000 × 750 | Sierra / bosque |
+| `turismo/cascadas.jpg` | 1000 × 750 | Cascadas cercanas |
+| `turismo/malecon.jpg` | 1000 × 750 | El malecón del pueblo |
+| `turismo/mirador-cerro.jpg` | 1000 × 750 | Mirador desde el cerro |
+| `turismo/iglesia-noche.jpg` | 1000 × 750 | Parroquia de San Miguel |
+| `turismo/chalmita.jpg` | 1000 × 750 | Chalmita de San Ildefonso |
+| `turismo/plaza-principal.jpg` | 1000 × 750 | Plaza Principal / kiosco |
+| `turismo/monarca.jpg` | 1000 × 750 | Mariposa Monarca · Santa Teresa |
+| `turismo/valle-escondido.jpg` | 1000 × 750 | Valle Escondido · Salitre del Cerro |
+| `turismo/la-charca.jpg` | 1000 × 750 | La Charca · Cabecera de Indígenas |
 
 ## 4. Artesanías — `/artesanias/`
 
-| Archivo | Tamaño recomendado | Qué mostrar en la foto |
+| Archivo | Tamaño | Qué mostrar |
 |---|---|---|
-| `artesanias/barro.jpg` | 1000 × 750 px | Piezas de barro / alfarería |
-| `artesanias/bordado.jpg` | 1000 × 750 px | Tejidos mazahuas |
-| `artesanias/bordados.jpg` | 1000 × 750 px | Bordados mazahuas (morrales/bolsas) |
-| `artesanias/chaquira.jpg` | 1000 × 750 px | Joyería de chaquira |
-| `artesanias/madera.jpg` | 1000 × 750 px | Tallado de madera |
+| `artesanias/bordado.jpg` | 1000 × 750 | Textiles mazahuas (tejiendo) |
+| `artesanias/barro.jpg` | 1000 × 750 | Alfarería / ollas de barro |
+| `artesanias/madera.jpg` | 1000 × 750 | Tallado de madera |
+| `artesanias/chaquira.jpg` | 1000 × 750 | Joyería de chaquira |
+| `artesanias/bordados.jpg` | 1000 × 750 | Bordados mazahuas (morrales/bolsas) |
 
-## 5. Galería — `/galeria/`
+## 5. Historia — `/historia/`
 
-| Archivo | Tamaño recomendado | Qué mostrar en la foto |
+Usa imágenes de otras carpetas (no necesita archivos propios):
+
+- `turismo/iglesia-noche.jpg` → fondo del encabezado
+- `turismo/mirador-cerro.jpg` → foto del mirador
+
+## 6. Tradiciones — `/tradiciones/`
+
+Las tradiciones toman sus fotos de la carpeta `galeria/`:
+
+| Archivo | Tradición |
+|---|---|
+| `galeria/fiestas.jpg` | Fiesta patronal de San Miguel |
+| `galeria/selva-noche.jpg` | Día de Muertos |
+| `galeria/mercado.jpg` | Tianguis dominical |
+| `galeria/pueblo.jpg` | Semana Santa |
+
+## 7. Galería — `/galeria/`
+
+| Archivo | Tamaño | Qué mostrar |
 |---|---|---|
-| `galeria/atardecer.jpg` | 1000 × 700 px | Atardecer en la laguna |
-| `galeria/deporte-acuatico.jpg` | 1000 × 700 px | Lanchas, kayak, deportes acuáticos |
-| `galeria/dulces.jpg` | 1000 × 700 px | Dulces regionales |
-| `galeria/fiestas.jpg` | 1000 × 700 px | Fiestas y tradiciones del pueblo |
-| `galeria/selva-noche.jpg` | 1000 × 700 px | Cielo estrellado en la sierra |
-| `galeria/pinabete.jpg` | 1000 × 700 px | Pinares con niebla |
-| `galeria/mercado.jpg` | 1000 × 700 px | Tianguis dominical |
-| `galeria/pueblo.jpg` | 1000 × 700 px | Vistas del pueblo |
+| `galeria/atardecer.jpg` | 1000 × 700 | Atardecer en la laguna |
+| `galeria/deporte-acuatico.jpg` | 1000 × 700 | Deportes acuáticos |
+| `galeria/dulces.jpg` | 1000 × 700 | Dulces regionales |
+| `galeria/fiestas.jpg` | 1000 × 700 | Fiestas del pueblo |
+| `galeria/selva-noche.jpg` | 1000 × 700 | Cielo estrellado |
+| `galeria/pinabete.jpg` | 1000 × 700 | Pinares con niebla |
+| `galeria/mercado.jpg` | 1000 × 700 | Tianguis dominical |
+| `galeria/pueblo.jpg` | 1000 × 700 | Vistas del pueblo |
+
+## 8. Comunidades — `/comunidades/`
+
+El nombre del archivo es el **slug** de la comunidad (todo en minúsculas y con
+guiones), tamaño 1000 × 700:
+
+| Archivo | Comunidad |
+|---|---|
+| `comunidades/san-jose.jpg` | San José Villa de Allende (cabecera) |
+| `comunidades/san-felipe.jpg` | San Felipe Santiago |
+| `comunidades/el-jacal.jpg` | El Jacal |
+| `comunidades/vare-chiquichuca.jpg` | Vare Chiquichuca |
+| `comunidades/loma-juarez.jpg` | Loma de Juárez |
+| `comunidades/sabana-rosario.jpg` | Sabana del Rosario |
+| `comunidades/san-jeronimo.jpg` | San Jerónimo Totoltepec |
+| `comunidades/los-berros.jpg` | Los Berros |
+| `comunidades/san-ildefonso.jpg` | San Ildefonso (Chalmita) |
+| `comunidades/la-joya.jpg` | La Joya |
 
 ---
 
 ## ✅ Resumen rápido
 
-- **25 fotos** en total: 1 hero + 6 alojamientos + 6 turismo + 4 artesanías + 8 galería.
-- Reemplaza el archivo con el **mismo nombre** → aparece solo.
-- O sube las tuyas a `static/img/mis-imagenes/` y dime cuál va en cada sección.
-- En Render: al hacer push a GitHub, los cambios de imágenes se suben automáticamente con el deploy.
+- **41 fotos** en total: 1 hero + 6 alojamientos + 11 turismo + 5 artesanías
+  + 10 comunidades + 8 galería (historia y tradiciones reutilizan estas).
+- **Cómo subir cada foto:** en GitHub → carpeta `static/img/` correspondiente →
+  "Add file" → "Upload files" → tu foto **con el mismo nombre exacto** →
+  "Commit changes". Render la despliega solo en 1-3 minutos.
+- Si quieres usar otros nombres o agregar fotos nuevas, súbelas y dime cuál va
+  dónde — yo las conecto al sitio.
+- Después de subir: **Ctrl + Shift + R** en la página para refrescar la caché.
