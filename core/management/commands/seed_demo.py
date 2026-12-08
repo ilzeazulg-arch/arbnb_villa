@@ -114,14 +114,17 @@ TRADICIONES = [
 ]
 
 FOTOS = [
-    ("Atardecer en la laguna", "El sol cae tras la sierra", "img/galeria/atardecer.jpg", "alta"),
+    ("Entre pinos y musgo", "El bosque que rodea la Villa", "img/galeria/bosque-musgo.jpg", "alta"),
     ("El pinabete de la plaza", "Navidad en la Villa", "img/galeria/pinabete.jpg", "media"),
-    ("Tianguis dominical", "Color y sabor mazahua", "img/galeria/mercado.jpg", "media"),
-    ("Noche estrellada", "Cielo sin contaminación lumínica", "img/galeria/selva-noche.jpg", "alta"),
-    ("Deportes acuáticos", "Lanchas y kayaks en el embalse", "img/galeria/deporte-acuatico.jpg", "media"),
+    ("Masa de maíz hecha a mano", "Tradición viva en la cocina", "img/galeria/masa.jpg", "media"),
+    ("Ceremonia tradicional", "Las raíces mazahuas siguen vivas", "img/galeria/ceremonia.jpg", "alta"),
+    ("Las pozas de la Villa", "Aguas naturales para chapuzear", "img/galeria/pozas.jpg", "media"),
     ("Truchas de la región", "Frescas de los criaderos", "img/galeria/truchas.jpg", "corta"),
-    ("Fiestas de la Villa", "Castillos y música de viento", "img/galeria/fiestas.jpg", "media"),
+    ("Fiestas de la Villa", "Comida comunitaria y convivio", "img/galeria/fiestas.jpg", "media"),
     ("Vistas del pueblo", "Los techos entre los pinos", "img/galeria/pueblo.jpg", "corta"),
+    ("Dulces de la región", "Copitas con nuez y azúcar", "img/galeria/dulces-region.jpg", "corta"),
+    ("Telar de cintura", "Manos que tejen la historia", "img/galeria/telar.jpg", "media"),
+    ("El castillo artesanal", "Tradición pirotécnica de la fiesta", "img/galeria/castillo.jpg", "media"),
 ]
 
 
@@ -195,6 +198,14 @@ class Command(BaseCommand):
                 slug=slug,
                 defaults={"nombre": nombre, "mes": mes, "descripcion": desc, "imagen": img},
             )
+
+        # limpiar fotos ilustradas viejas y entradas renombradas
+        Foto.objects.filter(imagen__in=[
+            "img/galeria/atardecer.jpg", "img/galeria/mercado.jpg",
+            "img/galeria/selva-noche.jpg", "img/galeria/deporte-acuatico.jpg",
+            "img/galeria/dulces.jpg",
+        ]).delete()
+        Foto.objects.filter(titulo="Pinar bajo la bruma").delete()
 
         for titulo, desc, img, alto in FOTOS:
             Foto.objects.update_or_create(
