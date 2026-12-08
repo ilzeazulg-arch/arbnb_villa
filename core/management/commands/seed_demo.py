@@ -19,9 +19,6 @@ ALOJAMIENTOS = [
     ("Casa de Campo Metepec", "casa-sierra", "casa", 2400, 8, 3, 2, False,
      "Casa amplia para reuniones familiares, con asador, jardín de complejo y sala de juegos. A cinco minutos del malecón y de los talleres artesanales.",
      "img/alojamientos/casa-sierra.jpg"),
-    ("Domo Glamping Altiplano", "glamping", "domo", 990, 2, 1, 1, False,
-     "Domo geodésico con calefacción, cama king y ventana panorámica hacia la sierra. La forma más cómoda de acampar a 2,400 metros de altitud.",
-     "img/alojamientos/glamping.jpg"),
     ("Cabaña Panorámica El Mirador", "cabana-panoramica", "cabana", 1690, 6, 2, 2, True,
      "En lo alto del cerro, con ventanal de piso a techo y una de las mejores vistas de la laguna. Desayuno de la región disponible bajo petición.",
      "img/alojamientos/cabana-panoramica.jpg"),
@@ -147,6 +144,9 @@ class Command(BaseCommand):
         admin.is_staff = True
         admin.is_superuser = True
         admin.save()
+
+        # eliminar el glamping (retirado a petición del usuario)
+        Alojamiento.objects.filter(slug="glamping").delete()
 
         for nombre, slug, cat, precio, cap, hab, banos, dest, desc, img in ALOJAMIENTOS:
             Alojamiento.objects.update_or_create(
