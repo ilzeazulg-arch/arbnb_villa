@@ -103,7 +103,7 @@ TRADICIONES = [
 
 FOTOS = [
     ("Atardecer en la laguna", "El sol cae tras la sierra", "img/galeria/atardecer.jpg", "alta"),
-    ("Pinar bajo la bruma", "Bosques que rodean el municipio", "img/galeria/pinabete.jpg", "media"),
+    ("El pinabete de la plaza", "Navidad en la Villa", "img/galeria/pinabete.jpg", "media"),
     ("Tianguis dominical", "Color y sabor mazahua", "img/galeria/mercado.jpg", "media"),
     ("Noche estrellada", "Cielo sin contaminación lumínica", "img/galeria/selva-noche.jpg", "alta"),
     ("Deportes acuáticos", "Lanchas y kayaks en el embalse", "img/galeria/deporte-acuatico.jpg", "media"),

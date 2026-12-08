@@ -45,6 +45,13 @@ usará automáticamente, sin tocar código.
 | `turismo/valle-escondido.jpg` | 1000 × 750 | Valle Escondido · Salitre del Cerro |
 | `turismo/la-charca.jpg` | 1000 × 750 | La Charca · Cabecera de Indígenas |
 
+## 3.1 Encabezados especiales (fotos reales del usuario)
+
+| Archivo | Dónde aparece |
+|---|---|
+| `historia/letrero.jpg` | Fondo del encabezado de Historia (letrero "Villa de Allende") |
+| `galeria/plaza.jpg` | Fondo del encabezado de Tradiciones (plaza con monumento) |
+
 ## 4. Artesanías — `/artesanias/`
 
 | Archivo | Tamaño | Qué mostrar |
@@ -80,9 +87,9 @@ Las tradiciones toman sus fotos de la carpeta `galeria/`:
 | `galeria/atardecer.jpg` | 1000 × 700 | Atardecer en la laguna |
 | `galeria/deporte-acuatico.jpg` | 1000 × 700 | Deportes acuáticos |
 | `galeria/dulces.jpg` | 1000 × 700 | Dulces regionales |
-| `galeria/fiestas.jpg` | 1000 × 700 | Fiestas del pueblo |
+| `galeria/fiestas.jpg` | 1000 × 700 | Fiestas del pueblo (comida comunitaria) |
 | `galeria/selva-noche.jpg` | 1000 × 700 | Cielo estrellado |
-| `galeria/pinabete.jpg` | 1000 × 700 | Pinares con niebla |
+| `galeria/pinabete.jpg` | 1000 × 700 | El pinabete de la plaza (Navidad) |
 | `galeria/mercado.jpg` | 1000 × 700 | Tianguis dominical |
 | `galeria/pueblo.jpg` | 1000 × 700 | Vistas del pueblo |
 
