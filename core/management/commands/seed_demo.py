@@ -27,6 +27,7 @@ ALOJAMIENTOS = [
      "img/alojamientos/cabana-panoramica.jpg"),
 ]
 
+# (nombre, slug, categoría, descripción, imagen, destacado, lat, lng)
 LUGARES = [
     ("Laguna de Villa Victoria", "laguna-de-villa-victoria", "Agua y deportes",
      "El embalse de 1947 que baña el municipio: pesca de trucha y lobina, paseos en lancha y kayaks al amanecer, con el reflejo de la sierra como telón.",
@@ -46,6 +47,22 @@ LUGARES = [
     ("Parroquia de San Miguel Arcángel", "parroquia-san-miguel", "Cultura",
      "El templo histórico de la cabecera, punto de partida de la fiesta patronal en septiembre y testigo de cinco siglos del pueblo.",
      "img/turismo/iglesia-noche.jpg", False),
+    # --- Lugares incorporados desde el proyecto Raíces Allende ---
+    ("Chalmita de San Ildefonso", "chalmita-san-ildefonso", "Naturaleza",
+     "Comunidad de Villa de Allende que conserva intactos sus paisajes rurales, el aire puro y la tranquilidad del campo. Sus senderos invitan a caminar, convivir con las familias locales y conocer de cerca la vida tradicional de la sierra.",
+     "img/turismo/chalmita.jpg", False),
+    ("Plaza Principal de la Villa", "plaza-principal", "Paseo",
+     "El corazón social y cultural del municipio: desde hace generaciones es punto de encuentro para fiestas patronales, eventos cívicos, bailes y convivencias. Sus árboles frondosos, el kiosco y los puestos de antojitos reciben a todo visitante con el ambiente cálido de la gente de Villa de Allende.",
+     "img/turismo/plaza-principal.jpg", True),
+    ("Santuario de la Mariposa Monarca · Santa Teresa", "monarca-santa-teresa", "Naturaleza",
+     "Villa de Allende es parte de la Reserva Mundial de la Biosfera de la Mariposa Monarca. Entre noviembre y marzo, millones de monarcas viajan miles de kilómetros para refugiarse en los bosques de Santa Teresa: un espectáculo natural que atrae visitantes de todo el mundo y que se disfruta siempre con respeto y cuidado del ecosistema.",
+     "img/turismo/monarca.jpg", True),
+    ("Valle Escondido · Salitre del Cerro", "valle-escondido", "Naturaleza",
+     "Uno de los tesoros naturales mejor guardados del municipio: vegetación abundante, senderos tranquilos y paisajes que quitan el aliento. Ideal para caminar, respirar aire puro y desconectarse por completo del ruido y el estrés de la ciudad.",
+     "img/turismo/valle-escondido.jpg", False),
+    ("La Charca · Cabecera de Indígenas", "la-charca", "Paseo",
+     "Un espejo de agua rodeado de árboles que ha sido punto de recreación y convivencia familiar por muchas generaciones. Perfecto para pasar la tarde en compañía de los seres queridos, disfrutar del clima de la sierra y admirar el paisaje.",
+     "img/turismo/la-charca.jpg", False),
 ]
 
 ARTESANIAS = [
@@ -130,6 +147,12 @@ class Command(BaseCommand):
             "malecon-local": (19.3712, -100.1265),
             "cascadas-cercanas": (19.2988, -100.1788),
             "parroquia-san-miguel": (19.3739, -100.1249),
+            # --- lugares del proyecto Raíces Allende ---
+            "chalmita-san-ildefonso": (19.3420, -100.0980),
+            "plaza-principal": (19.3745, -100.1332),
+            "monarca-santa-teresa": (19.3340, -100.1750),
+            "valle-escondido": (19.3870, -100.1180),
+            "la-charca": (19.3900, -100.1580),
         }
         for nombre, slug, cat, desc, img, dest in LUGARES:
             lat, lng = COORDENADAS.get(slug, (None, None))
